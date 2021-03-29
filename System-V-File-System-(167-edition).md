@@ -4,7 +4,7 @@ System V File System
 Logistics
 ------------
 
-Accept the assignment [here](https://classroom.github.com/a/DXCRUVVO)!
+Accept the assignment [here](https://classroom.github.com/a/dTq0vduN)!
 
 The stencil for this assignment is a partially completed version of Weenix. This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `proc/` or `drivers/`.  
 
