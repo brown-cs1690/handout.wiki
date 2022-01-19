@@ -44,10 +44,11 @@ How to Read This Book
 
 We expect that there are at least two groups of people who will want to
 read this book. If you are someone who wants to see Weenix run *right
-now*, jump ahead to . Everyone else should begin by reading and then can
+now*, jump ahead to [[Getting Started with Weenix]]. 
+Everyone else should begin by reading this and then can
 read the assignments, manual, and appendices in whatever order they
 please. However, if you plan to do the assignments, we recommend that
-you do them in order, as they build on top of one another.
+you do them in order of (Procs, Drivers, VFS, S5FS, and VM), as they build on top of one another.
 
 History
 -------
@@ -175,6 +176,8 @@ Thanks also to the many course TAs since the creation of Weenix.
 -   Peter Cho, Ethan Sattler, Natalie Lindsay, Amos Jackson, Justin Zhang, Wanxin Cai, David Charatan, Gabe Marks, Will Riley, Junlin Zeng
 
 -   Ethan Sattler, Gabriel Marks, Bryan Zhang, Jason Crowley, Peter Harvie, Star Su Su, Will Hayward, Esther Kim
+
+-   Floria Tsui, Richard Abou Chaaya, Nick Cancellaro, Thomas Castleman, Divyam Dang, James Yang, Peter Theodores
 
 In particular, many thanks Keith Adams, Adam Fenn, Dave Pacheco,
 Dimitar Bounov, Alvin Kerber, Chris Siden, and David Armanious for their major
