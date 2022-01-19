@@ -9,9 +9,9 @@ has already been written. These are either beyond the scope of the project or
 are too time consuming for too little value. While modifications to the support
 code are fully possible, significant changes to the provided interfaces make errors
 far more likely and make it harder to ask for help. However, it is important for
-you to be able to take ownership of the code. Though it is usually too timeconsuming to write the entire system from scratch, by the end of the project,
+you to be able to take ownership of the code. Though it is usually too time-consuming to write the entire system from scratch, by the end of the project,
 you should have a good (if high-level) understanding of all the code involved.
-This will certainly be true by VM, which will involve putting the final touches
+This will certainly be true by the VM assignment, which will involve putting the final touches
 on the kernel.
 
 At the end of this first assignment, the kernel will be able to run several
@@ -26,10 +26,10 @@ to look around `kernel/include/mm/kmalloc.h`, `kernel/include/mm/slab.h`
 and `kernel/mm/slab.c` to familiarize yourself with the memory management
 interface. The functions `kmalloc()` and `kfree()` exist as kernel-space work-alikes
 for the standard library `malloc()` and `free()` functions. However, these
-should be used sparingly (for example, for incidental memory usage during testing). Most of the kernel memory management you will be doing using the
+should be used sparingly (for example, for memory allocation during testing). Most of the kernel memory management you will be doing will make use of the
 `slab_allocators`. A `slab_allocator`, as used in Solaris and Linux, works like
 a cache for memory chunks of a particular size. This reduces both the loss of
-memory through fragmentation and the overhead from manipulating the heap
+memory through fragmentation and the overhead of manipulating the heap
 directly. Refer to `include/kernel/mm/slab.h` for the slab allocation and freeing functions you will be using.
 
 ## 3.3 Boot Sequence
@@ -37,13 +37,12 @@ Most of the boot sequence is handled by the support code. The last thing the
 boot loader does is execute the function `kmain()`, which initializes the support
 subsystems and then calls `initproc_start()`.
 At this point, we are running in the idle process, which is created with the call to `proc_idleproc_init()` right before `kmain()` is executed. We are still in the boot sequence here, which means that we do not
-have a thread context in which to properly execute (note that `curthr` is set to NULL in `proc_idleproc_init()`). We cannot block, and we cannot execute user code. The idle proc is a special process that is core-specific - this means that it won't be on the thread list and is only used in `core_switch()` when switching the current thread and process. Feel free to take a look at `core_switch()` in `kernel/proc/sched.c` to understand this better. 
+have a thread context in which to properly execute (note that `curthr` is set to `NULL` in `proc_idleproc_init()`). We cannot block, and we cannot execute user code. The idle process is a special process that is core-specific - this means that it won't be on the thread list and is only used in `core_switch()` when switching the current thread and process. Feel free to take a look at `core_switch()` in `kernel/proc/sched.c` to understand this better. 
 
 The goal of `initproc_start()` is to set up the first kernel
 thread and process, which together are called the init process, and execute its
-main routine, `initproc_run`. This should be a piece of cake once you have implemented threads
-and the scheduler.
-The init process performs further initialization in `initproc_run`, which is also where you should write all of your test code for this project. When your
+main routine, `initproc_run()`. This should be a piece of cake once you have implemented threads and the scheduler.
+The init process performs further initialization in `initproc_run()`, which is also where you should invoke your test code for this project. When your
 operating system is nearly complete, it will execute a binary program in user
 mode, but for now, be content to put together your own testing system for
 threads and processes in kernel mode.
@@ -75,20 +74,18 @@ which, after performing some system setup, will sit in a loop collecting orphane
 processes. When a thread attempts to exit the current process, the process must
 clean itself up, because each process only has one thread. Once a thread finishes cleaning up its current task, it makes a call to the process code (`proc_thread_exiting()`) to indicate it is exiting so that the process can do any final cleanup on the thread data structure.
 
-Once all its thread has exited, a process can exit and one of its ancestors
-(either its parent or the init process) will call do waitpid() and clean it up fully.
+Once its thread has exited, a process can exit and one of its ancestors
+(either its parent or the init process) will call `do_waitpid()` and clean it up fully.
 The reason for this somewhat odd deallocation system is that some elements
 of the process and thread data structures can only be cleaned up from another
-thread’s context. During this assignment, you should determine what these
-items are, and clean up everything else in the process as quickly as possible. Also
-note that processes which are children of the idle process will not be cleaned up
+thread’s context. You should determine what these elements are—everything else can be cleaned up by the process itself. Also note that processes which are children of the idle process will not be cleaned up
 using this method; they are dealt with separately.
 
 As a side note, you will be using linked lists extensively throughout Weenix.
 By this point, you may have looked at the code and seen that some data structures contain list objects or link objects. We provide you with a circular doubly linked list implementation where the links are stored inside of the objects that
-are in the list (hence the link fields inside the objects). Most of this list implementation is provided as a set of inline functions which can be found in the `kernel/util/list.c` and a set of macros in `kernel/util/list.h`. There is also a list.py file, which allows you to print and inspect the lists in gdb, which will be very useful for debugging.
+are in the list (hence the link fields inside the objects). Most of this list implementation is provided as a set of inline functions which can be found in the `kernel/util/list.c` and a set of macros in `kernel/util/list.h`. There is also a `list.py` file, which allows you to print and inspect the lists in gdb, which will be very useful for debugging.
 
-The trickiest parts of this segment are do `waitpid()` and `proc_kill_all()`,
+The trickiest parts of this segment are `do_waitpid()` and `proc_kill_all()`,
 not because they are conceptually difficult, but because it is very easy to accidentally introduce bugs that you will discover much later. As such, you should
 test the edge cases of these functions early and often throughout the development of your operating system.
 
@@ -99,7 +96,7 @@ about thread priorities or quality of service assurances, which requires wait
 queue as well as run queue optimizations, but the scheduler for Weenix consists only of first-in-first-out queues, a function to switch between the contexts of
 two threads, and a few higher-level functions to abstract away the details of the
 queues from the caller. There is also a `core_switch()` function which handles the actual
-updating of curproc and curthr - this is implemented for you, but it's important to
+updating of `curproc` and `curthr` - this is implemented for you, but it's important to
 understand at least the basics of what it's doing in order to implement `sched_switch()`
 correctly.
 
@@ -122,36 +119,60 @@ you, because Weenix will not be making use of multiple cores.
 ## 3.6 Synchronization Primitives
 
 Since the kernel is multi-threaded, we need some way to ensure that certain
-critical paths are not executed simultaneously by multiple threads. Once your
-scheduling functions work, you should be able to implement synchronization
-primitives as well. We make use of both mutexes and spinlocks in Weenix, 
-whose implementations you can find in `kernel/proc/kmutex.c` and 
-`kernel/proc/spinlock.c`. For this project, you won't need to use mutexes
-and only need to use spinlocks if you want to implement multi-core safety.
-The mutexes will be used later, in the Drivers and S5FS projects.
+critical paths are not executed simultaneously by multiple threads. We make use of both mutexes and spinlocks in Weenix, 
+whose implementations you can find in `kernel/proc/kmutex.S` and 
+`kernel/proc/spinlock.c`. For this assignment, you won't need to use mutexes. They will be used later, however, in the Drivers and S5FS projects, so familiarity with the interface is helpful.
 
-> Note: The implementation of kmutex has been provided in assembly form (`proc/kmutex.S`). We will release the full C source code after the `uthreads` project.
+> Note: The implementation of kmutex has been provided in assembly form (`proc/kmutex.S`). We will release the full C source code after the `uthreads` project has completed.
+
+Note that **spinlocks are necessary only for implementing SMP (symmetric multiprocessing) support, which is not required.** Indeed, you can look at `kernel/proc/spinlock.c` and verify that without the `__SMP__` feature enabled, spinlock operations effectively do nothing. They can be ignored for your purposes.
 
 ## 3.7 Testing
 It is your responsibility to think of boundary conditions which could potentially
-cause problems in your kernel. Test code is an important part of software
+cause problems in your kernel. Testing is an important part of software
 development, and if you cannot demonstrate that your kernel works properly,
 we will assume that it does not.
 
 As mentioned earlier, you should run all your test code from the init process’s
 main function (for lack of a better location), although you can add a new file to
-hold your tests. To be in the best shape possible before moving on, you should
+hold your tests (See 3.7.1 below). To be in the best shape possible before moving on, you should
 be able to test all of the following situations.
 
 * Run several threads and processes concurrently. Devise a way to show
 that multiple threads are running and that they are working properly.
 * Demonstrate that threads and processes exit cleanly.
-* Ensure all the edge cases of do waitpid() work correctly.
-* Try exiting your kernel both by running proc kill all() and by allowing
+* Ensure all the edge cases of `do_waitpid()` work correctly.
+* Try exiting your kernel both by running `proc_kill_all()` and by allowing
 all threads to terminate normally.
 * Demonstrate that the synchronization primitives work.
 * Create several child processes and force them to terminate out of order,
 making sure they are cleaned up properly.
 
-Keep in mind that this is not an exhaustive list, but that you should certainly
+Keep in mind that this is not an exhaustive list, but you should certainly
 be able to demonstrate each of these tests passing by the end of this assignment.
+
+### 3.7.1 Setting Up A Test File
+
+If you'd prefer to write tests for Procs in a separate file (and not directly in `initproc_run()`), you can create a new file in `kernel/test/` that mirrors the structure of `s5fstest.c`:
+```c
+#include "errno.h"
+#include "globals.h"
+
+#include "test/usertest.h"
+
+#include "util/debug.h"
+#include "util/printf.h"
+#include "util/string.h"
+
+long procstest_main(void)
+{
+    dbg(DBG_TEST, "\nStarting Procs tests\n");
+    test_init();
+
+    // ... Your tests here ...
+
+    test_fini();
+    return 0;
+}
+```
+You can then make a `.h` file which declares `procstest_main()`, and `#include` that in `kmain.c` so you can call into your test code from `initproc_run()`. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`).

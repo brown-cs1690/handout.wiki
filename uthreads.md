@@ -155,8 +155,8 @@ completed, you can create threads using `uthread_create()`.
 
 Once you can create threads, you need to schedule them. Whenever a
 thread needs to temporarily yield the processor to another thread (but
-still remain runnable), it should call `uthread_yield()`. You probably
-will not need to call this in your code, but the support code uses it as
+still remain runnable), it should call `uthread_yield()`. You will not need 
+to call this in most of your code, but the support code uses it as
 a hook to invoke your scheduler inside our syscall wrappers. Threads can
 be put to sleep indefinitely and woken up using `uthread_block()` and
 `uthread_wake()` respectively. Choosing another thread to run is done
@@ -254,9 +254,9 @@ Error Reporting
 
 As a rule, one should use the standard error types defined in `errno.h`
 (although it should not be necessary to include this file to use the
-values) and as mentioned in the *pthreads* `man` page. The convention we
-adopt is to set `errno` to the proper error value and return `-1` from
-the function, as with standard system calls.
+values) and as mentioned in the *pthreads* `man` page. Following the POSIX
+specification return the proper error value from the function, or '0' if
+no error occurs.
 
 Compiling and Testing
 =====================
@@ -316,4 +316,4 @@ such a situation you will need to use `gdb` to debug your program.
 Handing In
 ==========
 
-To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs!
+To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the cs1670_reformat script (you have to download clang-format and have it in the same directory) to improve the format of your code, but you will not be graded on style as long as your code is readable. 
