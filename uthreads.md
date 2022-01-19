@@ -34,7 +34,7 @@ contexts *C<sub>A</sub>*, *C<sub>B</sub>*, and *C<sub>C</sub>* of which *T<sub>A
 Say *T<sub>A</sub>* calls `swap(`*C<sub>A</sub>*, *C<sub>B</sub>*`)`, causing the current machine state
 to be saved as *C<sub>A</sub>* and the thread *T<sub>B</sub>* to begin executing. *T<sub>B</sub>* then
 does a `swap(`*C<sub>B</sub>*, *C<sub>C</sub>*`)`, causing *T<sub>C</sub>* to start running. Eventually
-*T<sub>C</sub>* decides that, for whatever reason it wants to allow thread *T<sub>A</sub>*
+*T<sub>C</sub>* decides that for whatever reason it wants to allow thread *T<sub>A</sub>*
 to run again. When it calls `swap(`*C<sub>C</sub>*, *C<sub>A</sub>*`)`, the machine state that
 was previously saved as *C<sub>A</sub>* is restored, and *T<sub>A</sub>* starts running
 again. From *T<sub>A</sub>*'s perspective, the call to `swap()` simply did nothing
