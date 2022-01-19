@@ -254,9 +254,9 @@ Error Reporting
 
 As a rule, one should use the standard error types defined in `errno.h`
 (although it should not be necessary to include this file to use the
-values) and as mentioned in the *pthreads* `man` page. The convention we
-adopt is to set `errno` to the proper error value and return `-1` from
-the function, as with standard system calls.
+values) and as mentioned in the *pthreads* `man` page. Following the POSIX
+specification we return the proper error value from the function, or '0' if
+no error occurs.
 
 Compiling and Testing
 =====================
