@@ -192,4 +192,4 @@ You can then make a `.h` file which declares `procstest_main()`, and `#include` 
     - Until you start drivers, halting cleanly will just result in a black screen (unless there is output from your tests in `initproc_run()`) and sleeping forever.
 
 - **How should I debug my implementation?**
-    - See the Debugging page for lots of info on various strategies for debugging in Weenix!
+    - See the [[Debugging]] page for lots of info on various strategies for debugging in Weenix!
