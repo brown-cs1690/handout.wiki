@@ -176,3 +176,20 @@ long procstest_main(void)
 }
 ```
 You can then make a `.h` file which declares `procstest_main()`, and `#include` that in `kmain.c` so you can call into your test code from `initproc_run()`. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`).
+
+## 3.8 Frequently Asked Questions
+
+- **What are the spinlocks for?**
+    - You'll notice many references to spinlocks throughout the Procs code. These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.
+
+- **If Weenix is a non-preemptive kernel, what are functions like `preemption_enable()` and `preemption_disable()` for?**
+    - The codebase for Weenix actually does provide for a preemptive kernel, but we're not requiring you to implement the kernel in this way.
+
+- **Weenix is shutting down early. Why?**
+    - Make sure you have a while loop in `initproc_run()` that waits (`do_waitpid()`) until there are no more child processes before returning.
+
+- **After implementing Procs, what should I expect to see when I run Weenix?**
+    - Until you start drivers, halting cleanly will just result in a black screen (unless there is output from your tests in `initproc_run()`) and sleeping forever.
+
+- **How should I debug my implementation?**
+    - See the Debugging page for lots of info on various strategies for debugging in Weenix!

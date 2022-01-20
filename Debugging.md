@@ -142,6 +142,10 @@ Once you understand these basics, you should be able to debug pretty
 much any simple user-level program that you have the code for. However,
 there are a few more specific topics that are helpful in some cases.
 
+### Add repetitive commands to `init.gdb`
+
+Sometimes, you find yourself repeatedly executing several commands to get into a particular state where you can debug something. If you find yourself typing the same thing over and over, you can temporarily add these commands to the end of the `init.gdb` file in the project root directory, and they will be run automatically every time you launch Weenix under GDB!
+
 ### Debugging Multiple Threads
 
 Although this does not relate directly to Weenix, you will frequently be
