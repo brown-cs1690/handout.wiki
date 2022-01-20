@@ -9,9 +9,9 @@ how to remove sections of code from the full implementation to allow you or
 your students to re-implement them.
 ### 2.2.1 Quick Start: Getting Weenix Running
 See instructions in the top-level README file.
-### 2.2.2 Getting the Source
-Requests for a copy of Weenix may be made via email to weenix-devel@lists.cs.brown.edu.
-### 2.2.3 Dependencies
+<!--### 2.2.2 Getting the Source
+Requests for a copy of Weenix may be made via email to weenix-devel@lists.cs.brown.edu.-->
+### 2.2.2 Dependencies
 The following is required to run Weenix:
 * gcc, the GNU C compiler
 * make, the GNU build system
@@ -26,7 +26,7 @@ The following is optional, but recommended:
 * gdb, the GNU debugger, and xterm
 * cscope (for easier browsing of the Weenix source)
 
-### 2.2.4   Configuration
+### 2.2.3   Configuration
 Configuration for Weenix is available through editing the files Config.mk and
 Global.mk, which contain VARIABLE=value assignments in make syntax. Global.mk
 contains directives relevant to the environment that Weenix is running in (e.g.
@@ -37,7 +37,7 @@ In particular, you should be aware of the directives that affect what assignment
 enable the S5FS assignment, set the first three to 1 (DRIVERS=1, VFS=1, and
 S5FS=1).
 
-### 2.2.5   Blanking Solutions
+### 2.2.4   Blanking Solutions
 This section will teach you how to blank the solution for individual assignments.
 You will wish to do this before you attempt to complete the Weenix assignments
 (otherwise, you will find that they have already been done for you!) or before
@@ -76,17 +76,13 @@ As another example, suppose you want start fresh from the first assignment. Run:
 4. Update the assignment directives in Config.mk to reflect the first assignment you will work on.
 These are described in detail in the Configuration section.
 For example, if you are starting with the VFS assignment, set your assignment directives to:
-
+```
     DRIVERS=1
-
     VFS=1
-
     S5FS=0
-
     VM=0
-
     DYNAMIC=0
-
+```
 If you are making use of the git repository, you will need to commit this
 change. For example:
 
@@ -168,19 +164,18 @@ associated with.
 Note that this command is only to be used with blanked assignments (otherwise, there’s nothing to implement!).
 
 ### 2.3.4 Running
-The weenix script has been provided for running the operating system inside a
+The Weenix script has been provided for running the operating system inside a
 virtual machine or hardware simulator. It should be invoked from the topmost
 directory of the Weenix repository. To run it, one may simply use the command:
 
 `$ ./weenix`
 
-Until there is a functional on-disk file system, this is all that is necessary to
-run Weenix. However, at that point, the ability to create disks becomes very
-important. It is necessary to create a fresh disk the first time S5FS runs, and
-also after any time the disk is corrupted by a buggy kernel or unclean shutdown.
-The following command will run Weenix with a newly constructed disk:
+or 
 
 `$ ./weenix -n`
+
+The latter will run Weenix with a new disk, which is needed when there is a functional on-disk file system. It is necessary to create a fresh disk the first time S5FS runs, and
+also after any time the disk is corrupted by a buggy kernel or unclean shutdown.
 
 At some point, it may be helpful to use a debugger to aid in the development
 of the operating system. The following command will begin Weenix in a virtual
@@ -223,4 +218,3 @@ back! Having a student who loses all their Weenix code is awful, and being that
 student has been a recurring theme in many of our worst nightmares. If you
 have any questions or have never used source control before, feel absolutely free
 to reach out to the TA staff in setting it up.
-

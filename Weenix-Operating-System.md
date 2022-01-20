@@ -15,7 +15,7 @@ developments in operating systems.
 This book is intended to be a guide for students who are working on the
 Weenix operating system and those interested in contributing to it. Part
 1 is an introduction to Weenix, including the basics of setting up your
-development environment, using the build system, and running the OS in a
+development environment and using the build system, and running the OS in a
 virtual machine. Part 2 contains five chapters, each of which specify an
 assignment. In the operating systems course taught at Brown, students
 have a choice between doing either:
