@@ -1,6 +1,6 @@
 Welcome to the handout wiki!
 
-**Guides for setting up** 
+**Guides for setting up:** 
 1. [[Vagrant Guide]] 
 2. [[Github and Gradescope]]
 
