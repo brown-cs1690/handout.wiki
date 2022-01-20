@@ -191,7 +191,7 @@ machine and attach gdb to it (if the virtual machine in use supports this option
 The QEMU monitor can produce additional useful debugging information
 from the virtual machine. The QEMU monitor will be displayed on stdout
 instead of your debug messages, allowing you to query the virtual machine
-directly. Refer to Appendix C for more on its useful commands.
+directly. Refer to [[Appendix C|Debugging]] for more on its useful commands.
 
 `$ ./weenix -d qemu`
 
