@@ -9,8 +9,7 @@ wrappers around device drivers, and basic file system support with a
 caching layer. By the end of this assignment, Weenix will be a full
 operating system. With the addition of virtual memory, your kernel will
 start managing user address spaces, running user-level code, and
-servicing system calls. After completing this project, everything you
-did before will seem insignificant.
+servicing system calls.
 
 This assignment is substantial, and also very prone to difficult bugs.
 Before you begin, make sure the rest of your kernel is functioning
@@ -43,14 +42,22 @@ of Weenix processes, and it should now make even more sense why we used
 memory objects extensively in the last assignment instead of reading and
 writing directly to disk. Of course, some memory areas will not
 correspond to existing data (the stack and heap, for instance). We will
-explain how that works in the section on .
+explain how that works in the section on 
+[Anonymous Objects](#anonymous-objects).
 
 In order to manage address spaces, you must maintain each process’ list
 of virtual memory areas. Each memory region is essentially a range of
 virtual page numbers, a memory object, and the page offset into that
 memory object that the first page of the virtual memory area corresponds
 to. Make sure that you understand why these numbers are all stored at
-page resolution instead of byte (address) resolution. You must keep the
+page resolution instead of byte (address) resolution. 
+For example a memory region could span from page 2000 to 2005 and be 
+backed by a memory object corresponding to a file with offset 3. In this
+example, the virtual page 2000 (which is at address 2000\*PAGE_SIZE) 
+should contain the content of the 3rd page of the file 
+(bytes 3\*PAGE_SIZE to 4\*PAGE_SIZE - 1).
+
+You must keep the
 areas sorted by the start of their virtual page ranges and ensure that
 no two ranges overlap with each other. There will be several edge cases
 (which are better documented in the code) where you will have to unmap a
@@ -98,8 +105,8 @@ function. First, the page fault handler should search for the virtual
 memory area containing the address that was faulted on. Then, the
 permissions of this area should be checked against the flags variable
 that is passed to the handler, which tells the handler whether the
-attempted access is a read or a write. If the memory area containing the
-accessed page is not found or the permissions would make this access
+attempted access is a read or a write. If no memory area contains the
+accessed page or if the permissions would make this access
 illegal, the current process is killed with an exit status of `EFAULT`.
 Of course, if Weenix supported UNIX signals, it would send a `SIGSEGV`
 signal instead.
@@ -119,9 +126,7 @@ In order to map the virtual address to its corresponding page of memory,
 you will need to use the page table functions. A good portion of memory
 management is done for you, but you will have to fill in page table
 entries when page faults occur, flush the translation lookaside buffer
-(TLB) when necessary, and manage copy-on-write pages yourself. You will
-also need to make sure that pages which are not backed by files remain
-pinned, so they do not get paged out by accident.
+(TLB) when necessary, and manage copy-on-write pages yourself. 
 
 Memory Management
 -----------------
@@ -131,14 +136,13 @@ exclusively for pages of files or disks that have been mapped into
 memory. You will extend it by creating memory objects which will provide
 two new types of memory which are not backed by any on-disk structures.
 
-### Anonymous Objects {#anon}
+### Anonymous Objects
 
 So far, you have used the memory objects of your block device and files
 to fill page frames as you needed data from disk, but it does not make
 sense to back some virtual memory areas, such as a process’ stack, with
 data on disk. What you often want is objects which initialize pages by
-filling them with zeroes and pin their pages in memory as long as the
-process is using them. These are known as anonymous objects since they
+filling them with zeroes. These are known as anonymous objects since they
 are not backed by any persistent data (which would have a filename
 associated with it). Anonymous objects are relatively simple to
 implement, so look for a better description of how they work in the code
@@ -381,8 +385,8 @@ undone.
 -   Make the new thread runnable, which will add it to the run queue.
 
 Remember that the only difference between the parent and child processes
-is the return value of `fork()`. By 32-bit x86 convention, this value is
-returned in the `eax` register, which should be set in the context
+is the return value of `fork()`. By 64-bit x86 convention, this value is
+returned in the `rax` register, which should be set in the context
 values of both threads. You should also revisit your implementation of
 the `proc_exit()` function to make sure that your implementation is
 releasing all resources it should.
@@ -401,7 +405,7 @@ Finally, there are a number of other functions which you might remember
 seeing in earlier assignments spread throughout the kernel which you
 need to find and either write or update. These functions are all fairly
 small, but if you miss one, some things will break. Two examples are
-`special_file_mmap()` and `proc_kill_all()`. Once you get the last of
+`chardev_file_mmap()` and `zero_mmap()`. Once you get the last of
 these finished, you should be able to test your kernel with any binary
 file you find on the Weenix file system.
 
