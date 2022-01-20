@@ -1,14 +1,18 @@
 Welcome to the handout wiki!
 
-Assignments for both CS1670, CS1690, and CS2670:
+**Guides for setting up** 
+1. [[Vagrant Guide]] 
+2. [[Github and Gradescope]]
+
+**Assignments for both CS1670, CS1690, and CS2670:**
 1. [[uthreads]]
 2. [[mthreads]]
 
-Assignments for CS1670 only:
+**Assignments for CS1670 only:**
 1.  [[Virtual File System|Virtual File System (167 edition)]]
 2.  [[System V File System|System V File System (167 edition)]]
 
-Assignments for CS1690 and CS12670:
+**Assignments for CS1690 and CS12670:**
 ### Introduction  
 * [[Weenix Operating System]]
 * [[Project Management]]

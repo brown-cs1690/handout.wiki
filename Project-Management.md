@@ -112,7 +112,7 @@ working in large codebases.
 (which functions call which) for the code you will be writing. Taking notes
 about the code as you read it is a useful skill for any codebase.
 * Become an expert at using your chosen development tools. This will save
-you countless hours of time and energy, whether you learn to use a debugger (see Appendix C), text editor/IDE, cscope, version control, or
+you countless hours of time and energy, whether you learn to use a debugger (see [[Appendix C|Debugging]]), text editor/IDE, cscope, version control, or
 something else. Many of these are mentioned in the appendix, so take a
 look there for some tips for getting started.
 * Be sure to ask questions! The course staff is friendly and has a great
