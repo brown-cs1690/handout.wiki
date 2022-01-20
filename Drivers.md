@@ -71,12 +71,19 @@ Since you should now have a functional tty, you should try using the kernel shel
 kshell_add_command("test1", test1, "tests something...");  
 kshell_add_command("test2", test2, "tests something else...");
 
-/* Create a kshell on a tty */
-int err = 0;
-kshell_t *ksh = kshell_create(ttyid);
-KASSERT(ksh && "did not create a kernel shell as expected");
+/* To create a kshell on each terminal */
+#ifdef __DRIVERS__
+    char name[32] = {0};
+    for (long i = 0; i < __NTERMS__; i++)
+    {
+        snprintf(name, sizeof(name), "kshell%ld", i);
+        proc_t *proc = proc_create("ksh");
+        kthread_t *thread = kthread_create(proc, kshell_proc_run, i, NULL);
+        sched_make_runnable(thread);
+    }
+#endif
 
 /* Run kshell commands until user exits */
-while ((err = kshell_execute_next(ksh)) > 0);
-kshell_destroy(ksh);  
+while (do_waitpid(-1, &status, 0) != -ECHILD)
+        ;
 ```
