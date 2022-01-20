@@ -241,6 +241,9 @@ written for you. However, many of these functions need to check to see
 if a region of user memory is a valid section of the process’ address
 space. To check this, you will need to implement `addr_perm()` and
 `range_perm()`, which will rely on your virtual memory map code.
+These checks are performed in `copy_from_user()` and `copy_to_user()` which
+is why you should use these functions instead of accessing user memory 
+directly from the kernel. 
 
 ### Running Userland Programs
 
