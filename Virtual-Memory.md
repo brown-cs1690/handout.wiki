@@ -434,7 +434,9 @@ These shells will allow you to execute any of the provided binaries
 
 -   `/usr/bin/segfault` - Even simpler than hello, this should just
     segfault on address `0x0`. Good if you’re having a lot of trouble
-    getting hello to run.
+    getting hello to run. When run through the userland shell the shell
+    should print "sh: child process accessed invalid memory". When run 
+    directly via kernel_execve(), no output is expected. 
 
 -   `/usr/bin/hello` - A simple “Hello world!” test. Getting this to
     execute properly should be a big step in VM.
@@ -442,7 +444,9 @@ These shells will allow you to execute any of the provided binaries
 -   `/usr/bin/args` - Prints command arguments.
 
 -   `/usr/bin/forktest` - Simple program which forks, and prints out
-    everything of note.
+    everything of note. The waitpid called from the child process should 
+    return -1 and ERRNO=10 (ECHILD) since the child process won't have 
+    any child processes of its own.
 
 -   `/bin/uname` - Prints system information.
 
@@ -460,7 +464,10 @@ These shells will allow you to execute any of the provided binaries
 
 -   `/bin/sh` - The shell itself. Yay subshell fun!
 
--   `/usr/bin/spin` - Executes “`while(1);`”.
+-   `/usr/bin/spin` - Executes “`while(1);`”. Without user-mode preemption, 
+    the process will never yield and spin forever. Note that you should still
+    be able to type text as the line discipline code is driven by interrupts and 
+    thus is independant of the scheduler.
 
 -   `/usr/bin/forkbomb` - A forkbomb test which should theoretically run
     forever.
@@ -475,9 +482,9 @@ These shells will allow you to execute any of the provided binaries
 
 -   `/usr/bin/memtest` - Lots of memory management tests (mmap and brk).
 
--   `/usr/bin/eatinodes` - Devours filesystem resources.
+-   `/usr/bin/eatinodes` - Devours filesystem resources. Keeps on creating files until it fails with "could not open file %d: No space left on device.".
 
--   `/usr/bin/eatmem` - Devours kernel memory.
+-   `/usr/bin/eatmem` - Devours kernel memory. 
 
 -   `/bin/ed` - `ed` is the standard text editor.
 
