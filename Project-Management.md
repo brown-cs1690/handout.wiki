@@ -106,7 +106,7 @@ we realize this is also the last part of the book we can be certain everyone wil
 read, so we would like to give a few pieces of advice.
 * It is possible that this is your first exposure to a large code base. You
 should definitely spend some time poring over the existing code, thinking
-about what to implement. Take a look in Appendix B to learn more about
+about what to implement. Take a look in [[Appendix B|Tools]] to learn more about
 working in large codebases.
 * For this and future assignments, it may be helpful to draw out a call graph
 (which functions call which) for the code you will be writing. Taking notes
