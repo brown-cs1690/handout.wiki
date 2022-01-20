@@ -83,7 +83,7 @@ using this method; they are dealt with separately.
 
 As a side note, you will be using linked lists extensively throughout Weenix.
 By this point, you may have looked at the code and seen that some data structures contain list objects or link objects. We provide you with a circular doubly linked list implementation where the links are stored inside of the objects that
-are in the list (hence the link fields inside the objects). Most of this list implementation is provided as a set of inline functions which can be found in the `kernel/util/list.c` and a set of macros in `kernel/util/list.h`. There is also a `list.py` file, which allows you to print and inspect the lists in gdb, which will be very useful for debugging.
+are in the list (hence the link fields inside the objects). Most of this list implementation is provided as a set of inline functions which can be found in the `kernel/util/list.c` and a set of macros in `kernel/include/util/list.h`. There is also a `list.py` file, which allows you to print and inspect the lists in gdb, which will be very useful for debugging.
 
 The trickiest parts of this segment are `do_waitpid()` and `proc_kill_all()`,
 not because they are conceptually difficult, but because it is very easy to accidentally introduce bugs that you will discover much later. As such, you should
