@@ -3,8 +3,7 @@
 You will need to run and compile code for this class in a Linux-based environment. This means you can either ssh onto department machines to work, or you can install Vagrant, a way to manage virtual machines.
  
 ### What is virtualization?
-You’ll no longer have to create a ssh connection or depend on the department machines to run your code
-After setting up your VM, you’ll be able to edit files locally and then compile them in your VM with ease.
+You’ll no longer have to create an ssh connection or depend on the department machines to run your code. After setting up your VM, you’ll be able to edit files locally and then compile them in your VM with ease.
 
 ### Setup
 Follow the instructions to [setup Vagrant here](http://cs.brown.edu/courses/csci1310/2020/assign/labs/lab0.html).
