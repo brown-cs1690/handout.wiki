@@ -12,7 +12,7 @@ Welcome to the handout wiki!
 1.  [[Virtual File System|Virtual File System (167 edition)]]
 2.  [[System V File System|System V File System (167 edition)]]
 
-**Assignments for CS1690 and CS12670:**
+**Assignments for CS1690 and CS2670:**
 ### Introduction  
 * [[Weenix Operating System]]
 * [[Project Management]]
