@@ -37,7 +37,7 @@ Debug messages are organized into many debug modes, each of which can be
 separately hidden or color-coded in the debug output. You can find a
 list of debug modes in `kernel/include/util/debug.h`. The string names
 next to each mode are used to configure which debug modes are displayed
-(the default can be set in `kernel/util/debug.c` and updated
+(the default can be set via `INIT_DBG_MODES` in `kernel/util/debug.c` and updated
 while Weenix is being debugged via the dbg command), and there is also a
 special string name which refers to all debug modes. For example:
 

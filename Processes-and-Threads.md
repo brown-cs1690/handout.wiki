@@ -147,6 +147,7 @@ all threads to terminate normally.
 * Demonstrate that the synchronization primitives work.
 * Create several child processes and force them to terminate out of order,
 making sure they are cleaned up properly.
+* Cancellation. You can have test threads check their `kt_cancelled` field directly to test if this is working.
 
 Keep in mind that this is not an exhaustive list, but you should certainly
 be able to demonstrate each of these tests passing by the end of this assignment.
