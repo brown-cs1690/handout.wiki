@@ -30,7 +30,7 @@ should be used sparingly (for example, for memory allocation during testing). Mo
 `slab_allocators`. A `slab_allocator`, as used in Solaris and Linux, works like
 a cache for memory chunks of a particular size. This reduces both the loss of
 memory through fragmentation and the overhead of manipulating the heap
-directly. Refer to `include/kernel/mm/slab.h` for the slab allocation and freeing functions you will be using.
+directly. Refer to `kernel/include/mm/slab.h` for the slab allocation and freeing functions you will be using.
 
 ## 3.3 Boot Sequence
 Most of the boot sequence is handled by the support code. The last thing the
@@ -123,9 +123,9 @@ critical paths are not executed simultaneously by multiple threads. We make use 
 whose implementations you can find in `kernel/proc/kmutex.S` and 
 `kernel/proc/spinlock.c`. For this assignment, you won't need to use mutexes. They will be used later, however, in the Drivers and S5FS projects, so familiarity with the interface is helpful.
 
-> Note: The implementation of kmutex has been provided in assembly form (`proc/kmutex.S`). We will release the full C source code after the `uthreads` project has completed.
+> Note: The implementation of kmutex has been provided in assembly form. We will release the full C source code after the `uthreads` project has completed.
 
-Note that **spinlocks are necessary only for implementing SMP (symmetric multiprocessing) support, which is not required.** Indeed, you can look at `kernel/proc/spinlock.c` and verify that without the `__SMP__` feature enabled, spinlock operations effectively do nothing. They can be ignored for your purposes.
+Note that **spinlocks are necessary only for implementing SMP (symmetric multiprocessing) support, which is an extension of Weenix and not required.** Indeed, you can look at `kernel/proc/spinlock.c` and verify that without the `__SMP__` feature enabled, spinlock operations effectively do nothing. They can be ignored for your purposes.
 
 ## 3.7 Testing
 It is your responsibility to think of boundary conditions which could potentially
@@ -154,7 +154,7 @@ be able to demonstrate each of these tests passing by the end of this assignment
 
 ### 3.7.1 Setting Up A Test File
 
-If you'd prefer to write tests for Procs in a separate file (and not directly in `initproc_run()`), you can create a new file in `kernel/test/` that mirrors the structure of `s5fstest.c`:
+If you'd prefer to write tests for Procs in a separate file (and not directly in `initproc_run()`), you can create a new file in `kernel/test/` that mirrors the structure of `s5fstest.c` (which contains tests for Weenix's filesystem):
 ```c
 #include "errno.h"
 #include "globals.h"
