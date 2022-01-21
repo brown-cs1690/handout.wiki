@@ -57,7 +57,6 @@ As always, it is important to stress test your terminal code.
 * Have two threads read from the same terminal, which will cause each thread to read every other line. If you’re not sure why this is, ask.
 * Make sure that, if the internal terminal buffer is full, Weenix cleanly discards any excess data that comes in.
 * Ensure that you can have two threads simultaneously writing to the same terminal.
-* Stress test your disk code. This will not be needed until the S5FS assignment, but it is a good idea to make sure it works now.
 * Make sure that you can have multiple threads reading, writing, and verifying data from multiple disk blocks.
 * Think of ways that you can write to a disk and display the data stored there.
 * Note that Weenix does not currently support Caps Lock.
