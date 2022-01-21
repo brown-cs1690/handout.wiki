@@ -92,7 +92,7 @@ We have written some tests for you which you can run from your main process by c
 
 If your VFS implementation is not able to halt cleanly, try these debugging strategies.
 
-0. First make sure weenix can halt cleanly without running `vfstest`. 
+0. First make sure weenix can halt cleanly without running `vfstest`. On kshell creation, there are some ref counts that are created as well, so making sure weenix can halt cleanly before vfstest is a good starting point.
 
 1. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main()`, run `vfstest`, then try to halt weenix (you might start by commenting out all of the test functions in `vfstest_main()`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are codependent! This method certainly takes a while, but this method will most certainly locate the buggy functions. 
 
