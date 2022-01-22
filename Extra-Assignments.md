@@ -273,5 +273,5 @@ porting Apache or nginx to Weenix.
 ### X window system
 
 Depends on signals, graphical display driver with higher resolution than
-$80 \times 25$, mouse driver, etc. You’ll also need a pseudo-terminal
+80x25, mouse driver, etc. You’ll also need a pseudo-terminal
 subsystem, which will be a huge pain.
