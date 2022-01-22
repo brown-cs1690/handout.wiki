@@ -13,4 +13,4 @@ Please use this cs1670-specific [Vagrantfile](https://gist.githubusercontent.com
 
 ### Troubleshooting
 If you’re on a Mac and VirtualBox fails to install, follow these steps to change your security settings in Systems Preferences.
-As always, if you run into any questions or problems, please don’t hesitate to reach out to us on Piazza. Check out this Piazza post for more information and clarifications based on questions from other students so far. 
+As always, if you run into any questions or problems, please don’t hesitate to reach out to us on EdStem. 
