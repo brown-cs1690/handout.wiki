@@ -1,8 +1,6 @@
 # Project Management
 ## 2.1 Introduction
-The first section of this chapter guides the reader through the process of producing a Weenix assignment from the project’s complete source code (useful
-for course instructors), and the second explains how to set up a development
-environment for implementing the assignment yourself (useful for students).
+The first section of this chapter guides the reader through the process of producing a Weenix assignment from the project’s complete source code (useful for course instructors), and the second explains how to set up a development environment for implementing the assignment yourself (useful for students).
 ## 2.2 Preparing Weenix Assignments
 This section will walk you through a sample run of Weenix, and then shows you
 how to remove sections of code from the full implementation to allow you or
@@ -27,8 +25,8 @@ The following is optional, but recommended:
 * cscope (for easier browsing of the Weenix source)
 
 ### 2.2.3   Configuration
-Configuration for Weenix is available through editing the files Config.mk and
-Global.mk, which contain VARIABLE=value assignments in make syntax. Global.mk
+Configuration for Weenix is available through editing the files `Config.mk` and
+`Global.mk`, which contain `VARIABLE=value` assignments in make syntax. `Global.mk`
 contains directives relevant to the environment that Weenix is running in (e.g.
 alternative locations for utilities like python or gdb), while Config.mk is used
 to configure values that affect the behavior of Weenix itself (such as what modules to enable during the compilation process, or the size of the virtual disk to
@@ -43,27 +41,29 @@ You will wish to do this before you attempt to complete the Weenix assignments
 (otherwise, you will find that they have already been done for you!) or before
 you assign them to others.
 
-The script make-weenix-repo.py in the tools/ directory performs this task.
-It removes the contents of specially-marked functions, putting a NOT YET IMPLEMENTED()
+The script `make-weenix-repo.py` in the `tools/` directory performs this task.
+It removes the contents of specially-marked functions, putting a `NOT YET IMPLEMENTED()`
 marker in their place. It also initializes a fresh git repository in the root of the
 source tree for you (or your students) to clone from.
 
 1. Obtain an unmodified copy of the Weenix source tree.
-If you skip this step, you will lose all of your work: the make-weenix-repo.py
+If you skip this step, you will lose all of your work: the `make-weenix-repo.py`
 will obliterate any git history that exists in the current source tree, as well
 as the contents of assignments that are to be removed.
-2. Change into the tools/ directory.
+2. Change into the `tools/` directory.
 
-3. Run ./make-weenix-repo.py --cutextra all --cutsource [ASSIGNMENTS],
-where [ASSIGNMENTS] is a comma-delimited list of the projects you
+3. Run `./make-weenix-repo.py --cutextra all --cutsource [ASSIGNMENTS]`,
+where `[ASSIGNMENTS]` is a comma-delimited list of the projects you
 want to assign (or “all”, without quotes).
 
 For example, suppose you want to implement the S5FS and VM assignments. You should blank the solutions for these assignments, and leave the rest (PROCS, DRIVERS, and VFS) intact. This can be accomplished
 with the command:
 
-`$ ./make-weenix-repo.py --cutextra all --cutsource S5FS,VM`
+```
+./make-weenix-repo.py --cutextra all --cutsource S5FS,VM
+```
 
-The order of the assignments is: PROCS, DRIVERS, VFS, S5FS, and
+The order of the assignments is PROCS, DRIVERS, VFS, S5FS, and
 lastly VM. Remember that each assignment depends on its predecessor in
 order to run. For example, if you wish to start with the VM assignment,
 do not blank any other assignments, or you will find yourself unable to
@@ -71,7 +71,9 @@ run the VM code you write.
 
 As another example, suppose you want start fresh from the first assignment. Run:
 
-`$ ./make-weenix-repo.py --cutextra all --cutsource all`
+```
+./make-weenix-repo.py --cutextra all --cutsource all
+```
 
 4. Update the assignment directives in Config.mk to reflect the first assignment you will work on.
 These are described in detail in the Configuration section.
@@ -86,7 +88,9 @@ For example, if you are starting with the VFS assignment, set your assignment di
 If you are making use of the git repository, you will need to commit this
 change. For example:
 
-`$ git commit -m ’Updated Config.mk assignments directives’ Config.mk`
+```
+git commit -m ’Updated Config.mk assignments directives’ Config.mk
+```
 
 Congratulations: you are now ready to start the assignment. If you need to
 distribute the assignment to others, have them copy (or git clone, if you are
@@ -139,7 +143,9 @@ or potentially just:
 
 `$ make all`
 
-`$ make % defaults to target "all"`
+or
+
+`$ make` as it defaults to target "all"
 
 if the pretty output is more important than the speed of compilation.
 Sometimes, such as after a change in the configuration settings or compiler
@@ -174,7 +180,7 @@ or
 
 `$ ./weenix -n`
 
-The latter will run Weenix with a new disk, which is needed when there is a functional on-disk file system. It is necessary to create a fresh disk the first time S5FS runs, and
+The latter will run Weenix with a new disk, which is needed when there is a functional on-disk file system. It is necessary to create a fresh disk the first time S5FS runs and
 also after any time the disk is corrupted by a buggy kernel or unclean shutdown.
 
 At some point, it may be helpful to use a debugger to aid in the development
