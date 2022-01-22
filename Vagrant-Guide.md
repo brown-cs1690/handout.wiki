@@ -12,5 +12,5 @@ CS131 has an awesome guide written, and it’s been tested by a lot of our TAs w
 Please use this cs1670-specific [Vagrantfile](https://gist.githubusercontent.com/ess476/321a1da04061d8dec24c9f1e9624a2bd/raw/28ebfb144a4f0b3a8d0d6f38388bb40e0e8a78f7/Vagrantfile) (also in the uthreads stencil!), instead of the one provided in the guide. 
 
 ### Troubleshooting
-If you’re on a Mac and VirtualBox fails to install, follow these steps to change your security settings in Systems Preferences.
+If you’re on a Mac and VirtualBox fails to install, follow [these steps](https://medium.com/@DMeechan/fixing-the-installation-failed-virtualbox-error-on-mac-high-sierra-7c421362b5b5) to change your security settings in Systems Preferences.
 As always, if you run into any questions or problems, please don’t hesitate to reach out to us on EdStem. 
