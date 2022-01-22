@@ -186,4 +186,3 @@ contributions to the project.
 Finally, thanks to the innumerable students who have implemented Weenix
 over the years. We hope the knowledge you gained in the process has
 served you well.
-

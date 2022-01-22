@@ -12,14 +12,14 @@
 
 * Click on the green “Code” button. This will pull up a module with some information on how to get the repository on your local computer from the online repository.
 
-* Click on the clipboard icon to copy and paste the highlighted link. Navigate to the command line. Run: `git clone <what you copy and pasted>`(Please do not click “Download ZIP”. This will download the repository without version control, and render it not possible to submit your solution to Github this way.) You may need to set up your own personal access token in order to clone the repository. 
+* Click on the clipboard icon to copy and paste the highlighted link. Navigate to the command line. Run: `git clone <what you copy and pasted>`(Please do not click “Download ZIP”. This will download the repository without version control, and render it not possible to submit your solution to Github this way.) You may need to set up your own [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) in order to clone the repository. 
 
 You can now open the folder in your favorite text editor and start coding!
 
 # Handing In
 
 You will be handing in using your Github repository through Gradescope. If this is your first time using Gradescope:
-* Please sign up or sign in using your Brown email [here](gradescope.com). 
+* Please sign up using your Brown email [here](gradescope.com). 
 * In order to facilitate anonymous grading, we ask that you edit the Full Name field for your account into an anonymous string, feel free to use something like https://www.random.org/strings/ to generate a random string. 
     * Please make sure the email contains your name so we can keep track of who you are and assign you a grade at the end of the semester! If you already have a Gradescope account with an anonymous name, but with an anonymous email, that is also fine, just make sure to indicate that in the Onboarding Form. 
 
@@ -33,4 +33,4 @@ Click on the assignment that you are submitting for.
 
 Feel free to upload your assignment as many times as you like before the deadline.
 
-The assignment stencils will come with executables that allow you to test your code in a Linux environment. You can setup a VM (following in the [[Vagrant Guide]]), or clone the repository and work over ssh or FastX on the department machines.
+Make sure to test your code in a Linux environment before submitting! You can setup a VM (following in the [[Vagrant Guide]]), or clone the repository and work over [SSH](https://cs.brown.edu/about/system/connecting/ssh/) or [FastX](https://cs.brown.edu/about/system/connecting/fastx/) on the department machines.

@@ -1,6 +1,6 @@
 ## Getting Started
 
-To get started accept the [Weenix Assignment]() from GitHub classroom.
+To get started accept the [Weenix Assignment]() from GitHub classroom. Make sure to read the section "Work from home" before running Weenix. 
 
 To run Weenix, use the following commands from the project root:
 ```bash
@@ -13,7 +13,7 @@ Your Weenix should run and then panic with the following error:
 ```
 initproc_start(): Not yet implemented: PROCS: initproc_start, file main/kmain.c, line 167
 ```
-If this happens, you are all set to start working on [[Procs|Processes-and-Threads]]! (Note that all future assignment handouts are already on the Wiki).
+If this happens, you are all set to start working on [[Procs|Processes-and-Threads]]! (Note that all future assignment handouts are already on the [[Wiki|Home]]).
 
 Note that although we're providing some functions, you'll still have to implement everything listed by the output of `make nyi`.
 
@@ -22,14 +22,14 @@ Note that although we're providing some functions, you'll still have to implemen
 There are a few options if you want to work from home:
 1. SSH -- Tom implemented Weenix just by SSHing from his Windows machine into the department machines, which works well if you use a terminal-based text editor. You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. 
 2. Virtual machine -- this will be discussed further down below, in the section on "Vagrant".
-3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix.
+3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the README found in your repository. 
 
 ## Vagrant
 If you want to work on Weenix on your own machine, we recommend using [Vagrant](http://www.vagrantup.com/). Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. You'll also need a virtualizer, such as VirtualBox or VMWare. To get this working:
 
 1. Clone your Weenix repository from GitHub Classroom onto your computer.
 2. Follow our [[Vagrant Guide]] to set up your VM. (The Vagrantfile is already provided in the repository). 
-3. Install an X server and an SSH client. Most people probably already have one installed (XQuartz on Mac; PuTTY, MobaXTerm, or Xming on Windows), particularly if you've set up SSH with X11 forwarding.
+3. Install an X server and an SSH client. Most people probably already have one installed XQuartz on Mac; PuTTY, MobaXTerm, or Xming on Windows), particularly if you've set up SSH with X11 forwarding.
 4. In your Weenix repository on your home computer, run `vagrant up` from the terminal on macOS or Linux, or the command prompt on Windows. Vagrant will traverse up until it finds the Vagrantfile at the root of the repository, create a VM with the correct specifications, and launch it in the background (headless). This will take some time.
 
 After these steps, your virtual machine will be setup. You'll be able to SSH into the machine (with X11 forwarding), by running `vagrant ssh -- -Y` in a terminal on macOS. If you're on Windows, running this command may fail, but it will give you information that you can use to configure an SSH session in MobaXTerm or another SSH client, which you can use to SSH in to the VM. Once you're SSH'd in, run `cd /vagrant`. You should see your shared Weenix directory. You can compile and run Weenix from here. 
