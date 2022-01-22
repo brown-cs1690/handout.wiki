@@ -72,4 +72,15 @@ Note that for each of these functions, we provide to you a list of error conditi
 
 ## 5.6 Testing
 You should have lots of good test code. What does this mean? It means that you should be able to demonstrate fairly clearly – via TTY I/O and debug statements – that you have successfully implemented as much as possible without having S5FS yet. Moreover, you want to be sure that your reference counts are correct (when your Weenix shuts down, `vfs_shutdown()` will check reference counts and panic if something is wrong). Note that you must make sure you are actually shutting down cleanly (i.e. see the “Weenix halted cleanly” message), otherwise this check might not have happened successfully. Basically, convince yourself that this works and get ready for the next assignment – implementing the real file system.
-We have written some tests for you which you can run from your main process by calling `vfstest_main`, which is defined in `test/vfstest/vfstest.c`. Be sure to add a function prototype for vfstest main at the top of the source file where you call the function. Note that the existence of vfstest is not an excuse for not writing your own tests.
+
+We have written some tests for you which you can run from your main process by calling `vfstest_main`, which is defined in `test/vfstest/vfstest.c`. Be sure to add a function prototype for vfstest main at the top of the source file where you call the function. 
+
+If your VFS implementation is not able to halt cleanly, try these debugging strategies.
+
+0. First make sure weenix can halt cleanly without running `vfstest`. On kshell creation, there are some ref counts that are created as well, so making sure weenix can halt cleanly before vfstest is a good starting point.
+
+1. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main()`, run `vfstest`, then try to halt weenix (you might start by commenting out all of the test functions in `vfstest_main()`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are codependent! This method certainly takes a while, but this method will most certainly locate the buggy functions. 
+
+2. Set a conditional breakpoint on vref() for the vnode of interest. [This](https://undo.io/resources/gdb-watchpoint/conditional-breakpoints/) is a guide for conditional breakpoints that may help. Essentially, you can break on the function `vref()` if `vnode->vn_vno` equals some number. This method can be tedious as sometimes vnodes are referenced many times. However, it can provide a great starting point, or narrow down your potentially buggy functions.
+
+Note that the existence of vfstest is not an excuse for not writing your own tests.
