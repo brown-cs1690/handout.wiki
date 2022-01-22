@@ -4,7 +4,7 @@ Welcome to the handout wiki!
 1. [[Vagrant Guide]] 
 2. [[Github and Gradescope]]
 
-**Assignments for both CS1670, CS1690, and CS2670:**
+**Assignments for CS1670, CS1690, and CS2670:**
 1. [[uthreads]]
 2. [[mthreads]]
 

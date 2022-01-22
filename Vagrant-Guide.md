@@ -1,6 +1,6 @@
 # Virtual Machine Setup
  
-You will need to run and compile code for this class in a Linux-based environment. This means you can either ssh onto department machines to work, or you can install Vagrant, a way to manage virtual machines.
+You will need to run and compile code for this class in a Linux-based environment. This means you can either use department machines to work, or you can install Vagrant, a way to manage virtual machines. Note that as of right now, VirtualBox does not support virtualization for ARM processors, thus we recommend that you either use [ssh](https://cs.brown.edu/about/system/connecting/ssh/) or [FastX](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely and locally on department machines.  
  
 ### What is virtualization?
 You’ll no longer have to create a ssh connection or depend on the department machines to run your code
