@@ -132,9 +132,9 @@ ones listed first, more specialized ones later).
 
 -   Inspecting the contents at a particular memory address.
 
--   Using watchpoints.[^1]
+-   Using watchpoints.<sup>1</sup>
 
--   Conditional breakpoints.[^2]
+-   Conditional breakpoints.<sup>2</sup>
 
 -   Inspecting the contents of registers.
 
@@ -144,7 +144,7 @@ there are a few more specific topics that are helpful in some cases.
 
 ### Add repetitive commands to `init.gdb`
 
-Sometimes, you find yourself repeatedly executing several commands to get into a particular state where you can debug something. If you find yourself typing the same thing over and over, you can temporarily add these commands to the end of the `init.gdb` file in the project root directory, and they will be run automatically every time you launch Weenix under GDB!
+Sometimes, you find yourself repeatedly executing several commands to get into a particular state where you can debug something. If you find yourself typing the same thing over and over, you can temporarily add these commands to the end of the `init.gdb` file in the project root directory, and they will be run automatically every time you launch Weenix under gdb!
 
 ### Debugging Multiple Threads
 
@@ -152,13 +152,13 @@ Although this does not relate directly to Weenix, you will frequently be
 debugging multithreaded programs. Debugging in the presence of multiple
 threads is usually the same as debugging single-threaded programs, but
 the place where it differs is in cases like deadlock. If you are
-debugging a program in `gdb` and it deadlocks, you can hit `Ctrl-C` to
+debugging a program in gdb and it deadlocks, you can hit `Ctrl-C` to
 pause the program. Then, you can inspect the stack trace as usual. If
 you need to check the other threads (perhaps the first one you were
 given wasn’t the one in a deadlock, or maybe you want to see what other
 threads are contributing to the deadlock) you can see a list of threads
 using “`info threads`” and can switch to thread `N` by typing
-“`thread N`” (substitute the real thread number for `N` in that
+`thread N` (substitute the real thread number for `N` in that
 command).
 
 Another note about multiple threads (particularly if you might be
@@ -319,10 +319,7 @@ make an educated guess about which region might correspond to
 Then, load the debugging symbols starting at the address which
 corresponds to the beginning of that region.
 
-[^1]: Watchpoints do not work with all the simulators which Weenix will
+<sup>1</sup> Watchpoints do not work with all the simulators which Weenix will
     run on.
 
-[^2]: Conditional breakpoints do not work with all simulators which
-    Weenix will run on. To get similar functionality, add an `if`
-    statement to your code with the condition you care about and set a
-    breakpoint inside there.
+<sup>2</sup> Conditional breakpoints do not work with all simulators which Weenix will run on. To get similar functionality, add an `if` statement to your code with the condition you care about and set a breakpoint inside there.
