@@ -237,7 +237,7 @@ the correctness of key functions by disabling/enabling preemption.
 In general, it is safest to disable preemption for long as possible within
 your functions (but don't forget to re-enable it before every `return`!).
 There may also be cases with nested preemption; we deal with this by letting
-each thread keep track of its own no_prempt_count.
+each thread keep track of its own `no_prempt_count`.
 
 Dealing with Dead Threads: The Reaper
 -------------------------------------
@@ -255,7 +255,7 @@ Error Reporting
 As a rule, one should use the standard error types defined in `errno.h`
 (although it should not be necessary to include this file to use the
 values) and as mentioned in the *pthreads* `man` page. Following the POSIX
-specification return the proper error value from the function, or '0' if
+specification, return the proper error value from the function, or '0' if
 no error occurs.
 
 Compiling and Testing
@@ -316,4 +316,4 @@ such a situation you will need to use `gdb` to debug your program.
 Handing In
 ==========
 
-To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the cs1670_reformat script (you have to download clang-format and have it in the same directory) to improve the format of your code, but you will not be graded on style as long as your code is readable. 
+To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded on style as long as your code is readable. 
