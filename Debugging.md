@@ -132,9 +132,9 @@ ones listed first, more specialized ones later).
 
 -   Inspecting the contents at a particular memory address.
 
--   Using watchpoints.<sup>1</sup>
+-   Using watchpoints.<sup>[1](#myfootnote1)</sup>
 
--   Conditional breakpoints.<sup>2</sup>
+-   Conditional breakpoints.<sup>[2](#myfootnote2)</sup>
 
 -   Inspecting the contents of registers.
 
@@ -319,7 +319,7 @@ make an educated guess about which region might correspond to
 Then, load the debugging symbols starting at the address which
 corresponds to the beginning of that region.
 
-<sup>1</sup> Watchpoints do not work with all the simulators which Weenix will
+<a name="myfootnote1">1</a>: Watchpoints do not work with all the simulators which Weenix will
     run on.
 
-<sup>2</sup> Conditional breakpoints do not work with all simulators which Weenix will run on. To get similar functionality, add an `if` statement to your code with the condition you care about and set a breakpoint inside there.
+<a name="myfootnote2">2</a> Conditional breakpoints do not work with all simulators which Weenix will run on. To get similar functionality, add an `if` statement to your code with the condition you care about and set a breakpoint inside there.
