@@ -208,7 +208,6 @@ You can then make a `.h` file which declares `procstest_main()`, and `#include` 
         - Check out the following sections of the Weenix Wiki - [[Tools]], [[Weenix Operating System]], [[Getting Started with Weenix]], and [[Debugging]]. Not everything in Debugging is relevant right now, but you should read enough of these sections to get what you need for Procs, and to reinforce that they’ll be useful as references later on.
         - Now, after all that reading, open up the Weenix source code, and run `make nyi` to see a list of the functions you need to implement for Procs.
         - Note that the Weenix source is organized by project, so (until VM) you won’t need to jump between dozens of files at a time while writing code.
-        - Read through the files where you’ll need to write code for Procs, and their corresponding header files.
-        - (For a `.c` file named `kernel/project/file.c`, the corresponding header is usually `kernel/include/project/file.h`).
+        - Read through the files where you’ll need to write code for Procs, and their corresponding header files. (For a `.c` file named `kernel/project/file.c`, the corresponding header is usually `kernel/include/project/file.h`)
         - Often, the files with the smallest number of functions to implement are a good place to start writing code, so for Procs, try filling out the functions in `kernel/proc/kthread.c`.
         - Cheers!
