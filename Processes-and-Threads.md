@@ -146,7 +146,7 @@ that multiple threads are running and that they are working properly.
 * Try exiting your kernel both by running `proc_kill_all()` and by allowing
 all threads to terminate normally. 
     * Note that if `proc_kill_all()` is called by the init process, the init process will terminate and therefore the kernel will exit, and so any testing after the call to `proc_kill_all()` will not run. To test `proc_kill_all()` without causing the kernel to exit, call `proc_kill_all()` from some process other than the init process. In that case, all processes EXCEPT the init process should be terminated, so the init process can go on to run subsequent tests.
-* Demonstrate that the synchronization primitives work.
+* Demonstrate that the synchronization primitives work (even though you don't implement these, they make use of thread scheduling)
 * Create several child processes and force them to terminate out of order,
 making sure they are cleaned up properly.
 * Cancellation. You can have test threads check their `kt_cancelled` field directly to test if this is working.
