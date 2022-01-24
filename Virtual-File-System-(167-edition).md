@@ -94,11 +94,11 @@ Note that the existence of `vfstest` is not an excuse for not writing your own t
 
 ## Debugging
 
-As always, we recommend using gdb to help debug. You may also find that using print statements useful (we suggest enabling the VFS mode, found in `kernel/util/debug.c`)—see the [[Appendix on Debugging|Debugging]] for more information. One tricky part of implementing a virtual file system is managing the reference counts of vnodes. If there are reference counts that are nonzero when they shouldn’t be, you waste memory and Weenix panics on shutdown. 
+As always, we recommend using gdb to help debug. You may also find that using print statements useful (we suggest enabling the VFS mode, found in `kernel/util/debug.c`)—see the [[Appendix on Debugging|Debugging]] for more information. One tricky part of implementing a virtual file system is managing the reference counts of vnodes. 
 
 If your Weenix is not able to halt cleanly, we recommend trying to follow this debugging strategy:
 
-1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some ref counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point.
+1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point.
 
 2. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main`, run `vfstest`, then try to halt Weenix (you might start by commenting out all of the test functions in `vfstest_main`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are codependent! 
 
