@@ -92,7 +92,7 @@ We have written some tests for you which you can run from your main process by c
 
 Note that the existence of `vfstest` is not an excuse for not writing your own tests, though the tests provided are fairly comprehensive.
 
-## Debugging
+## 5.7 Debugging
 
 As always, we recommend using gdb to help debug. You may also find that using print statements useful (we suggest enabling the VFS mode, found in `kernel/util/debug.c`)—see the [[Appendix on Debugging|Debugging]] for more information. One tricky part of implementing a virtual file system is managing the reference counts of vnodes. 
 
