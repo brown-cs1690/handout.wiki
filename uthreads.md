@@ -174,7 +174,9 @@ to `uthread_join()` is made. Happily, since
 you are writing the scheduling mechanism, you know that a call to
 `uthread_cond_wait()` will not return randomly (as it might with
 *pthreads*). Therefore, you should not need to use condition variable
-guards as much in code which uses *uthreads*. If you need a refresher on
+guards as much in code which uses *uthreads*. 
+
+If you need a refresher on
 these subjects, feel free to consult the [CS033 slides on pthreads](https://cs0330-fall21.github.io/lecture/32Threads2X.pdf).
 
 <p align="center">
