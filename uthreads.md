@@ -27,7 +27,9 @@ description of the CPU state, you should be able to save the current
 state and exchange it with another state (which has either been
 previously saved or constructed by hand). This enables the operating
 system to suspend and resume execution of programs at will, and also
-enables you to write a user-land threads package.
+enables you to write a user-land threads package. As a note, "user-land"
+refers to threads run in user-mode that are created by user applications
+(as opposed to a kernel thread, which is directly supported by the OS).
 
 Let's try an example. Say you have threads *T<sub>A</sub>*, *T<sub>B</sub>*, and *T<sub>C</sub>* with
 contexts *C<sub>A</sub>*, *C<sub>B</sub>*, and *C<sub>C</sub>* of which *T<sub>A</sub>* is currently running.
