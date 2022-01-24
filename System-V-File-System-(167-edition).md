@@ -23,8 +23,6 @@ The System V File System, or “S5FS,” is a file system based on the original 
 
 In completing the S5FS assignment, you will provide its implementation for the full VFS interface. You will come across many different S5FS objects that interact with each other. Most of these object types are on-disk data structures – that is, the memory they occupy is actually being saved to disk (the only S5FS type which is not backed by disk is the struct representing the file system itself).
 
-Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
-
 Disk Layout
 -----------
 <p align=center>
