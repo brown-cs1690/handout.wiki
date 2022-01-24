@@ -287,7 +287,9 @@ Make sure to test all sorts of situations with lots of threads at
 different priority levels. The `Makefile` included with the assignment
 will compile a simple test program which uses the *uthreads* functions,
 just to get you started (run `./test` from the directory your *uthreads*
-library is in). **If it runs and exits cleanly, most of your basic**
+library is in). The expected output is to first get "hello" from each 
+thread 9 times. Next, each thread will exit and be joined.
+**If it runs and exits cleanly, most of your basic**
 **functionality is working, but be sure to test more complicated cases.**
 
 Judicious use of `assert()` will help you both understand your threads
