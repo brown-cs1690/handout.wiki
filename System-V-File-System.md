@@ -27,7 +27,7 @@ Next, there is an array containing all the inodes for the file system. Each inod
 
 If an inode is not free, it represents a file presently on disk. The inode holds of the size of the file, the type of the file (whether it is a directory, character device, block device, or a regular file), the number of links to the file from other locations in the file system, and where the data blocks of the file are stored on disk.
 
-If an inode is free, it need only be marked as empty and contain the inode number of the next free inode in the free list (or `-1` if it is the last element in the list). This link is stored in the `s5_freesize` field (you can think of that field as being a `union` whose interpretation depends on whether the inode is free or not).
+If an inode is free, it need only be marked as empty and contain the inode number of the next free inode in the free list (or `-1` if it is the last element in the list). Note that the inode number is of type `uint32_t`, so to check for `-1`, you will have to cast it, like so: `(uint32_t)-1`. This link is stored in the `s5_freesize` field (you can think of that field as being a `union` whose interpretation depends on whether the inode is free or not).
 
 <p align=center>
 [[figures/s5fs/inode_with_indirect_block.svg]]
