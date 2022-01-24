@@ -87,7 +87,7 @@ The userland function to request a file block is `s5_get_file_block()`. It's a f
 
 
 ### Disk Block Request
-To request a specific disk block for S5FS, we could use `s5_get_disk_block()`. It's a disk-level wrapper which handles some synchronization and state checking. It will request memory object of a disk(which is a block device) by `mobj_get_pframe()`. Since this time we use operations for block device memory object, it will actually trigger the `block_fill_pframe()` which is implemented `drivers/blockdev.c` (basically calling the readblock for the disk). `s5_release_disk_block()` will unlock the page frame's mutex. To be notice, the data will be written back to the disk only when `vnode_destructor()` is reached, it will flush all the pframes related to this vnode.
+To request a specific disk block for S5FS, we could use `s5_get_disk_block()`. It's a disk-level wrapper which handles some synchronization and state checking. The `forwrite` field should be set to 1 when you are writing a changed vnode back to disk, and set to 0 when you are just reading from the vnode. It will request memory object of a disk(which is a block device) by `mobj_get_pframe()`. Since this time we use operations for block device memory object, it will actually trigger the `block_fill_pframe()` which is implemented `drivers/blockdev.c` (basically calling the readblock for the disk). `s5_release_disk_block()` will unlock the page frame's mutex. To be notice, the data will be written back to the disk only when `vnode_destructor()` is reached, it will flush all the pframes related to this vnode.
 
 
 ### Tips
