@@ -4,7 +4,7 @@ System V File System
 Logistics
 ------------
 
-Accept the assignment here!
+Accept the assignment [here](https://github.com/brown-cs1690/2022-s5fs-stencil)!
 
 The stencil for this assignment is a partially completed version of Weenix. This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `proc/` or `drivers/`.  
 
