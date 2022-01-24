@@ -10,6 +10,8 @@ In completing the S5FS assignment, you will provide its implementation for the f
 
 Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
 
+For those in 1670, the project is due on **May 13th, 11:59 PM**.
+
 Disk Layout
 -----------
 <p align=center>
