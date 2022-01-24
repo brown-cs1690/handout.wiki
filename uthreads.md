@@ -170,13 +170,12 @@ In general, the *uthreads* assignment has been designed to behave like a
 system you are familiar with, *pthreads*. As such, it has functions to
 create, detach, and join threads. As with *pthreads*, if an undetached
 thread finishes executing, its cleanup should be deferred until a call
-to `uthread_join()` is made. The functions for dealing with mutexes and
-condition variables should be pretty straightforward as you are familiar
-with their expected functionality from the DB assignment. Happily, since
+to `uthread_join()` is made. Happily, since
 you are writing the scheduling mechanism, you know that a call to
 `uthread_cond_wait()` will not return randomly (as it might with
 *pthreads*). Therefore, you should not need to use condition variable
-guards as much in code which uses *uthreads*.
+guards as much in code which uses *uthreads*. If you need a refresher on
+these subjects, feel free to consult the [CS033 slides on pthreads](https://cs0330-fall21.github.io/lecture/32Threads2X.pdf).
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/44309688/105413931-cc2c1e00-5c04-11eb-98ed-1841fa8fa777.png" alt="Life cycle of a uthread" height="400" />
@@ -192,7 +191,7 @@ taken away from the thread that is running). Handling multiple CPUs (the
 ability to run more than one thread concurrently) is beyond the scope of
 this assignment. These simplifications allow you to forgo taking locks on global *uthreads*
 data structures if you do not call a function that might put the thread
-to sleep while modifying the data. This should greatly simplify writing
+to sleep while modifying the data (and will not be preempted). This should greatly simplify writing
 all the code in this assignment.
 
 Swapping Contexts
@@ -237,7 +236,7 @@ the correctness of key functions by disabling/enabling preemption.
 In general, it is safest to disable preemption for long as possible within
 your functions (but don't forget to re-enable it before every `return`!).
 There may also be cases with nested preemption; we deal with this by letting
-each thread keep track of its own `no_prempt_count`.
+each thread keep track of its own `no_preempt_count`.
 
 Dealing with Dead Threads: The Reaper
 -------------------------------------
