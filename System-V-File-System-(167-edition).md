@@ -12,7 +12,7 @@ To build Weenix: `make clean all` or `make all` (use make clean all if you've ch
 
 To run Weenix:
 * Normally: `./weenix -n`
-* With GDB: `./weenix -d`
+* With GDB: `./weenix -d gdb`
 
 For more info see: [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix)
 
