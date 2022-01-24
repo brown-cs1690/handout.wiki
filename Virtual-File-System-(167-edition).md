@@ -62,14 +62,14 @@ Note that you do not have to handle mounting a file system on top of an existing
 
 ## 5.1.4 Getting Started
 In this assignment, as before, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree. You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
-Remember to turn the `VFS` project on in `Config.mk` and make clean your project before you try to run your changes. As always, you can run `make nyi` to see which functions must be implemented.
+As always, you can run `make nyi` to see which functions must be implemented.
 The following is a brief check-list of all the features which you will be adding to Weenix in this assignment.
 - Setting up the file system: `fs/vfs.c - fs/vnode.c - fs/file.c`
 - The ramfs file system: `fs/ramfs/ramfs.c` (provided in the support code)
 - Path name to vnode conversion: `fs/namev.c`
 - Opening files: `fs/open.c`
 - VFS syscall implementation: `fs/vfs_syscall.c`
-Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`.
+Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`, as well as `include/fs/stat.h` and `include/fs/fctnl.h`. 
 
 ## 5.2 The ramfs File System
 The `ramfs` file system is an extremely simple file system that provides a basic implementation of all the file system operations except those that operate on a page level. There is no need for the page operations until VM, by which point you will have implemented S5FS. Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
