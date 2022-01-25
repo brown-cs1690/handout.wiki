@@ -10,7 +10,7 @@ Welcome to the handout wiki!
 
 **Assignments for CS1670 only:**
 1.  [[Virtual File System|Virtual File System (167 edition)]]
-2.  [[System V File System|System V File System (167 edition)]]
+2.  [[System V File System]]
 
 **Assignments for CS1690 and CS2670:**
 ### Introduction  
