@@ -471,7 +471,7 @@ These shells will allow you to execute any of the provided binaries
 -   `/usr/bin/spin` - Executes “`while(1);`”. Without user-mode preemption, 
     the process will never yield and spin forever. Note that you should still
     be able to type text as the line discipline code is driven by interrupts and 
-    thus is independant of the scheduler.
+    thus is independent of the scheduler.
 
 -   `/usr/bin/forkbomb` - A forkbomb test which should theoretically run
     forever.
