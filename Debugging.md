@@ -254,7 +254,8 @@ This will allow you to see the address of the instruction
 which was running (and perhaps more importantly, the name of its
 containing function), the stack pointer, and any other registers which
 might be needed to figure out what the processor was doing, as if you froze
-program execution right before the page fault. This trick
+program execution right before the page fault. Running `backtrace` in **gdb** will also
+provide the full function call stack, as you would expect. This trick
 is especially useful when you also load in the symbol file for the
 user-level process, as the next section will show.
 
