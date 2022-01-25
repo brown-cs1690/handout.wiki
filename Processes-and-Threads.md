@@ -183,7 +183,7 @@ You can then make a `.h` file which declares `procstest_main()`, and `#include` 
 ## 3.8 Frequently Asked Questions
 
 - **What are the spinlocks for?**
-    - You'll notice many references to spinlocks throughout the Procs code. These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.
+    - You'll notice many references to spinlocks throughout the Procs code (as well as code for other projects). These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.
 
 - **If Weenix is a non-preemptive kernel, what are functions like `preemption_enable()` and `preemption_disable()` for?**
     - The codebase for Weenix actually does provide for a preemptive kernel, but we're not requiring you to implement the kernel in this way.
