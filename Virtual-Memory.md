@@ -54,8 +54,8 @@ to. These numbers are all stored at page resolution instead of byte
 Therefore, defining sub-page level permissions wouldn't make sense since 
 they would not be enforced by the memory management unit (MMU). 
 
-For example a memory region could span from page 2000 to 2005 and be 
-backed by a memory object corresponding to a file with offset 3. In this
+For example a memory region could span from page 2000 to 2005, be backed by 
+a memory object corresponding to a file and have offset 3. In this
 example, the virtual page 2000 (which is at address 2000\*PAGE_SIZE) 
 should contain the content of the 3rd page of the file 
 (bytes 3\*PAGE_SIZE to 4\*PAGE_SIZE - 1).
@@ -210,9 +210,10 @@ final product.
 
 The second method would be to collapse shadow chains during `fork()`.
 This requires a relatively easy traversal of the forking process’ object
-chains, where you shift the pages from any objects with a single child
-down to their child and then deallocate the objects. You should
-implement this for your final product inside your fork logic.
+chains, where you shift the pages from any objects with a single reference
+back to their parent process’s memory object, and then deallocate the 
+now-useless intermediate objects. You should implement this for your final 
+product inside your fork logic.
 
 System Calls
 ------------
