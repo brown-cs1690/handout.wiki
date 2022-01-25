@@ -260,7 +260,7 @@ just to get you started (run `./test` from the directory your *uthreads*
 library is in). As a note, the threads may not print 'hello' in exact
 order. If it runs and exits cleanly, most of your basic functionality is 
 working, but be sure to test more complicated cases. There are also a 
-series of preemption tests which you can run with './preemptive_test \<test\>'
+series of preemption tests which you can run with `./preemptive_test <test>`
  where \<test\> is a test number, 0 through 6.
 
 Judicious use of `assert()` will help you both understand your threads

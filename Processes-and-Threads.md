@@ -1,27 +1,28 @@
 # Processes and Threads
-## 3.1 Introduction
-This assignment, colloquially referred to as “Procs”, will provide the basic
-building blocks for the Weenix operating system: threads, processes, and synchronization primitives. These objects are implemented fully in kernel code, and interactions with user-level processes and threads will not be possible until you implement virtual memory in a later assignment.
 
-Writing an operating system can be complicated, so much of the code to do
-basic kernel operations such as memory allocation and page table management
-has already been written. These are either beyond the scope of the project or
+See the [FAQ](#38-frequently-asked-questions) for some common questions about this assignment!
+
+## 3.1 Introduction
+This assignment, “Procs”, provides the basic
+building blocks for the Weenix operating system: threads, processes, and synchronization primitives. These objects are implemented fully in kernel code, and interactions with user-level processes and threads will not be possible until you implement virtual memory at the end of the semester.
+
+Much of the code to do basic kernel operations such as memory allocation and page table management
+is provided for you. These features are either beyond the scope of the project or
 are too time consuming for too little value. While modifications to the support
-code are fully possible, significant changes to the provided interfaces make errors
+code are allowed, significant changes to the provided interfaces make errors
 far more likely and make it harder to ask for help. However, it is important for
-you to be able to take ownership of the code. Though it is usually too time-consuming to write the entire system from scratch, by the end of the project,
-you should have a good (if high-level) understanding of all the code involved.
-This will certainly be true by the VM assignment, which will involve putting the final touches
-on the kernel.
+you to be able to take ownership of the code, so by the end of the project,
+you should have a strong (high-level) understanding of all the code involved.
+High-level familiarity with all the parts of Weenix is critical for the final project, VM, which involves putting final touches on the kernel across many different parts of the codebase.
 
 At the end of this first assignment, the kernel will be able to run several
-threads and processes concurrently in kernel mode. It is important to emphasize
-that a strong test suite is critical. For this assignment, test code must be added
+threads and processes concurrently in kernel mode.
+A strong test suite for this project is critical, because bugs in Procs will present in very strange ways if you wait until a later project to write exhaustive tests. For this assignment, test code must be added
 directly into the boot sequence for the kernel, but in later assignments there
 will be several additional ways to add tests in a cleaner, more modular way.
 
 ## 3.2 Kernel Memory Management
-As mentioned above, this has been fully implemented for you, but take a moment
+As mentioned above, this has been fully implemented for you, but, because you need to use this code often, take a moment
 to look around `kernel/include/mm/kmalloc.h`, `kernel/include/mm/slab.h`
 and `kernel/mm/slab.c` to familiarize yourself with the memory management
 interface. The functions `kmalloc()` and `kfree()` exist as kernel-space work-alikes
@@ -36,8 +37,8 @@ directly. Refer to `kernel/include/mm/slab.h` for the slab allocation and freein
 Most of the boot sequence is handled by the support code. The last thing the
 boot loader does is execute the function `kmain()`, which initializes the support
 subsystems and then calls `initproc_start()`.
-At this point, we are running in the idle process, which is created with the call to `proc_idleproc_init()` right before `kmain()` is executed. We are still in the boot sequence here, which means that we do not
-have a thread context in which to properly execute (note that `curthr` is set to `NULL` in `proc_idleproc_init()`). We cannot block, and we cannot execute user code. The idle process is a special process that is core-specific - this means that it won't be on the thread list and is only used in `core_switch()` when switching the current thread and process. Feel free to take a look at `core_switch()` in `kernel/proc/sched.c` to understand this better. 
+At this point, we are running in the idle process (PID 0), which is created with the call to `proc_idleproc_init()` right before `kmain()` is executed. We are still in the boot sequence here, which means that we do not
+have a thread context in which to properly execute anything (note that `curthr` is set to `NULL` in `proc_idleproc_init()`). We cannot block, and we cannot execute user code. The idle process is a special process that is core-specific - this means that it won't be on the thread list and is only used in `core_switch()` when switching the current (non-idle) thread/process (remember that each Weenix process only ever has 1 thread) to another non-idle thread/process. Feel free to take a look at `core_switch()` in `kernel/proc/sched.c` to understand this better. 
 
 The goal of `initproc_start()` is to set up the first kernel
 thread and process, which together are called the init process, and execute its
@@ -69,7 +70,7 @@ metadata. Killing a process is equivalent to killing its threads and vice versa.
 The lifecycle of threads and processes is relatively straightforward. When
 a process is created, a thread should be added to it and the process should be
 made runnable by adding its thread to the run queue. If a process exits and
-it still has child processes, it should reassign those children to the init process,
+it still has child processes, it should reassign those children to the init process (the first non-idle process, PID 1),
 which, after performing some system setup, will sit in a loop collecting orphaned
 processes. When a thread attempts to exit the current process, the process must
 clean itself up, because each process only has one thread. Once a thread finishes cleaning up its current task, it makes a call to the process code (`proc_thread_exiting()`) to indicate it is exiting so that the process can do any final cleanup on the thread data structure.
@@ -93,7 +94,7 @@ test the edge cases of these functions early and often throughout the developmen
 Once you have created processes and threads, you will need a way to run these
 threads and switch between them. In most operating systems, you must worry
 about thread priorities or quality of service assurances, which requires wait
-queue as well as run queue optimizations, but the scheduler for Weenix consists only of first-in-first-out queues, a function to switch between the contexts of
+queue as well as run queue optimizations. The Weenix scheduler is much simpler - it consists only of first-in-first-out queues, a function to switch between the contexts of
 two threads, and a few higher-level functions to abstract away the details of the
 queues from the caller. There is also a `core_switch()` function which handles the actual
 updating of `curproc` and `curthr` - this is implemented for you, but it's important to
@@ -104,9 +105,9 @@ In particular, there is a single run queue from which threads are dequeued
 (only when the running thread yields control explicitly) and switched onto the
 processor. There are also many wait queues in the system, most of which will
 be used as a part of some mutex. When a thread reaches the front of its wait
-queue, it can be woken up, which involves putting it on the run queue, waiting
-for it to reach the head of the run queue, and then being switched onto the
-processor by some other thread running the switching routine.
+queue, it can be woken up, which requires putting it on the run queue. 
+When the thread reaches the head of the run queue, it should then be switched onto the
+processor by the thread running the switching routine (think about which thread should be doing the switching).
 
 Switching between threads is the most tricky code in this area, but again, this part
 is implemented in `core_switch()`. It takes the first thread off of the run queue, 
@@ -114,7 +115,7 @@ sets the global variables for current thread and current process to
 point at the new thread and its process, then switches into the new context, all
 with interrupts blocked. If the run queue is empty, it calls `load_balance()` to 
 attempt to "steal" a thread from another core. However, this isn't relevant for 
-you, because Weenix will not be making use of multiple cores. 
+you, because Weenix will not be making use of multiple cores (`load_balance()` does nothing at all unless the `SMP` feature is enabled). 
 
 ## 3.6 Synchronization Primitives
 
@@ -125,7 +126,7 @@ whose implementations you can find in `kernel/proc/kmutex.S` and
 
 > Note: The implementation of kmutex has been provided in assembly form. We will release the full C source code after the `uthreads` project has completed.
 
-Note that **spinlocks are necessary only for implementing SMP (symmetric multiprocessing) support, which is an extension of Weenix and not required.** Indeed, you can look at `kernel/proc/spinlock.c` and verify that without the `__SMP__` feature enabled, spinlock operations effectively do nothing. They can be ignored for your purposes.
+Note that **spinlocks are necessary only for implementing SMP (symmetric multiprocessing) support, which is an extension of Weenix and not required.** Indeed, you can look at `kernel/proc/spinlock.c` and verify that without the `SMP` feature enabled, spinlock operations effectively do nothing. They can be ignored for your purposes.
 
 ## 3.7 Testing
 It is your responsibility to think of boundary conditions which could potentially
@@ -133,8 +134,8 @@ cause problems in your kernel. Testing is an important part of software
 development, and if you cannot demonstrate that your kernel works properly,
 we will assume that it does not.
 
-As mentioned earlier, you should run all your test code from the init process’s
-main function (for lack of a better location), although you can add a new file to
+For lack of a better location, you should run all your test code from the init process’s
+main function (`initproc_run()` in `kernel/main/kmain.c`), although you can add a new file to
 hold your tests (See 3.7.1 below). To be in the best shape possible before moving on, you should
 be able to test all of the following situations.
 
@@ -143,8 +144,9 @@ that multiple threads are running and that they are working properly.
 * Demonstrate that threads and processes exit cleanly.
 * Ensure all the edge cases of `do_waitpid()` work correctly.
 * Try exiting your kernel both by running `proc_kill_all()` and by allowing
-all threads to terminate normally.
-* Demonstrate that the synchronization primitives work.
+all threads to terminate normally. 
+    * Note that if `proc_kill_all()` is called by the init process, the init process will terminate and therefore the kernel will exit, and so any testing after the call to `proc_kill_all()` will not run. To test `proc_kill_all()` without causing the kernel to exit, call `proc_kill_all()` from some process other than the init process. In that case, all processes EXCEPT the init process should be terminated, so the init process can go on to run subsequent tests.
+* Demonstrate that the synchronization primitives work (even though you don't implement these, they make use of thread scheduling)
 * Create several child processes and force them to terminate out of order,
 making sure they are cleaned up properly.
 * Cancellation. You can have test threads check their `kt_cancelled` field directly to test if this is working.
@@ -194,3 +196,21 @@ You can then make a `.h` file which declares `procstest_main()`, and `#include` 
 
 - **How should I debug my implementation?**
     - See the [[Debugging]] page for lots of info on various strategies for debugging in Weenix!
+
+- **Which process is PID 0? PID 1?**
+    - The idle process (which waits in a loop to perform context switches between other threads) has PID 0. The init process (which performs some setup and then waits in a loop to collect orphaned processes) has PID 1.
+
+- **I’m feeling overwhelmed by the codebase - where should I start?**
+    - We recommend the following:
+        - Read this entire handout!(!!)
+        - Read the gear up slides - [find them here](https://brown-cs1690.github.io/brown-cs167-s22/#/resources)
+        - Check out all of the provided support code referenced by the handout - you don’t need to understand it deeply yet, but you’ll be using it a lot, and it will be hard to write any code of your own without a basic idea of what’s already done for you. Especially important are 
+            - `kernel/include/mm/slab.h` 
+            - `kernel/include/util/list.h`
+            - `kernel/include/util/debug.h`
+        - Check out the following sections of the Weenix Wiki - [[Tools]], [[Weenix Operating System]], [[Getting Started with Weenix]], and [[Debugging]]. Not everything in Debugging is relevant right now, but you should read enough of these sections to get what you need for Procs, and to reinforce that they’ll be useful as references later on.
+        - Now, after all that reading, open up the Weenix source code, and run `make nyi` to see a list of the functions you need to implement for Procs.
+        - Note that the Weenix source is organized by project, so (until VM) you won’t need to jump between dozens of files at a time while writing code.
+        - Read through the files where you’ll need to write code for Procs, and their corresponding header files. (For a `.c` file named `kernel/project/file.c`, the corresponding header is usually `kernel/include/project/file.h`)
+        - Often, the files with the smallest number of functions to implement are a good place to start writing code, so for Procs, try filling out the functions in `kernel/proc/kthread.c`.
+        - Cheers!

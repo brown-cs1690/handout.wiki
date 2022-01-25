@@ -4,7 +4,7 @@ System V File System
 Logistics
 ------------
 
-Accept the assignment here!
+Accept the assignment [here](https://github.com/brown-cs1690/2022-s5fs-stencil)!
 
 The stencil for this assignment is a partially completed version of Weenix. This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `proc/` or `drivers/`.  
 
@@ -12,7 +12,7 @@ To build Weenix: `make clean all` or `make all` (use make clean all if you've ch
 
 To run Weenix:
 * Normally: `./weenix -n`
-* With GDB: `./weenix -d`
+* With GDB: `./weenix -d gdb`
 
 For more info see: [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix)
 
@@ -23,7 +23,7 @@ The System V File System, or “S5FS,” is a file system based on the original 
 
 In completing the S5FS assignment, you will provide its implementation for the full VFS interface. You will come across many different S5FS objects that interact with each other. Most of these object types are on-disk data structures – that is, the memory they occupy is actually being saved to disk (the only S5FS type which is not backed by disk is the struct representing the file system itself).
 
-Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
+This project is due on **May 13th at 11:59 PM**.
 
 Disk Layout
 -----------
@@ -42,7 +42,7 @@ Next, there is an array containing all the inodes for the file system. Each inod
 
 If an inode is not free, it represents a file presently on disk. The inode holds of the size of the file, the type of the file (whether it is a directory, character device, block device, or a regular file), the number of links to the file from other locations in the file system, and where the data blocks of the file are stored on disk.
 
-If an inode is free, it need only be marked as empty and contain the inode number of the next free inode in the free list (or `-1` if it is the last element in the list). This link is stored in the `s5_freesize` field (you can think of that field as being a `union` whose interpretation depends on whether the inode is free or not).
+If an inode is free, it need only be marked as empty and contain the inode number of the next free inode in the free list (or `-1` if it is the last element in the list). Note that the inode number is of type `uint32_t`, so to check for `-1`, you will have to cast it, like so: `(uint32_t)-1`. This link is stored in the `s5_freesize` field (you can think of that field as being a `union` whose interpretation depends on whether the inode is free or not).
 
 <p align=center>
 [[figures/s5fs/inode_with_indirect_block.svg]]
@@ -83,11 +83,11 @@ The Weenix caching system uses two different types of objects: page frames, whic
 In general, to get a particular page frame from a memory object, you should call the `mobj_get_pframe()` function on the memory object you wish to get the page from. The data stored in the page is stored at the location pointed to by the page frame’s `pf_addr` field. If the call to `mobj_get_pframe()` requests a page frame for writing to, the returned page frame will be marked so that it will be cleaned (the changes will be written back to disk) later. The cleaning process uses callbacks in the disk’s memory object to write the data back to disk. Importantly, `mobj_get_pframe()` returns with the requested page frame's mutex locked so don't forget to call `pframe_release()` once you're finished using it to unlock the page frame again. 
 
 ### File Block Request
-The userland function to request a file block is `s5_get_file_block()`. It's a file-system level wrapper. it will actually call the get_pframe operation of s5fs memory object, which is implemented by `s5fs_get_pframe()`. This function is implemented by stencil, but we still suggest to look through it as well as the function `s5_file_block_to_disk_block()`. These two function illustrates how s5fs inode could tell which block on the disk should be read. In addition, it shows the way to deal with some special situations like sparse block, which is an empty block from the prespective of s5fs, but could be dirty on the disk. These two function might give you some ideas of how `s5_alloc_block()` should be implemented.
+The userland function to request a file block is `s5_get_file_block()`. It's a file-system level wrapper. It will actually call the get_pframe operation of s5fs memory object, which is implemented by `s5fs_get_pframe()`. This function is implemented by stencil, but we still suggest to look through it as well as the function `s5_file_block_to_disk_block()`. These two function illustrates how s5fs inode could tell which block on the disk should be read. In addition, it shows the way to deal with some special situations like sparse block, which is an empty block from the prespective of s5fs, but could be dirty on the disk. These two function might give you some ideas of how `s5_alloc_block()` should be implemented.
 
 
 ### Disk Block Request
-To request a specific disk block for S5FS, we could use `s5_get_disk_block()`. It's a disk-level wrapper which handles some synchronization and state checking. It will request memory object of a disk(which is a block device) by `mobj_get_pframe()`. Since this time we use operations for block device memory object, it will actually trigger the `block_fill_pframe()` which is implemented `drivers/blockdev.c` (basically calling the readblock for the disk). `s5_release_disk_block()` will unlock the page frame's mutex. To be notice, the data will be written back to the disk only when `vnode_destructor()` is reached, it will flush all the pframes related to this vnode.
+To request a specific disk block for S5FS, we could use `s5_get_disk_block()`. It's a disk-level wrapper which handles some synchronization and state checking. The `forwrite` field should be set to 1 when you are writing a changed vnode back to disk, and set to 0 when you are just reading from the vnode. It will request memory object of a disk(which is a block device) by `mobj_get_pframe()`. Since this time we use operations for block device memory object, it will actually trigger the `block_fill_pframe()` which is implemented `drivers/blockdev.c` (basically calling the readblock for the disk). `s5_release_disk_block()` will unlock the page frame's mutex. To be notice, the data will be written back to the disk only when `vnode_destructor()` is reached, it will flush all the pframes related to this vnode.
 
 
 ### Tips
@@ -98,7 +98,7 @@ Error Handling
 
 You always need to check for things that can go wrong. When an error condition occurs, you should return `-errno` where `errno` is the error number that indicates the type of error that occurred. For example, if you run out of free data blocks when attempting to write to a new block of a file, you should return `-ENOSPC`. You should *always* check the return value from non-void functions you call, and if the returned value is negative you often need to propagate it up. Returning `-1` or setting the current thread’s `-errno` variable is not correct.
 
-However, it is also important that your VFS code check for as many errors as possible, so that each file system that it runs need not check the same error cases. If you know that some error condition should always be dealt with at the VFS layer, you should assert that it does not occur in the S5FS layer to identify bugs in your implementation while you develop.
+If you know that some error condition should always be dealt with at the VFS layer, you should assert that it does not occur in the S5FS layer to identify bugs in your implementation while you develop.
 
 We have tried to indicate some errors that you should check for in the comments, but we have probably not mentioned all of them, so you should go over your code thoroughly to make sure that you handle all possible errors.
 
@@ -128,4 +128,4 @@ We have written some tests for you which you can run from your main process by c
 
 Be sure that your link counts are correct (`calculate_refcounts()` will calculate the counts for you). Note that you *must* make sure you are actually shutting down cleanly (i.e. see the “Weenix halted” message). Reference count issues will prevent Weenix from shutting down cleanly.
 
-To ease the difficulty of debugging your file system code, we have provided a couple of utilities to help you develop. The `fsmaker` utility will come in handy for inspecting blocks, inodes, and other data structures on your virtual machine’s disk. To read more about how to use `fsmaker`, run `fsmaker –help` from the root of your development directory. Your disks are stored in files on the host operating system (the `user/disk*.img` files), and must be passed to `fsmaker` as an argument. Also, running the `./weenix` script with the `-n` option will create a brand new disk for you and fill it with a bunch of sample files and directories. To begin this assignment, you must use this option at least once, otherwise you will not have a disk to work with.
+To ease the difficulty of debugging your file system code, we have provided a couple of utilities to help you develop. The `fsmaker` utility will come in handy for inspecting blocks, inodes, and other data structures on your virtual machine’s disk. To read more about how to use `fsmaker`, run `./fsmaker –h` from the root of your development directory. Your disks are stored in files on the host operating system (the `user/disk*.img` files), and must be passed to `fsmaker` as an argument. Also, running the `./weenix` script with the `-n` option will create a brand new disk for you and fill it with a bunch of sample files and directories. To begin this assignment, you must use this option at least once, otherwise you will not have a disk to work with.

@@ -62,14 +62,14 @@ Note that you do not have to handle mounting a file system on top of an existing
 
 ## 5.1.4 Getting Started
 In this assignment, as before, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree. You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
-Remember to turn the `VFS` project on in `Config.mk` and make clean your project before you try to run your changes. As always, you can run `make nyi` to see which functions must be implemented.
+As always, you can run `make nyi` to see which functions must be implemented.
 The following is a brief check-list of all the features which you will be adding to Weenix in this assignment.
 - Setting up the file system: `fs/vfs.c - fs/vnode.c - fs/file.c`
 - The ramfs file system: `fs/ramfs/ramfs.c` (provided in the support code)
 - Path name to vnode conversion: `fs/namev.c`
 - Opening files: `fs/open.c`
 - VFS syscall implementation: `fs/vfs_syscall.c`
-Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`.
+Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`, as well as `include/fs/stat.h` and `include/fs/fctnl.h`. 
 
 ## 5.2 The ramfs File System
 The `ramfs` file system is an extremely simple file system that provides a basic implementation of all the file system operations except those that operate on a page level. There is no need for the page operations until VM, by which point you will have implemented S5FS. Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
@@ -90,12 +90,16 @@ You should have lots of good test code. What does this mean? It means that you s
 
 We have written some tests for you which you can run from your main process by calling `vfstest_main`, which is defined in `test/vfstest/vfstest.c`, or by running the `vfstest` command in the kshell. Be sure to add a function prototype for vfstest main at the top of the source file where you call the function. A fully working VFS implementation should be able to run `vfstest` multiple times in succession and still halt cleanly.
 
-If your VFS implementation is not able to halt cleanly, try these debugging strategies.
+Note that the existence of `vfstest` is not an excuse for not writing your own tests, though the tests provided are fairly comprehensive.
 
-0. First make sure weenix can halt cleanly without running `vfstest`. On kshell creation, there are some ref counts that are created as well, so making sure weenix can halt cleanly before vfstest is a good starting point.
+## 5.7 Debugging
 
-1. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main()`, run `vfstest`, then try to halt weenix (you might start by commenting out all of the test functions in `vfstest_main()`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are codependent! This method certainly takes a while, but this method will most certainly locate the buggy functions. 
+As always, we recommend using gdb to help debug. You may also find that using print statements useful (we suggest enabling the VFS mode, found in `kernel/util/debug.c`)—see the [[Appendix on Debugging|Debugging]] for more information. One tricky part of implementing a virtual file system is managing the reference counts of vnodes. 
 
-2. Set a conditional breakpoint on vref() for the vnode of interest. [This](https://undo.io/resources/gdb-watchpoint/conditional-breakpoints/) is a guide for conditional breakpoints that may help. Essentially, you can break on the function `vref()` if `vnode->vn_vno` equals some number. This method can be tedious as sometimes vnodes are referenced many times. However, it can provide a great starting point, or narrow down your potentially buggy functions.
+If your Weenix is not able to halt cleanly, we recommend trying to follow this debugging strategy:
 
-Note that the existence of vfstest is not an excuse for not writing your own tests, though the tests provided are fairly comprehensive.
+1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point.
+
+2. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main`, run `vfstest`, then try to halt Weenix (you might start by commenting out all of the test functions in `vfstest_main`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are codependent! 
+
+3. Set a conditional breakpoint on `vref` for the vnode of interest. [This](https://undo.io/resources/gdb-watchpoint/conditional-breakpoints/) is a guide for conditional breakpoints that may help. Essentially, you can break on the function `vref` if `vnode->vn_vno` equals some number. This method can be tedious as sometimes vnodes are referenced many times. However, it can provide a great starting point, or narrow down your potentially buggy functions.

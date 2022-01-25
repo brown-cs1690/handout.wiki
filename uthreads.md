@@ -13,7 +13,7 @@ If this is your first time installing a Github Classroom assignment, or you need
 
 Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Vagrant Guide|Vagrant-Guide]] for more details. 
 
-To get started accept the Github assignment linked here. Be sure to make commits frequently so you won’t lose your work!. This project is due on **Feb 9th at 11:59 PM ET**. 
+To get started accept the Github assignment linked here. Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 9th at 11:59 PM ET**. 
 
 Background
 ==========
@@ -27,7 +27,9 @@ description of the CPU state, you should be able to save the current
 state and exchange it with another state (which has either been
 previously saved or constructed by hand). This enables the operating
 system to suspend and resume execution of programs at will, and also
-enables you to write a user-land threads package.
+enables you to write a user-land threads package. As a note, "user-land"
+refers to threads run in user-mode that are created by user applications
+(as opposed to a kernel thread, which is directly supported by the OS).
 
 Let's try an example. Say you have threads *T<sub>A</sub>*, *T<sub>B</sub>*, and *T<sub>C</sub>* with
 contexts *C<sub>A</sub>*, *C<sub>B</sub>*, and *C<sub>C</sub>* of which *T<sub>A</sub>* is currently running.
@@ -49,7 +51,7 @@ etc.). Threads contain a context, not the other way around.
 
 The other little bit of magic that you will be (indirectly) employing is
 interpositioning, which Professor Doeppner touched on briefly in his
-lectures on Linkers and Loaders in CS033. When you run an executable
+[lectures on Linkers and Loaders in CS033](https://cs0330-fall21.github.io/lecture/24linkX.pdf). When you run an executable
 that is using your *uthreads* package, some system calls will be
 interposed on by our wrapper code. This is done so that we can effect
 the rescheduling of a thread whenever it calls a system call that would
@@ -170,13 +172,13 @@ In general, the *uthreads* assignment has been designed to behave like a
 system you are familiar with, *pthreads*. As such, it has functions to
 create, detach, and join threads. As with *pthreads*, if an undetached
 thread finishes executing, its cleanup should be deferred until a call
-to `uthread_join()` is made. The functions for dealing with mutexes and
-condition variables should be pretty straightforward as you are familiar
-with their expected functionality from the DB assignment. Happily, since
+to `uthread_join()` is made. Happily, since
 you are writing the scheduling mechanism, you know that a call to
 `uthread_cond_wait()` will not return randomly (as it might with
-*pthreads*). Therefore, you should not need to use condition variable
-guards as much in code which uses *uthreads*.
+*pthreads*).
+
+If you need a refresher on
+these subjects, feel free to consult the [CS033 slides on pthreads](https://cs0330-fall21.github.io/lecture/32Threads2X.pdf).
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/44309688/105413931-cc2c1e00-5c04-11eb-98ed-1841fa8fa777.png" alt="Life cycle of a uthread" height="400" />
@@ -192,7 +194,7 @@ taken away from the thread that is running). Handling multiple CPUs (the
 ability to run more than one thread concurrently) is beyond the scope of
 this assignment. These simplifications allow you to forgo taking locks on global *uthreads*
 data structures if you do not call a function that might put the thread
-to sleep while modifying the data. This should greatly simplify writing
+to sleep while modifying the data (and will not be preempted). This should greatly simplify writing
 all the code in this assignment.
 
 Swapping Contexts
@@ -237,7 +239,7 @@ the correctness of key functions by disabling/enabling preemption.
 In general, it is safest to disable preemption for long as possible within
 your functions (but don't forget to re-enable it before every `return`!).
 There may also be cases with nested preemption; we deal with this by letting
-each thread keep track of its own `no_prempt_count`.
+each thread keep track of its own `no_preempt_count`.
 
 Dealing with Dead Threads: The Reaper
 -------------------------------------
@@ -288,7 +290,9 @@ Make sure to test all sorts of situations with lots of threads at
 different priority levels. The `Makefile` included with the assignment
 will compile a simple test program which uses the *uthreads* functions,
 just to get you started (run `./test` from the directory your *uthreads*
-library is in). **If it runs and exits cleanly, most of your basic**
+library is in). The expected output is to first get "hello" from each 
+thread 9 times. Next, each thread will exit and be joined.
+**If it runs and exits cleanly, most of your basic**
 **functionality is working, but be sure to test more complicated cases.**
 
 Judicious use of `assert()` will help you both understand your threads

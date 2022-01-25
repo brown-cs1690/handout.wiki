@@ -49,8 +49,11 @@ In order to manage address spaces, you must maintain each process’ list
 of virtual memory areas. Each memory region is essentially a range of
 virtual page numbers, a memory object, and the page offset into that
 memory object that the first page of the virtual memory area corresponds
-to. Make sure that you understand why these numbers are all stored at
-page resolution instead of byte (address) resolution. 
+to. These numbers are all stored at page resolution instead of byte 
+(address) resolution because x86 paging manages memory at page granularity.
+Therefore, defining sub-page level permissions wouldn't make sense since 
+they would not be enforced by the MMU. 
+
 For example a memory region could span from page 2000 to 2005 and be 
 backed by a memory object corresponding to a file with offset 3. In this
 example, the virtual page 2000 (which is at address 2000\*PAGE_SIZE) 
