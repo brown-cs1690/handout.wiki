@@ -579,9 +579,7 @@ linking, check out the appendix for more information.
 
 Turning dynamic linking on will make the above tests even more thorough.
 For instance, the test using `forkbomb` and `eatmem` simultaneously is
-notoriously hard to get right in the presence of dynamic linking - a
-phantom bug might cause your `pageoutd` to thrash back and forth between
-two pages if you’re not careful.
+notoriously hard to get right in the presence of dynamic linking.
 
 Conclusion
 ----------
