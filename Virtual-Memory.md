@@ -394,7 +394,7 @@ Remember that the only difference between the parent and child processes
 is the return value of `fork()`. By 64-bit x86 convention, this value is
 returned in the `rax` register, which should be set in the context
 values of both threads. You should also revisit your implementation of
-the `proc_exit()` function to make sure that your implementation is
+the `proc_cleanup()` function to make sure that your implementation is
 releasing all resources it should.
 
 Note that a simpler, less correct implementation of `fork()` can
