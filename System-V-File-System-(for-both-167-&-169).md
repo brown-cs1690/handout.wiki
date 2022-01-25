@@ -18,7 +18,7 @@
 >
 > For 2022, this project is due on **Friday, May 13th at 11:59 PM**.
 
-> ### For 169 students:
+> ### For 169/267 students:
 > Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
 >
 > Also, it is important that your VFS code check for as many errors as possible, so that each file system that it runs need not check the same error cases.
