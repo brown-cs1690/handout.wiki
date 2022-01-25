@@ -16,7 +16,7 @@
 >
 > For more info see: [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix)
 >
-> For 2022, this project is due on **Friday, May 13th at 11:59 PM**.
+> This project is due on **Friday, May 13th at 11:59 PM**.
 >
 > Note that for this assignment, you're provided a complete VFS implementation, so you do **NOT** need to do any additional error handling at the VFS level.
 
