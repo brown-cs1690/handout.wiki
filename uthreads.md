@@ -258,7 +258,10 @@ As a rule, one should use the standard error types defined in `errno.h`
 (although it should not be necessary to include this file to use the
 values) and as mentioned in the *pthreads* `man` page. Following the POSIX
 specification, return the proper error value from the function, or '0' if
-no error occurs.
+no error occurs. As you may have noticed, there is an `errno` field in
+the struct for a uthread (as well as a global variable), while you may 
+not use these in your implementation, these are here in the case that you 
+use this package in code that makes system calls. 
 
 Compiling and Testing
 =====================
@@ -320,4 +323,4 @@ such a situation you will need to use `gdb` to debug your program.
 Handing In
 ==========
 
-To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded on style as long as your code is readable. 
+To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded on style. 

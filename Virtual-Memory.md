@@ -52,7 +52,7 @@ memory object that the first page of the virtual memory area corresponds
 to. These numbers are all stored at page resolution instead of byte 
 (address) resolution because x86 paging manages memory at page granularity.
 Therefore, defining sub-page level permissions wouldn't make sense since 
-they would not be enforced by the MMU. 
+they would not be enforced by the memory management unit (MMU). 
 
 For example a memory region could span from page 2000 to 2005 and be 
 backed by a memory object corresponding to a file with offset 3. In this
@@ -369,9 +369,9 @@ undone.
 
     -   `c_pdptr` - the page table pointer
 
-    -   `c_eip` - function pointer for `userland_entry()`
+    -   `c_rip` - function pointer for `userland_entry()`
 
-    -   `c_esp` - the value returned by `fork_setup_stack()`
+    -   `c_rsp` - the value returned by `fork_setup_stack()`
 
     -   `c_kstack` - the top of the new thread’s kernel stack
 
@@ -394,7 +394,7 @@ Remember that the only difference between the parent and child processes
 is the return value of `fork()`. By 64-bit x86 convention, this value is
 returned in the `rax` register, which should be set in the context
 values of both threads. You should also revisit your implementation of
-the `proc_exit()` function to make sure that your implementation is
+the `proc_cleanup()` function to make sure that your implementation is
 releasing all resources it should.
 
 Note that a simpler, less correct implementation of `fork()` can
@@ -579,9 +579,7 @@ linking, check out the appendix for more information.
 
 Turning dynamic linking on will make the above tests even more thorough.
 For instance, the test using `forkbomb` and `eatmem` simultaneously is
-notoriously hard to get right in the presence of dynamic linking - a
-phantom bug might cause your `pageoutd` to thrash back and forth between
-two pages if you’re not careful.
+notoriously hard to get right in the presence of dynamic linking.
 
 Conclusion
 ----------
