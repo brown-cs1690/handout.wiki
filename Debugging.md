@@ -239,11 +239,23 @@ the address the fault is happening on. However, this doesn’t tell you
 the context under which the page fault was generated, such as the stack
 or the section of code that was running. To find these, the easiest way
 is to inspect the stored context of the process that generated the
-pagefault. This will allow you to see the address of the instruction
+pagefault.
+
+To do this, use the following in **gdb**:
+> `break dump_registers` - when you start GDB
+>
+> `continue`             - run until you hit a crash
+>
+> `next`                 - sometimes you may need to step into `dump_registers`
+>
+> `restore_regs regs`    - restore the registers from the saved context on the stack
+
+This will allow you to see the address of the instruction
 which was running (and perhaps more importantly, the name of its
 containing function), the stack pointer, and any other registers which
-might be needed to figure out what the processor was doing. This trick
-comes in especially handy when you also load in the symbol file for the
+might be needed to figure out what the processor was doing, as if you froze
+program execution right before the page fault. This trick
+is especially useful when you also load in the symbol file for the
 user-level process, as the next section will show.
 
 ### Debugging processes from the kernel debugger
