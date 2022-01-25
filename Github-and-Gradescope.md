@@ -23,7 +23,7 @@ You will be handing in using your Github repository through Gradescope. If this 
 * In order to facilitate anonymous grading, we ask that you edit the Full Name field for your account into an anonymous string, feel free to use something like https://www.random.org/strings/ to generate a random string. 
     * Please make sure the email contains your name so we can keep track of who you are and assign you a grade at the end of the semester! If you already have a Gradescope account with an anonymous name, but with an anonymous email, that is also fine, just make sure to indicate that in the Onboarding Form. 
 
-The entry code to the class (1670 and 2670) is **RWN7J6**. There are no Gradscope assignments for the projects in Weenix, as the process for grading Weenix is done separately. 
+The entry code to the class (1670 and 2670) is **RWN7J6**. There are no Gradescope assignments for the projects in Weenix, as the process for grading Weenix is done separately. 
 
 Click on the assignment that you are submitting for.
 * Under “Submission Method”, please select Github. 
