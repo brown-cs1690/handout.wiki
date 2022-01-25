@@ -120,7 +120,8 @@ except where noted.
 If you have never used `gdb` before, we recommend finding online and
 reading it. Before you read more advanced or Weenix-specific debugging
 tips, make sure you can use the following `gdb` features (most important
-ones listed first, more specialized ones later).
+ones listed first, more specialized ones later). Check out this helpful 
+list of frequently used commands [here](/files/gdb-refcard.pdf).
 
 -   Compiling with symbols.
 
