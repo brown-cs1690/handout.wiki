@@ -52,7 +52,7 @@ memory object that the first page of the virtual memory area corresponds
 to. These numbers are all stored at page resolution instead of byte 
 (address) resolution because x86 paging manages memory at page granularity.
 Therefore, defining sub-page level permissions wouldn't make sense since 
-they would not be enforced by the MMU. 
+they would not be enforced by the memory management unit (MMU). 
 
 For example a memory region could span from page 2000 to 2005 and be 
 backed by a memory object corresponding to a file with offset 3. In this
