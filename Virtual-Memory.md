@@ -369,9 +369,9 @@ undone.
 
     -   `c_pdptr` - the page table pointer
 
-    -   `c_eip` - function pointer for `userland_entry()`
+    -   `c_rip` - function pointer for `userland_entry()`
 
-    -   `c_esp` - the value returned by `fork_setup_stack()`
+    -   `c_rsp` - the value returned by `fork_setup_stack()`
 
     -   `c_kstack` - the top of the new thread’s kernel stack
 
