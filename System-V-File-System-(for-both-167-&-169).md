@@ -6,7 +6,7 @@
 > The stencil for this assignment is a partially completed version of Weenix.
 > This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `proc/` or `drivers/`.
 >
-> To build Weenix: `make clean all` or `make all` (use make clean all if you've changed a header file)
+> To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file)
 > 
 > To run Weenix:
 > 
