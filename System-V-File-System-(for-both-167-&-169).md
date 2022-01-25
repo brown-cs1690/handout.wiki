@@ -115,7 +115,7 @@ You need to implement:
 
 ## Testing
 
-Your test cases should demonstrate clearly that all functions have been tested properly. While much of the functionality of S5FS will be tested by the tests you used for VFS, there are several cases that may require a bit more thought:
+Your test cases should demonstrate clearly that all functions have been tested properly. While much of the functionality of S5FS will be tested by `vfstest`, there are several cases that may require a bit more thought:
 
 - Indirect blocks. (The `hamlet` file on your virtual disk is provided as an example of a file which needs an indirect block, but don’t forget to check the case where you need to allocate one at runtime as well.)
 
