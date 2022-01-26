@@ -105,9 +105,9 @@ in `fs/vfs_syscall.c` there is also:
                  const char *type);
     int do_umount(const char *target);
 
-You will also want to read the Hackers Guide section about reference
+<!-- You will also want to read the Hackers Guide section about reference
 counting for information about special conventions used when reference
-counting mount point `vnode_t`s.
+counting mount point `vnode_t`s. -->
 
 Now comes the hard part: implementing these functions is not enough. As
 was noted in the previous section, setting up the `vn_mount` field will
