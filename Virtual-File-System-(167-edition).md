@@ -97,7 +97,7 @@ Note that the existence of `vfstest` is not an excuse for not writing your own t
 
 As always, we recommend using gdb to help debug. You may also find that using print statements useful (we suggest enabling the VFS mode, found in `kernel/util/debug.c`)—see the [[Appendix on Debugging|Debugging]] for more information. One tricky part of implementing a virtual file system is managing the reference counts of vnodes. 
 
-If your Weenix is not able to halt cleanly, we recommend trying to follow this debugging strategy:
+If your Weenix is not able to halt cleanly due to reference counts, we recommend trying to follow this debugging strategy:
 
 1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point.
 
