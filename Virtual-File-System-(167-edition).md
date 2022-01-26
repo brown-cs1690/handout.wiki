@@ -46,7 +46,7 @@ For every new pointer to a `vnode_t` or a `file_t`, it may be necessary to incre
 
 **VERY Important Note:** Acquiring a vnode via `vget_locked()` automatically locks the vnode to synchronize access. As a consequence of this locking you have to be careful not to cause a deadlock. If you have a parent directory it is generally safe to lock a child of this directory. However, if you want to lock any two other vnodes you should use `vlock_in_order`.
 
-~~Note that you may have to add to your old **procs** code in order to properly manage reference counts.~~ **(for 167 you may assume that processes properly manage reference counts when exiting)**
+**You may assume that processes properly manage reference counts when exiting.**
 
 Keeping reference counts correct is one of the toughest parts of the virtual file system. In order to make sure it is being done correctly, some sanity checking is done at shutdown time to make sure that all reference counts make sense. If they do not, the kernel will panic, alerting you to bugs in your file system. Below we discuss a few complications with this system.
 
@@ -77,7 +77,7 @@ The `ramfs` file system is an extremely simple file system that provides a basic
 
 ## 5.3 Pathname to vnode Conversion
 At this point you will have a file system mounted, but still no way to convert a pathname into the vnode associated with the file at that path. This is where the `fs/namev.c` functions come into play.
-There are multiple functions which work together to implement all of our name-to-vnode conversion needs. There is a summary in the source code comments. Keeping track of vnode reference counts can be tricky here, make sure you understand exactly when reference counts are being changed. Copious commenting and [[debug|debugging]] statements will serve you well.
+There are multiple functions which work together to implement all of our name-to-vnode conversion needs. There is a summary in the source code comments. Keeping track of vnode reference counts can be tricky here, make sure you understand exactly when reference counts are being changed. Copious commenting and [[debug|Debugging]] statements will serve you well.
 
 ## 5.4 Opening Files
 These functions allow you to actually open files in a process. When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.
