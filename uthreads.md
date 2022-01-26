@@ -323,4 +323,4 @@ such a situation you will need to use `gdb` to debug your program.
 Handing In
 ==========
 
-To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded on style (`cs1670_reformat *.c *.h`). 
+To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded on style (`./cs1670_reformat *.c *.h`). 
