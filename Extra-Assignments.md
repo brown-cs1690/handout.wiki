@@ -116,8 +116,7 @@ of mounted file systems still needs to be special cased. You will need
 to think about the code you wrote for and which code will need to be
 different in order to handle mounting correctly. The amount of code you
 will need to write is small, but you need to find the right functions to
-write it. All of the code should go into functions which you wrote for .
-You do not need to modify functions which you wrote for other projects
+write it. You do not need to modify functions which you wrote for other projects
 or functions which you did not write originally. Also remember some of
 the system calls have errors specific to mounting which you might not
 have worried about before (e.g. What happens when you try to link a file
