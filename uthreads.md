@@ -51,7 +51,7 @@ etc.). Threads contain a context, not the other way around.
 
 The other little bit of magic that you will be (indirectly) employing is
 interpositioning, which Professor Doeppner touched on briefly in his
-[lectures on Linking and Libraries in CS033](https://cs0330-fall21.github.io/lecture/30libraryX.pdf). When you run an executable
+[lectures on Linking and Libraries in CS033](https://cs0330-fall21.github.io/lecture/30libraryX.pdf) (slide XXX-27). When you run an executable
 that is using your *uthreads* package, some system calls will be
 interposed on by our wrapper code. This is done so that we can effect
 the rescheduling of a thread whenever it calls a system call that would
