@@ -259,9 +259,9 @@ As a rule, one should use the standard error types defined in `errno.h`
 values) and as mentioned in the *pthreads* `man` page. Following the POSIX
 specification, return the proper error value from the function, or '0' if
 no error occurs. As you may have noticed, there is an `errno` field in
-the struct for a uthread (as well as a global variable), while you may 
-not use these in your implementation, these are here in the case that you 
-use this package in code that makes system calls. 
+the struct for a uthread, and while you don't need to use it in your implementation, 
+these are here in the case that you use this package in code that 
+makes system calls, which set `errno`. 
 
 Compiling and Testing
 =====================
