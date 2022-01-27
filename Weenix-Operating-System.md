@@ -23,7 +23,7 @@ have a choice between doing either:
 -   All five assignments.
 
 -   A separate threads library assignment followed by two of the Weenix
-    assignments ([[Virtual File System|Virtual File System (167 edition)]] and [[System V File System|System V File System (167 edition)]]).
+    assignments ([[Virtual File System|Virtual File System (167 edition)]] and [[System V File System|System V File System]]).
 
 Students pursuing the former option are assigned a mentor from the
 course staff who will be a source of clarification or hints if the
