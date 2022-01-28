@@ -320,7 +320,7 @@ the data structures used for buffering are getting clobbered since
 interpositions and thus yields control around each individual call to
 `write()`. -->
 If you are going to write a program to test your *uthreads*,
-consider using a combination of `sprintf()` and `write()` like is done
+consider using a combination of `sprintf()` and `write()` following what is done
 in the test program the TAs provide for you. 
 
 <!-- As described above,
