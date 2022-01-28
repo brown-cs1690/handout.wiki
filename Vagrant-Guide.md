@@ -8,7 +8,7 @@ You’ll no longer have to create an ssh connection or depend on the department 
 ### Setup
 Follow the instructions to [setup Vagrant here](https://docs.google.com/document/d/1smtXZF_3lgogzD4JJzcsmnHJaxJcw2w9UDjidpJNKRM/edit#heading=h.dgsllnq0w6fa)—provided from cs33. This process will take less than thirty minutes and save you a lot of time!
 
-Please use this cs1670-specific [Vagrantfile](https://gist.githubusercontent.com/ess476/321a1da04061d8dec24c9f1e9624a2bd/raw/28ebfb144a4f0b3a8d0d6f38388bb40e0e8a78f7/Vagrantfile) (also in the uthreads stencil!), instead of the one provided in the guide. Note that when you are setting up a VM for Weenix, there is also a Vagrantfile in the stencil. When running Weenix, it is important that when you ssh you enable X forwarding with the following command: `vagrant ssh -- -Y`. 
+Please use this cs1670-specific [Vagrantfile](https://gist.githubusercontent.com/ess476/321a1da04061d8dec24c9f1e9624a2bd/raw/28ebfb144a4f0b3a8d0d6f38388bb40e0e8a78f7/Vagrantfile) (also in the uthreads stencil!), instead of the one provided in the guide. Note that when you are setting up a VM for Weenix, there is also a Vagrantfile in the stencil. When running Weenix, it is important that when you ssh, you enable X forwarding with the following command: `vagrant ssh -- -Y`. 
 
 ### Troubleshooting
 If you’re on a Mac and VirtualBox fails to install, follow [these steps](https://medium.com/@DMeechan/fixing-the-installation-failed-virtualbox-error-on-mac-high-sierra-7c421362b5b5) to change your security settings in Systems Preferences.
