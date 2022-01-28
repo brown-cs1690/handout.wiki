@@ -313,12 +313,13 @@ you have an `assert` that fails in `uthread_yield()`, your program will
 enter an infinite loop due to `assert()` calling `write()` calling
 `uthread_yield()` and so on. -->
 
-A final warning: `printf()` is NOT thread-safe. This means that while
+<!-- A final warning: `printf()` is NOT thread-safe. This means that while
 your program may appear to be executing incorrectly, it may just be that
 the data structures used for buffering are getting clobbered since
 `printf()` makes multiple calls to `write()`, and the TA code
 interpositions and thus yields control around each individual call to
-`write()`. If you are going to write a program to test your *uthreads*,
+`write()`. -->
+If you are going to write a program to test your *uthreads*,
 consider using a combination of `sprintf()` and `write()` like is done
 in the test program the TAs provide for you. 
 
