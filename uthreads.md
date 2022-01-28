@@ -266,7 +266,7 @@ no error occurs.
 > interposed on by our wrapper code and when the system calls failed, a field called 
 > ut_errno would be set for the current running thread to set errno in a way that was thread safe, 
 > but now that this practice of interpositioning is no longer being used, this removes the need for using
-> `ut_errno` is not set and `perror`. 
+> `ut_errno` and `perror`. 
 
 Compiling and Testing
 =====================
