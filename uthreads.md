@@ -46,7 +46,7 @@ It is important to note that context and threads are fundamentally
 different things. A context is merely a snapshot of the CPU as it is at
 a point in time/code. Threads are a kernel construct that contain a
 bunch of other information which is unimportant to the hardware
-(scheduling priority, thread state information, `errno`, signal mask,
+(scheduling priority, thread state information, signal mask,
 etc.). Threads contain a context, not the other way around.
 
 <!-- The other little bit of magic that you will be (indirectly) employing is
@@ -303,10 +303,12 @@ package and debug it. This is your first real systems-level coding
 project, and it is highly recommended that you assert a general sane
 state of the system whenever you enter a function. Thinking about what a
 "sane state" means should lead to a greater understanding of what is
-happening at any given time and what could go wrong. A caveat though: if
+happening at any given time and what could go wrong. 
+
+<!-- A caveat though: if
 you have an `assert` that fails in `uthread_yield()`, your program will
 enter an infinite loop due to `assert()` calling `write()` calling
-`uthread_yield()` and so on.
+`uthread_yield()` and so on. -->
 
 A final warning: `printf()` is NOT thread-safe. This means that while
 your program may appear to be executing incorrectly, it may just be that
