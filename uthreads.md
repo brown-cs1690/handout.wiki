@@ -259,6 +259,14 @@ As a rule, one should use the standard error types defined in `errno.h`
 values) and as mentioned in the *pthreads* `man` page. Following the POSIX
 specification, return the proper error value from the function, or '0' if
 no error occurs.  
+> A note about error reporting: in past years, this assignment used 
+> some magic called interpositioning which Professor Doeppner touched on briefly in his
+>[lectures on Linking and Libraries in CS033](https://cs0330-fall21.github.io/lecture/30libraryX.pdf) (slide XXX-27). When you run an
+> executable that is using your *uthreads* package, some system calls were be
+> interposed on by our wrapper code and when the system calls failed, a field called 
+> ut_errno would be set for the current running thread to set errno in a way that was thread safe, 
+> but now that this practice of interpositioning is no longer being used, this removes the need for using
+> `ut_errno` is not set and `perror`. 
 
 Compiling and Testing
 =====================
