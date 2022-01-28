@@ -49,7 +49,7 @@ bunch of other information which is unimportant to the hardware
 (scheduling priority, thread state information, `errno`, signal mask,
 etc.). Threads contain a context, not the other way around.
 
-The other little bit of magic that you will be (indirectly) employing is
+<!-- The other little bit of magic that you will be (indirectly) employing is
 interpositioning, which Professor Doeppner touched on briefly in his
 [lectures on Linking and Libraries in CS033](https://cs0330-fall21.github.io/lecture/30libraryX.pdf) (slide XXX-27). When you run an executable
 that is using your *uthreads* package, some system calls will be
@@ -57,7 +57,7 @@ interposed on by our wrapper code. This is done so that we can effect
 the rescheduling of a thread whenever it calls a system call that would
 normally block. In our syscall wrapper, we will call your
 `uthread_yield()` function which will cause another, appropriately
-prioritized thread to begin executing.
+prioritized thread to begin executing. -->
 
 The Assignment
 ==============
@@ -315,10 +315,12 @@ the data structures used for buffering are getting clobbered since
 interpositions and thus yields control around each individual call to
 `write()`. If you are going to write a program to test your *uthreads*,
 consider using a combination of `sprintf()` and `write()` like is done
-in the test program the TAs provide for you. As described above,
+in the test program the TAs provide for you. 
+
+<!-- As described above,
 however, `write()` depends on `uthread_yield` and calling it may cause
 your program to fail if the scheduler isn't yet fully functional. In
-such a situation you will need to use `gdb` to debug your program.
+such a situation you will need to use `gdb` to debug your program. -->
 
 Handing In
 ==========
