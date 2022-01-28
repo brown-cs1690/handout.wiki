@@ -297,7 +297,7 @@ different priority levels. The `Makefile` included with the assignment
 will compile a simple test program which uses the *uthreads* functions,
 just to get you started (run `./test` from the directory your *uthreads*
 library is in). The expected output is to first get "hello" from each 
-thread 9 times. Next, each thread will exit and be joined.
+thread 10 times. Next, each thread will exit and be joined.
 **If it runs and exits cleanly, most of your basic**
 **functionality is working, but be sure to test more complicated cases.**
 
@@ -306,7 +306,7 @@ package and debug it. This is your first real systems-level coding
 project, and it is highly recommended that you assert a general sane
 state of the system whenever you enter a function. Thinking about what a
 "sane state" means should lead to a greater understanding of what is
-happening at any given time and what could go wrong. 
+happening at any given time and what could go wrong.  
 
 <!-- A caveat though: if
 you have an `assert` that fails in `uthread_yield()`, your program will
@@ -318,10 +318,8 @@ your program may appear to be executing incorrectly, it may just be that
 the data structures used for buffering are getting clobbered since
 `printf()` makes multiple calls to `write()`, and the TA code
 interpositions and thus yields control around each individual call to
-`write()`. -->
-If you are going to write a program to test your *uthreads*,
-consider using a combination of `sprintf()` and `write()` following what is done
-in the test program the TAs provide for you. 
+`write()`. Consider using a combination of `sprintf()` and `write()` following what is done
+in the test program the TAs provide for you. -->
 
 <!-- As described above,
 however, `write()` depends on `uthread_yield` and calling it may cause
