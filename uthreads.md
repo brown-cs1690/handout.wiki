@@ -7,13 +7,13 @@ condition variables, and a priority-based scheduler. Having completed
 this assignment, you should be able to write multi-threaded applications
 using your package instead of, say, *pthreads*. 
 
-Download the stencil here.
+Download the stencil [here](https://classroom.github.com/a/RFoecLKr).
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
 Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Vagrant Guide|Vagrant-Guide]] for more details. 
 
-To get started accept the Github assignment linked here. Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 9th at 11:59 PM ET**. 
+To get started accept the Github assignment linked [here](https://classroom.github.com/a/RFoecLKr). Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 9th at 11:59 PM ET**. 
 
 Background
 ==========
@@ -329,4 +329,5 @@ such a situation you will need to use `gdb` to debug your program. -->
 Handing In
 ==========
 
-To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded on style (`./cs1670_reformat *.c *.h`). 
+To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. 
+Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded on style (`./cs1670_reformat *.c *.h`). 
