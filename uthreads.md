@@ -261,7 +261,7 @@ no error occurs.
 > some magic called interpositioning which Professor Doeppner touched on briefly in his
 >[lectures on Linking and Libraries in CS033](https://cs0330-fall21.github.io/lecture/30libraryX.pdf) (slide XXX-27). When you run an
 > executable that was using your *uthreads* package, some system calls were
-> interposed on by our wrapper code and when system calls failed, a field called 
+> interposed on by wrapper code and when system calls failed, a field called 
 > `ut_errno` would be set for the current running thread to set `errno` in a way that was thread safe, 
 > but now that this practice of interpositioning is no longer being used, this causes the modification of `errno` and use of `perror` to no
 > longer be thread safe. 
