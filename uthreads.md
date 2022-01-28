@@ -258,10 +258,7 @@ As a rule, one should use the standard error types defined in `errno.h`
 (although it should not be necessary to include this file to use the
 values) and as mentioned in the *pthreads* `man` page. Following the POSIX
 specification, return the proper error value from the function, or '0' if
-no error occurs. As you may have noticed, there is an `errno` field in
-the struct for a uthread, and while you don't need to use it in your implementation, 
-these are here in the case that you use this package in code that 
-makes system calls, which set `errno`. 
+no error occurs.  
 
 Compiling and Testing
 =====================
