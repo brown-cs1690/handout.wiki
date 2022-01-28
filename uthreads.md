@@ -263,8 +263,8 @@ no error occurs.
 > executable that was using your *uthreads* package, some system calls were
 > interposed on by our wrapper code and when system calls failed, a field called 
 > `ut_errno` would be set for the current running thread to set `errno` in a way that was thread safe, 
-> but now that this practice of interpositioning is no longer being used, this removes the need for using
-> `ut_errno`, thus the modification of `errno` and use of `perror` may no longer be thread safe. 
+> but now that this practice of interpositioning is no longer being used, this causes the modification of `errno` and use of `perror` to no
+> longer be thread safe. 
 
 Compiling and Testing
 =====================
