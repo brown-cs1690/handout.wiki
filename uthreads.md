@@ -157,9 +157,7 @@ completed, you can create threads using `uthread_create()`.
 
 Once you can create threads, you need to schedule them. Whenever a
 thread needs to temporarily yield the processor to another thread (but
-still remain runnable), it should call `uthread_yield()`. You will not need 
-to call this in most of your code, but the support code uses it as
-a hook to invoke your scheduler inside our syscall wrappers. Threads can
+still remain runnable), it should call `uthread_yield()`. Threads can
 be put to sleep indefinitely and woken up using `uthread_block()` and
 `uthread_wake()` respectively. Choosing another thread to run is done
 inside the `uthread_switch()` function. Your scheduler should take
