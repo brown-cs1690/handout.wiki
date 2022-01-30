@@ -1,6 +1,6 @@
 ## Getting Started
 
-To get started accept the Weenix Assignment from GitHub classroom. Make sure to read the section "Work from home" before running Weenix. 
+To get started accept the Weenix Assignment from GitHub classroom. Make sure to read the section "Developing Locally" before running Weenix. 
 
 To run Weenix, use the following commands from the project root:
 ```bash
@@ -17,9 +17,9 @@ If this happens, you are all set to start working on [[Procs|Processes-and-Threa
 
 Note that although we're providing some functions, you'll still have to implement everything listed by the output of `make nyi`.
 
-## Work from home
+## Developing Locally
 
-There are a few options if you want to work from home:
+There are a few options if you want to develop locally:
 1. SSH -- Tom implemented Weenix just by SSHing from his Windows machine into the department machines, which works well if you use a terminal-based text editor. You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. 
 2. Virtual machine -- this will be discussed further down below, in the section on "Vagrant".
 3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the README found in your repository. 
