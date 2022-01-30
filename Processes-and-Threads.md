@@ -122,7 +122,7 @@ you, because Weenix will not be making use of multiple cores (`load_balance()` d
 Since the kernel is multi-threaded, we need some way to ensure that certain
 critical paths are not executed simultaneously by multiple threads. We make use of both mutexes and spinlocks in Weenix, 
 whose implementations you can find in `kernel/proc/kmutex.S` and 
-`kernel/proc/spinlock.c`. For this assignment, you won't need to use mutexes. They will be used later, however, in the Drivers and S5FS projects, so familiarity with the interface is helpful.
+`kernel/proc/spinlock.c`. For this assignment, you won't need to use mutexes. They will be used later, however, in the Drivers, VFS, and S5FS projects, so familiarity with the interface is helpful.
 
 > Note: The implementation of kmutex has been provided in assembly form. We will release the full C source code after the `uthreads` project has completed.
 
