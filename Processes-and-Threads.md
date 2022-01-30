@@ -73,7 +73,7 @@ made runnable by adding its thread to the run queue. If a process exits and
 it still has child processes, it should reassign those children to the init process (the first non-idle process, PID 1),
 which, after performing some system setup, will sit in a loop collecting orphaned
 processes. When a thread attempts to exit the current process, the process must
-clean itself up, because each process only has one thread. Once a thread finishes cleaning up its current task, it makes a call to the process code (`proc_thread_exiting()`) to indicate it is exiting so that the process can do any final cleanup on the thread data structure.
+clean itself up, because each process only has one thread. Once a thread finishes its current task, it makes a call to the process code (`proc_thread_exiting()`) to indicate it is exiting so that the process can do any final cleanup on the thread data structure.
 
 Once its thread has exited, a process can exit and one of its ancestors
 (either its parent or the init process) will call `do_waitpid()` and clean it up fully.
