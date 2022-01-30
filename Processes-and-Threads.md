@@ -192,7 +192,7 @@ You can then make a `.h` file which declares `procstest_main()`, and `#include` 
     - Make sure you have a while loop in `initproc_run()` that waits (`do_waitpid()`) until there are no more child processes before returning.
 
 - **After implementing Procs, what should I expect to see when I run Weenix?**
-    - Until you start drivers, halting cleanly will just result in a black screen (unless there is output from your tests in `initproc_run()`) and sleeping forever.
+    - Until you start Drivers, halting cleanly will just result in a black screen (unless there is output from your tests in `initproc_run()`) and sleeping forever.
 
 - **How should I debug my implementation?**
     - See the [[Debugging]] page for lots of info on various strategies for debugging in Weenix!
