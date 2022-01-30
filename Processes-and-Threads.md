@@ -200,7 +200,7 @@ You can then make a `.h` file which declares `procstest_main()`, and `#include` 
 - **Which process is PID 0? PID 1?**
     - The idle process (which waits in a loop to perform context switches between other threads) has PID 0. The init process (which performs some setup and then waits in a loop to collect orphaned processes) has PID 1.
 
-- **I’m feeling overwhelmed by the codebase - where should I start?**
+- **I’m feeling overwhelmed by the codebase—where should I start?**
     - We recommend the following:
         - Read this entire handout!(!!)
         - Read the gear up slides - [find them here](https://brown-cs1690.github.io/brown-cs167-s22/#/resources)
