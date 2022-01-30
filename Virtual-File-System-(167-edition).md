@@ -70,7 +70,7 @@ The following is a brief check-list of all the features which you will be adding
 - Opening files: `fs/open.c`
 - VFS syscall implementation: `fs/vfs_syscall.c`
 Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`, as well as `include/fs/stat.h` and `include/fs/fctnl.h`. 
-- It may also be helpful to take a look at `include/proc/proc.h` for more information about a process and its open files and current working directory. 
+- It may also be helpful to take a look at `include/proc/proc.h` for more information about a process and its open files and current working directory. Note that the current running process can be referenced by a global variable called `curproc`.
 
 ## 5.2 The ramfs File System
 The `ramfs` file system is an extremely simple file system that provides a basic implementation of all the file system operations except those that operate on a page level. Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
