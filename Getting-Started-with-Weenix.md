@@ -1,6 +1,6 @@
 ## Getting Started
 
-To get started accept the Weenix Assignment from GitHub classroom. Make sure to read the section "Developing Locally" before running Weenix. 
+To get started accept the Weenix Assignment from GitHub classroom. *Make sure to read the section "Developing Locally" before running Weenix.* 
 
 To run Weenix, use the following commands from the project root:
 ```bash
