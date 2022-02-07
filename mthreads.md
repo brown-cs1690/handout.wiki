@@ -56,9 +56,8 @@ the stencil) where you will have to perform some operation on a
 user-thread member *after* the thread in question has switched off the
 processor. Reasons for doing this are described in the stencil, but you
 are strongly encouraged to read chapter 5 of the textbook, which
-discusses various multiprocessor issues like this, and refer to problem
-3 on homework 2. Particular egregious errors include two processors
-executing the same thread, and a currently-executing thread's stack
+discusses various multiprocessor issues like this. Particular egregious errors 
+include two processors executing the same thread, and a currently-executing thread's stack
 being freed while some user-level thread is executing on that stack.
 
 The Assignment
