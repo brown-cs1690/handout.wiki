@@ -267,24 +267,16 @@ package and debug it. This is your first real systems-level coding
 project, and it is highly recommended that you assert a general sane
 state of the system whenever you enter a function. Thinking about what a
 "sane state" means should lead to a greater understanding of what is
-happening at any given time and what could go wrong. A caveat though: if
-you have an `assert` that fails in `uthread_yield()`, your program will
-enter an infinite loop due to `assert()` calling `write()` calling
-`uthread_yield()` and so on.
+happening at any given time and what could go wrong. 
 
-A final warning: `printf()` is NOT thread-safe. This means that while
-your program may appear to be executing incorrectly, it may just be that
-the data structures used for buffering are getting clobbered since
-`printf()` makes multiple calls to `write()`, and the TA code
-interpositions and thus yields control around each individual call to
-`write()`. If you are going to write a program to test your *uthreads*,
-consider using a combination of `sprintf()` and `write()` like is done
-in the test program the TAs provide for you. As described above,
-however, `write()` depends on `uthread_yield` and calling it may cause
-your program to fail if the scheduler isn't yet fully functional. In
-such a situation you will need to use `gdb` to debug your program.
+A final warning: `printf()` is NOT thread-safe. If you are going to write a program 
+to test your *uthreads*, consider using a combination of `sprintf()` and `write()` like 
+is done in the test program the TAs provide for you. 
 
 Handing In
 ==========
 
-To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. Remember to include a README that briefly describes any important design decisions you made and mentions known bugs!
+To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. 
+Remember to include a README that briefly describes any important design decisions you made and mentions known bugs!
+You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded 
+on style (`./cs1670_reformat *.c *.h`).
