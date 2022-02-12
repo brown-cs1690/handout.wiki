@@ -139,8 +139,8 @@ program.
 The major differences between the setup done by `uthread_start` and
 `uthread_init` (from *uthreads*) lies in `create_first_thr`. This
 function is responsible for setting up the main thread and the reaper
-thread, and placing them both on the run queue. It also sets up two
-additional LWPs by calling `uthread_start_lwp` twice.
+thread, and placing them both on the run queue. It is also responsible for 
+setting up all the LWPs, by calling `uthread_start_lwp` six times.
 `uthread_start_lwp` spawns a pthread which runs `lwp_start`. It is
 important to note that, at this point, each of these two new LWPs has
 its own `ut_curthr` and `curlwp` variables. This can be seen from the
