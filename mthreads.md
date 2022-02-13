@@ -175,7 +175,7 @@ interaction between `uthread_switch` and `lwp_switch` facilitates. A
 jump back into `lwp_switch`, whereas an LWP uses the `ut_ctx` member of
 a runnable `uthread` to switch into its context and begin running.
 
-By the end of `uthead_start` all 3 LWPs are ready to begin multiplexing
+By the end of `uthead_start` all the LWPs are ready to begin multiplexing
 `uthread`s. The remainder of the assignment consists of ensuring that
 the `uthread` API (that you implemented in the previous assignment) is
 thread-safe *and* multi-processor safe. The *mthreads* library still
