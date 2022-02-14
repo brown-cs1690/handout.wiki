@@ -140,7 +140,7 @@ The major differences between the setup done by `uthread_start` and
 `uthread_init` (from *uthreads*) lies in `create_first_thr`. This
 function is responsible for setting up the main thread and the reaper
 thread, and placing them both on the run queue. It is also responsible for 
-setting up all the LWPs, by calling `uthread_start_lwp` six times.
+setting up all the LWPs, by calling `uthread_start_lwp`.
 `uthread_start_lwp` spawns a pthread which runs `lwp_start`. It is
 important to note that, at this point, each of these new LWPs has
 its own `ut_curthr` and `curlwp` variables. This can be seen from the
@@ -278,5 +278,5 @@ Handing In
 
 To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. 
 Remember to include a README that briefly describes any important design decisions you made and mentions known bugs!
-You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded 
-on style (`./cs1670_reformat *.c *.h`).
+You can use the `cs1670_reformat` script (`./cs1670_reformat *.c *.h`) to improve the format of your code, but you will not be graded 
+on whether or not you have ran the script.
