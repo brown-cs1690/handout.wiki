@@ -2,19 +2,20 @@
 This page is mostly to offer a big picture of the file and memory system of Weenix and hopefully help with tying all of the different pieces of Weenix together. 
 
 ## VFS 
-Vnodes and Files 
+**Vnodes and Files** 
 - difference vetween a vnode and file? 
-    - file that is open by a process. This is specific to the process and is referenced by a fd. The file is set up when do_open is called. 
+    - file that is open by a process. This is specific to the process and is referenced by a fd. The `file_t` is set up in the process's file descriptor table when `do_open` is called. 
 - vnodes are shared among processes 
-    - They are kernel memory objects that represent a file, they have a variety of operations that manipulate the data that they represent. 
+    - They are kernel memory objects that represent an open file and they have a variety of operations that manipulate the data that they represent. 
     - They can represent files, directories, block devices, and character devices. 
 
-**What is the point of reference counting?**
-- When should the reference count of a vnode be incremented? 
-- How is a vnodes reference count different from that of a file? 
+**Maintainence of vnodes**
 
-**When should a vnode be locked?**
-- When you call an underlying vnode operation. When you lock a vnode, you aren't actually locking the vnode itself, rather you are locking the memroy object that underlies a vnode. 
+- What is the point of reference counting?
+    - When should the reference count of a vnode be incremented? 
+    - How is a vnodes reference count different from that of a file? 
+- When should a vnode be locked?
+    - When you call an underlying vnode operation. When you lock a vnode, you aren't actually locking the vnode itself, rather you are locking the memroy object that underlies a vnode. 
 
 ## S5FS 
 **How do vnodes relate to inodes?**
