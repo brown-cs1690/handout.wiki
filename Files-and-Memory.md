@@ -28,9 +28,11 @@ This page is mostly to offer a big picture of the file and memory system of Ween
     - Do the direct blocks and indirect block actually store the data that the inode represents? 
         - No, these are just block numbers the refer to where the data is stored on disk. You will have to call `s5_get_disk_block` to get a page frame with the data. 
 - What are `s5_node_t`s? How does it contain the vnode and the inode? 
-    - See fs_vnode_allocator in s5fs_mount()
+    - s5_node_t's contain both the inode and the vnode (and whether the inode is dirty). 
+    - See `fs_vnode_allocator` in `s5fs_mount`—it's initialized to be the size of an s5_node, which means when a vnode is created in __vget, it will be the correct size. 
+    - The inode and vnode of the s5_node are initialized within `s5_read_vnode`. 
 - When should inodes be marked as dirty? 
-    - Marking an inode as dirty means that the changes that you made will be flushed to disk. Thus when you rerun weenix, you should be able to see the changes that were made to the file system. 
+    - Marking an inode as dirty means that the changes that you made will be flushed to disk. Thus when you rerun weenix (after halting), you should be able to see the changes that were made to the file system. 
 
 **Memory Objects**   
 
@@ -45,13 +47,13 @@ This page is mostly to offer a big picture of the file and memory system of Ween
 
 - What are page frames? And how do they relate to memory objects? 
     - Page frames are the same size as a block of data, which is 4096 bytes. A page frame is where the data of the memory object resides. A memory object maintains a linked list of page frames. The data of a pageframe is referred to by `pf_addr`. 
-    - There is also a pagenum stored within a page frame, that 
+    - There is also a pagenum stored within a page frame, that is the corresponding disk block number for the data stored within the page frame. 
 
 - How do I translate a file block into a disk block? What is the difference between the two? 
     - A file block number indicates which block of the file you are referring to from the offset of the start of the file. For instance, if you were at an offset at 5000 bytes in the file, you would be at file block number 1. This number is not where the corresponding disk block number, to convert between the two, you will use the routine `s5_file_block_to_disk_block` and you will use the direct block and indirect block number to "convert" between the two. 
 
 - What are sparse blocks? 
-    -  Blocks of all zeros (i.e. does not contain any data). 
+    -  Blocks of all zeros (i.e. does not contain any data). They have a disk block number of 0. 
 
 - How do memory objects relate to what is stored on disk?
     - The disk on Weenix is represented as a block device, which is a device that accesses data in terms of blocks (in comparision to character devices that transfer/receive a single character/byte)
@@ -68,15 +70,19 @@ This page is mostly to offer a big picture of the file and memory system of Ween
  
 
 ## VM (169/267 only)
-** VMAreas and Memory Objects ** 
+**Vmareas and Memory Objects** 
 
-- Difference between a vmarea and a memory object? Are both of these virtual memory addresses?
-
-- How do vmareas translate into memory objects? What kind of memory objects are used? 
+- What is the difference between a vmarea and a memory object? Are both of these virtual memory addresses?
+    - A vmarea is, as the name suggests, represents an area of virtual memory. And instead of keeping track of addresses in terms of address ganularity, we do so at the page granularity. This is because it's difficult to maintain permissions at the level of address granularity. 
+    - It keeps track of the starting and ending page, permissions of that particular area, and its corresponding memory object. 
+    - The memory object of the vmarea contains a pointer to its memory object (actual backing for this region of addresses: file, device, region such as the stack etc.)
+    - The memory objects that you'll be working with include shadow objects (used to facilitate copy-on-write with fork) and anonymous objects (used to back regions of memory such as the stack and heap). 
 
 - What is the point of using vmareas? How does it relate to the pagetable? 
+    - We use vmareas to get the memory object 
 
 - Why exactly do you need an offset into a memory object?
+    - When you map in a file into the address space, you don't necessarily need to start at location 0, thus when you map in a file starting at an offset you need some way of accounting for that when trying to access a certain virtual address from that vmarea. 
 
 - What are the different kinds of memory objects? 
     - Which mobj operations are implemented by which kinds?
@@ -84,12 +90,11 @@ This page is mostly to offer a big picture of the file and memory system of Ween
 - How are virtual page numbers related to page frames?
 
 - Page frame numbers vs. virtual page numbers, what are their differences?
-    - Page frame numbers refers to the disk block number 
+    - Page frame numbers 
     - Virtual page numbers are the virtual address shifted to the right be 12 bits. 
 
 - What does it mean for a file to be mapped in the address space? 
-
-- Why do we work on the page granularity rather than address granularity?
+    - This happens when a user uses the mmap the system call. 
 
 - When are the vmmap operations being called? When are vmmap_read and vmmap_write being called? 
 
