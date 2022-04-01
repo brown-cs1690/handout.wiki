@@ -13,8 +13,10 @@ This page is mostly to offer a big picture of the file and memory system of Ween
 **Maintenance of vnodes**
 - Why is reference counting necessary for vnodes? 
     - Reference counting is important for maintaining a count of all the places where a vnode is currently being used, since they are shared by many processes. Once the reference count of a vnode drops to 0, it can be cleaned up and its memory reused.
-- When should the reference count of a vnode be incremented? It should be incremented when you are copying the vnode to a pointer that might outlive the original pointer. It also indicates that the vnode is in use. 
+- When should the reference count of a vnode be incremented? 
+    - One place that it should be incremented when you are copying the vnode to a pointer that might outlive the original pointer. It also indicates that the vnode is in use. 
 - How is a vnodes reference count different from that of a `file_t`? 
+    - A `file_t`'s reference count indicates how many times a `file_t` has been referenced—in other words, the number of file descriptor entries that refer to it. The reference count of it's corresponding vnode will increase when the file is created and it will decrement when the file's reference count drops to zero. 
 - When should a vnode be locked?
     - You should be locking a vnode when invoking one of its operations. Note that when you lock a vnode, you aren't actually locking the vnode itself, rather you are locking the memory object that underlies a vnode. This is so that access to the memory object's list of page frames will be protected in the event that an operation blocks (when interacting with disk). TODO: Are there other reasons?
 
@@ -49,26 +51,24 @@ This page is mostly to offer a big picture of the file and memory system of Ween
 - What are page frames? And how do they relate to memory objects? 
     - Page frames are the same size as a block of data, which is 4096 bytes. Page frames are where the data of the memory object resides. A memory object maintains a linked list of page frames. The data of a pageframe is referred to by its `pf_addr` field. 
     - The `pagenum` field within a page frame indicates the corresponding disk block number for the data stored within the page frame.
+    TODO: This is not always the case in VM (I think). 
 
-- How do I translate a file block into a disk block? What is the difference between the two? 
-    - A file block number indicates which block of the file you are referring to from the offset of the start of the file. For instance, if you were at an offset of 5000 bytes into the file, you would be within file block number 1. Because file blocks are not necessarily stored contiguously (one next to the other) on disk, the file block number needs to be translated into a disk block number before it can be accessed. To convert between the two, you will use the routine `s5_file_block_to_disk_block` (which itself makes use of the direct block numbers stored in the inode as well as its indirect block to lookup the corresponding disk block)
+- How is a file block number translated into a disk block number? What is the difference between the two? 
+    - A file block number indicates which block of the file you are referring to from the offset of the start of the file. For instance, if you were at an offset of 5000 bytes into the file, you would be within file block number 1 (5000 / 4096 is equal to 1). Because file blocks are not necessarily stored contiguously (one next to the other) on disk, the file block number needs to be translated into a disk block number before it can be accessed. To convert between the two, you will use the routine `s5_file_block_to_disk_block` (which itself makes use of the direct block numbers stored in the inode as well as its indirect block to lookup the corresponding disk block, its behavior is also different depending on whether you are writing or reading to the block). 
 
 - What are sparse blocks? 
-    -  Blocks of all zeros (i.e. that do not contain any data) are considered "sparse." In an inode or indirect block, they are denoted with a disk block number of 0.
+    -  Blocks of all zeros (i.e. that do not contain any data) are considered "sparse." In an inode or indirect block, they are denoted with a disk block number of 0. 
 
 - How do memory objects relate to what is stored on disk?
     - The disk on Weenix is represented as a block device, which is a device that accesses data in terms of blocks (in comparision to character devices that transfer/receive a single character/byte at a time)
-    - The routines that you have written in `sata.c` (or that have been written for you) will eventually be called any time the disk is accessed. `sata_read_block` and `sata_write_block` will read from and write data to disk, which will be called with calls to `blockdev_fill_pframe` and TODO: Maybe this is best illustrated through the s5 get pframe call stack example?
-    - Anything from the disk that is cached in RAM will be in the block device's memory object. 
+    - The routines that you have written in `sata.c` (or that have been written for you) will eventually be called any time the disk is accessed. `sata_read_block` and `sata_write_block` will read from and write data to disk, which will be called with calls to `blockdev_fill_pframe`. 
+    - Anything from the disk that is cached in RAM will be in the block device's memory object. In other words, any disk block that is not sparse will be cached in the block device's memory object. 
 
 - Difference between the file system's memory object and the vnode's memory object? 
     - The file system memory object will store non-sparse cached data blocks from disk. The vnode's memory object will store sparse page frames. 
 
 - When should a page frame be marked as dirty?
     - When you are writing to it.
-
-- Sample call stack for getting a pframe:
- 
 
 ## VM (169/267 only)
 **Vmareas and Memory Objects** 
