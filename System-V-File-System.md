@@ -4,7 +4,7 @@
 > Accept the assignment here!
 >
 > The stencil for this assignment is a partially completed version of Weenix.
-> This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `proc/` or `drivers/`.
+> This code contains the completed PROCS, DRIVERS, and VFS projects (in assembly file form). You do not need to modify anything in the `proc/` or `drivers/`.
 >
 > To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file)
 > 
@@ -18,7 +18,7 @@
 >
 > This project is due on **Friday, May 13th at 11:59 PM**.
 >
-> Note that for this assignment, you're provided a complete VFS implementation, so you do **NOT** need to do any additional error handling at the VFS level.
+> Note that for this assignment, you're provided a complete VFS implementation in binary form, so you do **NOT** need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed. 
 
 ### For 169/267 students:
 > Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
