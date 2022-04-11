@@ -66,7 +66,7 @@ It is very important that you get this code working flawlessly, since it can be 
 Since you should now have a functional tty, you should try using the kernel shell to test it out. Once you are confident in your tty code, try implementing your own `kshell` commands to run further kernel tests. Below is what to add to `initproc_run()` (`#include "test/kshell/kshell.h"` at the top of `kernel/main/kmain.c`):
 
 ```c
-/* Add some commands to the shell */
+/* Add some commands to the shell, you should add these to kshell_init instead of initproc_run */
 kshell_add_command("test1", test1, "tests something...");  
 kshell_add_command("test2", test2, "tests something else...");
 
