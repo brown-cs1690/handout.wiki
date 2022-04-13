@@ -125,7 +125,7 @@ Your test cases should demonstrate clearly that all functions have been tested p
 
 - Shutting down and rebooting does not erase your changes.
 
-We have written some tests for you which you can run from your main process by calling `s5fstest_main`, which is defined in `test/s5fstest.c`. Note that the existence of these tests is not an excuse for not writing your own tests.
+We have written some tests for you which you can run from your main process by calling `s5fstest_main`, which is defined in `test/s5fstest.c` (or by using the kshell command `s5fstest`). Note that the existence of these tests is not an excuse for not writing your own tests.
 
 Be sure that your link counts are correct (`calculate_refcounts()` will calculate the counts for you). Note that you must make sure you are actually shutting down cleanly (i.e. see the “Weenix halted” message). Reference count issues will prevent Weenix from shutting down cleanly.
 
