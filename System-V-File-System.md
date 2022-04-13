@@ -18,7 +18,7 @@
 >
 > This project is due on **Friday, May 13th at 11:59 PM**.
 >
-> Note that for this assignment, you're provided a complete VFS implementation in binary form, so you do **NOT** need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed.  If you get an assertion failure from running the stencil without having implemented anything, that is to be expected.  
+> Note that for this assignment, you're provided a complete VFS implementation, so you do **NOT** need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed.  If you get an assertion failure from running the stencil without having implemented anything, that is to be expected.  
 
 ### For 169/267 students:
 > Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
