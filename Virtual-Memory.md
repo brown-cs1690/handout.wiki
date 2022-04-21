@@ -490,7 +490,7 @@ These shells will allow you to execute any of the provided binaries
 
 -   `/usr/bin/eatmem` - Devours kernel memory. 
 
--   `/bin/ed` - `ed` is the standard text editor.
+-   `/bin/ed` - `ed` is the standard text editor. This is not a text editor that is easy to use, nor does it display much useful input about the file you're editing. If this doesn't work as you would expect, see [this](https://en.wikipedia.org/wiki/Ed_(text_editor)).
 
 The shell also has a bunch of builtins. Type `help` in a shell to see a
 list of them. In particular, `repeat` and `parallel` can be very useful
