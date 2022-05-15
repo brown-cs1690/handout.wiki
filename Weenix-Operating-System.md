@@ -177,7 +177,7 @@ Thanks also to the many course TAs since the creation of Weenix.
 
 -   Ethan Sattler, Gabriel Marks, Bryan Zhang, Jason Crowley, Peter Harvie, Star Su Su, Will Hayward, Esther Kim
 
--   Floria Tsui, Richard Abou Chaaya, Nick Cancellaro, Thomas Castleman, Divyam Dang, James Yang, Peter Theodores
+-   Floria Tsui, Richard Abou Chaaya, Nick Cancellaro, Thomas Castleman, Divyam Dang, James Yang, Peter Theodores, Charlie Gagnon
 
 In particular, many thanks Keith Adams, Adam Fenn, Dave Pacheco,
 Dimitar Bounov, Alvin Kerber, Chris Siden, and David Armanious for their major
