@@ -1,7 +1,7 @@
 # System V File System
 
 ### For 167 students:
-> Accept the assignment [here](https://classroom.github.com/a/6RAV5XYd)!
+> Accept the assignment here!
 >
 > The stencil for this assignment is a partially completed version of Weenix.
 > This code contains the completed PROCS, DRIVERS, and VFS projects (in assembly file form). You do not need to modify anything in the `proc/` or `drivers/`.
