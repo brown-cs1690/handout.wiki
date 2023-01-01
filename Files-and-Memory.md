@@ -1,10 +1,10 @@
 # Files and Memory
-This page is mostly to offer a big picture of the file and memory system of Weenix and help with tying all of the different pieces of the memory subsystem of Weenix together. 
+This wiki page is used to offer a big picture of the file and memory system of Weenix and help tie all of the different pieces of the memory subsystem of Weenix together. This is still very much a living document, so if there is anything that you feel that is missing or could be better clarified, please do not hesitate to post on EdStem. 
 
 ## VFS 
 **Vnodes and Files** 
 - What is a vnode?
-    - They are kernel memory objects that represent an object in the file system and they have a variety of operations that manipulate the data that they represent: reading, writing, linking, etc. 
+    - They are objects in the kernel that represent an object in the file system and they have a variety of operations that manipulate the data that they represent: reading, writing, linking, etc. 
     - They can represent files, directories, links, block devices, and character devices. 
 - What is the difference between a `vnode_t` and `file_t`? 
     - A file is opened by a process by calling `open` (which will eventually call your `do_open` implementation in `vfs_syscall.c`). Within `do_open`, a `file_t` is set up in the process's file descriptor table. Each file will have a pointer to its corresponding vnode. 
@@ -35,70 +35,85 @@ This page is mostly to offer a big picture of the file and memory system of Ween
     - The inode and vnode of the `s5_node_t` are initialized within `s5_read_vnode`. 
 - When should inodes be marked as dirty? 
     - Marking an inode as dirty means that any changes you have made to it will be flushed to disk. Thus when you rerun Weenix (after halting), you should be able to see the changes that were made to the file system. 
-    - TODO: Should an inode be marked dirty when the *data* of the file it represents has been modified? Should mention here
+    - The inode should only be marked dirty when the metadata of the file that it represents (e.g. the length of the file, link count, the direct blocks, the indirect block number, etc.) not when the data of the file that it represents has been modified. 
+    - The changes will be written to the page frame where the inode is stored when the vnode is deleted, which happens when it's reference count is down to 0, but if the inode's link count is greater than 0. 
+    - If the inode's link count is `== 0`, then the inode is freed. 
 
 **Memory Objects**   
 
 - What are `mobj_t`'s?
     - These are operating system abstractions for the memory cache.  
     - There are a couple different types of memory objects (see `mobj_type_t` in `mobj.h`): 
-        - Vnode (`MOBJ_VNODE`) --> Used to cache the sparse blocks of files. TODO: Is this understanding correct?
+        - Vnode (`MOBJ_VNODE`) --> Used to cache the sparse blocks of files.
         - Anonymous (`MOBJ_ANON`) --> Used for memory regions such as the stack or the heap which do not have a file on disk backing them 
-        - Shadow (`MOBJ_SHADOW`) --> Used for copy-on-write when implementing `fork`. 
-        - Block devices (`MOBJ_BLOCKDEV`) --> Used for caching blocks from the disk in memory. TODO: Check this
-    - In S5FS, you will be working with the memory objects for vnodes and block devices. 
+        - Shadow (`MOBJ_SHADOW`) --> Used for copy-on-write when implementing `fork`. The "backing" mobj is one of the other types of memory objects. 
+        - Block devices (`MOBJ_BLOCKDEV`) --> Used for caching blocks from the disk in memory. 
+    - In S5FS, you will be working with the memory objects for vnodes and block devices. And in VM, in addition to what is being used in S5FS, you will also be using shadow objects and anonymous objects. 
 
 - What are page frames? And how do they relate to memory objects? 
-    - Page frames are the same size as a block of data, which is 4096 bytes. Page frames are where the data of the memory object resides. A memory object maintains a linked list of page frames. The data of a pageframe is referred to by its `pf_addr` field. 
-    - The `pagenum` field within a page frame indicates the corresponding disk block number for the data stored within the page frame.
-    TODO: This is not always the case in VM (I think). 
+    - Each page frame are the same size as a block of data, which is 4096 bytes, and they are where the data of the memory object resides. A memory object maintains a linked list of page frames. The data of a pageframe is referred to by its `pf_addr` field. Page frames are allocated on demand, so when a memory object is first created, it has a list of empty page frames.
+    - The `pagenum` field within a page frame is the unique identifier for each page frame: it can indicate the corresponding disk block number in the event that the page frame is non-sparse and represents data on disk, it can also be the file/data block number (sparse blocks of a file). 
+    - pframes are retreived with a call to `mobj_get_pframe`. In the event that the `get_pframe` operation for that particular type of `mobj` is `NULL`, then `mobj_default_get_pframe` is used and the corresponding `fill_pframe` function is called to fill the data (for instance, filling data with all 0s, reading data from disk, or iterating down the shadow chain).
+        - For vnodes, this operation is `s5fs_get_pframe`. 
+
+- When should a page frame be marked as dirty?
+    - When you are writing to it -- i.e. when the `forwrite` flag is specified. Setting the `pf_dirty` field should already be handled for you. 
 
 - How is a file block number translated into a disk block number? What is the difference between the two? 
     - A file block number indicates which block of the file you are referring to from the offset of the start of the file. For instance, if you were at an offset of 5000 bytes into the file, you would be within file block number 1 (5000 / 4096 is equal to 1). Because file blocks are not necessarily stored contiguously (one next to the other) on disk, the file block number needs to be translated into a disk block number before it can be accessed. To convert between the two, you will use the routine `s5_file_block_to_disk_block` (which itself makes use of the direct block numbers stored in the inode as well as its indirect block to lookup the corresponding disk block, its behavior is also different depending on whether you are writing or reading to the block). 
 
 - What are sparse blocks? 
-    -  Blocks of all zeros (i.e. that do not contain any data) are considered "sparse." In an inode or indirect block, they are denoted with a disk block number of 0. 
+    -  Blocks of all zeros (i.e. that do not contain any data) are considered "sparse." In an inode's direct blocks or in the indirect block, they are denoted with a disk block number of 0. 
 
 - How do memory objects relate to what is stored on disk?
     - The disk on Weenix is represented as a block device, which is a device that accesses data in terms of blocks (in comparision to character devices that transfer/receive a single character/byte at a time)
     - The routines that you have written in `sata.c` (or that have been written for you) will eventually be called any time the disk is accessed. `sata_read_block` and `sata_write_block` will read from and write data to disk, which will be called with calls to `blockdev_fill_pframe`. 
     - Anything from the disk that is cached in RAM will be in the block device's memory object. In other words, any disk block that is not sparse will be cached in the block device's memory object. 
+    - When Weenix is shutting down, all the data blocks that have been modified will be flushed to disk using `blockdev_flush_pframe`. 
+
+- When are page frames flushed to disk? 
+    - One place would be when page frames are written back to disk when the vnode is being destroyed in `vnode_destructor`. If `pf_dirty` is set, then the memory object's `flush_pframe` operation will be called. However, because sparse blocks (as stored in a page frame) cached in vnodes will not have the `pf_dirty` flag set, they will not be flushed. 
+    - The block device's memory object is flushed when `s5fs_sync` is called within `s5fs_umount`. 
 
 - Difference between the file system's memory object and the vnode's memory object? 
     - The file system memory object will store non-sparse cached data blocks from disk. The vnode's memory object will store sparse page frames. 
 
-- When should a page frame be marked as dirty?
-    - When you are writing to it.
+- Here is an example call stack when `s5fs_get_file_block` is called: 
+    ![Call stack for s5fs_get_file_block](./figures/s5fs/Sample%20Call%20Stack.jpeg)
 
-## VM (169/267 only)
+## VM (1690/2670 only)
 **Vmareas and Memory Objects** 
 
-- What is the difference between a vmarea and a memory object? Are both of these virtual memory addresses?
-    - A vmarea, as the name suggests, represents an area of virtual memory. And instead of keeping track of addresses in terms of address granularity, we do so at the page granularity. This is because it's difficult to maintain permissions at the level of address granularity. 
+- What is the difference between a vmarea and a memory object? 
+    - A vmarea, as the name suggests, represents an area of virtual memory. And instead of keeping track of addresses in terms of address granularity, vmareas do so at the page granularity. This is because it's difficult to maintain permissions at the level of address granularity. 
+        - Each page represents 4096 bytes of memory. 
     - It keeps track of the starting and ending page, permissions of that particular area, and its corresponding memory object. 
-    - The memory object of the vmarea contains a pointer to its memory object (actual backing for this region of addresses: file, device, region such as the stack etc.)
-    - The memory objects that you'll be working with include shadow objects (used to facilitate copy-on-write with fork) and anonymous objects (used to back regions of memory such as the stack and heap). 
+    - The memory object field of the vmarea is a pointer to its memory object (actual backing for this region of addresses: file, device, the stack etc.)
+    - The memory objects that you'll be working with include shadow objects (used to facilitate copy-on-write with fork) and anonymous objects (used to back regions of memory such as the stack and heap). Both shadow and anonymous memory objects do not need to be flushed to disk. 
+    - The addresses 
 
 - What is the point of using vmareas? How do they relate to page tables? 
-    - We use vmareas to get the memory object 
+    - We use vmareas to get the memory object that is actually stored at a particular memory address. Need to make sure that is in sync with the pagetables. 
 
 - Why exactly do you need an offset into a memory object?
-    - When you map in a file into the address space, you don't necessarily need to start at location 0, thus when you map in a file starting at an offset you need some way of accounting for that when trying to access a certain virtual address from that vmarea. 
-
-- What are the different kinds of memory objects? 
-    - Which mobj operations are implemented by which kinds?
+    - When you map in a file into the address space, you don't necessarily need to start at location 0. When a file is mapped starting at an offset, there needs to be some way of accounting for that when trying to access a certain virtual address from that vmarea. 
 
 - How are virtual page numbers related to page frames?
 
 - Page frame numbers vs. virtual page numbers, what are their differences?
     - Page frame numbers 
     - Virtual page numbers are the virtual address shifted to the right be 12 bits. 
+     - **VM specific example**
+    - in the case of a vmarea that is backed It generally represents the offset into the file.
 
 - What does it mean for a file to be mapped in the address space? 
-    - This happens when a user uses the mmap the system call. 
+    - This happens when a user uses the mmap the system call. This will propogate to call to `vmmap_map()`. 
 
 - When are the vmmap operations being called? When are vmmap_read and vmmap_write being called? 
+    - These are called in 
 
+- What is the `phys_map` region of memory? 
+    - The 
 
 #### Questions for Tom
 - Why are sparse blocks cached in a file's vnode at all?
