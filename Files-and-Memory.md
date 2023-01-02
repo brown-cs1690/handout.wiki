@@ -6,6 +6,7 @@ This wiki page is used to offer a big picture of the file and memory system of W
 - What is a vnode?
     - They are objects in the kernel that represent an object in the file system and they have a variety of operations that manipulate the data that they represent: reading, writing, linking, etc. 
     - They can represent files, directories, links, block devices, and character devices. 
+
 - What is the difference between a `vnode_t` and `file_t`? 
     - A file is opened by a process by calling `open` (which will eventually call your `do_open` implementation in `vfs_syscall.c`). Within `do_open`, a `file_t` is set up in the process's file descriptor table. Each file will have a pointer to its corresponding vnode. 
     - A `file_t` is specific to the process and is referenced by a file descriptor. Vnodes, on the other hand, are shared among processes. 
@@ -49,6 +50,11 @@ This wiki page is used to offer a big picture of the file and memory system of W
         - Shadow (`MOBJ_SHADOW`) --> Used for copy-on-write when implementing `fork`. The "backing" mobj is one of the other types of memory objects. 
         - Block devices (`MOBJ_BLOCKDEV`) --> Used for caching blocks from the disk in memory. 
     - In S5FS, you will be working with the memory objects for vnodes and block devices. And in VM, in addition to what is being used in S5FS, you will also be using shadow objects and anonymous objects. 
+    - The operations of `mobj`s include: 
+        - `get_pframe`
+        - `fill_pframe` 
+        - `flush_pframe`
+        - `destructor`
 
 - What are page frames? And how do they relate to memory objects? 
     - Each page frame are the same size as a block of data, which is 4096 bytes, and they are where the data of the memory object resides. A memory object maintains a linked list of page frames. The data of a pageframe is referred to by its `pf_addr` field. Page frames are allocated on demand, so when a memory object is first created, it has a list of empty page frames.
@@ -57,7 +63,7 @@ This wiki page is used to offer a big picture of the file and memory system of W
         - For vnodes, this operation is `s5fs_get_pframe`. 
 
 - When should a page frame be marked as dirty?
-    - When you are writing to it -- i.e. when the `forwrite` flag is specified. Setting the `pf_dirty` field should already be handled for you. 
+    - When you are writing to it -- i.e. when the `forwrite` flag is specified. Setting the `pf_dirty` field should already be handled for you in `mobj_default_get_pframe`. 
 
 - How is a file block number translated into a disk block number? What is the difference between the two? 
     - A file block number indicates which block of the file you are referring to from the offset of the start of the file. For instance, if you were at an offset of 5000 bytes into the file, you would be within file block number 1 (5000 / 4096 is equal to 1). Because file blocks are not necessarily stored contiguously (one next to the other) on disk, the file block number needs to be translated into a disk block number before it can be accessed. To convert between the two, you will use the routine `s5_file_block_to_disk_block` (which itself makes use of the direct block numbers stored in the inode as well as its indirect block to lookup the corresponding disk block, its behavior is also different depending on whether you are writing or reading to the block). 
@@ -90,34 +96,41 @@ This wiki page is used to offer a big picture of the file and memory system of W
     - It keeps track of the starting and ending page, permissions of that particular area, and its corresponding memory object. 
     - The memory object field of the vmarea is a pointer to its memory object (actual backing for this region of addresses: file, device, the stack etc.)
     - The memory objects that you'll be working with include shadow objects (used to facilitate copy-on-write with fork) and anonymous objects (used to back regions of memory such as the stack and heap). Both shadow and anonymous memory objects do not need to be flushed to disk. 
-    - The addresses 
 
-- What is the point of using vmareas? How do they relate to page tables? 
-    - We use vmareas to get the memory object that is actually stored at a particular memory address. Need to make sure that is in sync with the pagetables. 
+- Are the memory addresses that memory objects also virtual addresses? For instance, is `pf->pf_addr` a virtual or physical address? 
+    - `pf_addr` is actually a virtual address. This is because the processor is unaware of whether the addresses that it's operating on are virtual or the actual physical address. Weenix uses a memory management unit (MMU) and has enabled paging, which means that all addresses that the processor accesses are translated behind the scenes using the TLB. As you might notice, we never get a page fault for addresses in the kernel, and this is because all kernel addresses are already mapped into the page tables initially (and have corresponding physical addresses in RAM). 
+    - After handling the page fault, you effectively have two addresses virtual address that corresponds to the same physical address. The two virtual addresses are the address of `pf_addr` and the user accessed virtual address.
+    - TODO: this needs to be verified. 
 
-- Why exactly do you need an offset into a memory object?
-    - When you map in a file into the address space, you don't necessarily need to start at location 0. When a file is mapped starting at an offset, there needs to be some way of accounting for that when trying to access a certain virtual address from that vmarea. 
-
-- How are virtual page numbers related to page frames?
-
-- Page frame numbers vs. virtual page numbers, what are their differences?
-    - Page frame numbers 
-    - Virtual page numbers are the virtual address shifted to the right be 12 bits. 
-     - **VM specific example**
-    - in the case of a vmarea that is backed It generally represents the offset into the file.
+- What is the point of using vmareas? How do they relate to pagetables? 
+    - We use vmareas to access the memory object that corresponds to the virtual address being accessed (as seen in `handle_pagefault`). They allow a logical way of viewing the address space when a pagefault does occur and the pagetable needs to be updated. 
+    - This allows memory allocation to happen only when memory is accessed instead of having to do so in advance (if only pagetables were used, rather than having both the vmmap and the pagetables). In other words, using vmareas allows us to allocate memory only on demand. Thus, you can be allowed to `malloc` some huge amount of space, but behind the scenes, the actual physical memory will only be allocated once an address within this region is being used. 
 
 - What does it mean for a file to be mapped in the address space? 
-    - This happens when a user uses the mmap the system call. This will propogate to call to `vmmap_map()`. 
+    - This happens when a user uses the mmap the system call. This will evenutally propogate to call to `vmmap_map()`.
 
-- When are the vmmap operations being called? When are vmmap_read and vmmap_write being called? 
-    - These are called in 
+- Why exactly do you need an offset into a memory object? In other words, why is `vma_off` necessary? 
+    - When you map in a file into the address space, it isn't necessarily the case that the mapping needs to start from location 0. When accessing this file through using a (virtual) address in this region you need to figure out how much to offset into the file relative to the starting address of the vmarea. 
+    - Here is an example: if file is mapped starting from page 5 (remember that each page contains 4096 bytes). And let's say that the virtual memory region that the file is being mapped to ranges from page number 2 to 5 exclusive (these are not real numbers). Thus if an address `x` contained with virtual page 3 is accessed, then when calculating the page number to find the corresponding page frame in the memory object that contains this address `x`, we must first subtract the starting virtual page number of this region, which tells how much to "offset" into the memory object. Then once we have determined this offset, because we mapped the file from page 5, the page number of the file that is being accessed would be 5 + offset, which in this case would be 5 + (3 - 2) = 6. 
+
+- How are virtual page numbers related to page frames?
+    - Virtual page numbers are virtual addresses that are bit shifted to the right by 12. Each virtual page number corresponds to a region of 4096 addresses. 
+    - Page frame numbers, depending on what the backing store is, can be thought of as an "offset" into the memory object. 
+
+- When are the vmmap operations being called? When are `vmmap_read` and `vmmap_write` being called? 
+    - These operations are being used when data needs to be copied from/to user space. Doing so this way (i.e. accessing the memory through the corresponding memory objects for each vmarea) would avoid causing pagefaults for userland addresses. This is why in system calls, you must used `copy_from_user` and `copy_to_user`. 
+
+**Pagetables in Weenix**
 
 - What is the `phys_map` region of memory? 
-    - The 
+    - TODO: is this all of physical memory? Or just a dynamic region for kernel memory allocation? 
+
+- What is initially mapped into pagetables? 
+    - The kernel is mapped in initially as well as the phys_map region.
+    - When a pagetable is created with `pt_create`, the pagetables is copied from the parent, excluding the user mappings. 
 
 #### Questions for Tom
-- Why are sparse blocks cached in a file's vnode at all?
-- Why do we lock vnodes and their memory object? Is it because that we are modifying the list of pframes? 
+- Why do we lock the vnodes and their memory object? Is it because that we are modifying the list of pframes? 
 - When should reference counts be incremented? Is there ever a case in which we don't increment the reference count of a local variable and another process affects the reference count? 
     - https://piazza.com/class/kjx9q48qro14cf?cid=450
 - Why are pframes locked in addition to memory objects? Isn't it enough that the memory objects are locked? 
