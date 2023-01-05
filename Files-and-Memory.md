@@ -51,16 +51,19 @@ This wiki page is used to offer a big picture of the file and memory system of W
         - Block devices (`MOBJ_BLOCKDEV`) --> Used for caching blocks from the disk in memory. 
     - In S5FS, you will be working with the memory objects for vnodes and block devices. And in VM, in addition to what is being used in S5FS, you will also be using shadow objects and anonymous objects. 
     - The operations of `mobj`s include: 
-        - `get_pframe`
-        - `fill_pframe` 
-        - `flush_pframe`
-        - `destructor`
+        - `get_pframe` --> this is used to retreive a page frame associated with a page number. It will create and fill the page frame if it doesn't already exist. 
+        - `fill_pframe` --> a routine that initializes the contents of the page frame. 
+        - `flush_pframe` --> flushes the page frame to disk (or does nothing). 
+        - `destructor` --> cleans up the memory object. 
 
 - What are page frames? And how do they relate to memory objects? 
     - Each page frame are the same size as a block of data, which is 4096 bytes, and they are where the data of the memory object resides. A memory object maintains a linked list of page frames. The data of a pageframe is referred to by its `pf_addr` field. Page frames are allocated on demand, so when a memory object is first created, it has a list of empty page frames.
     - The `pagenum` field within a page frame is the unique identifier for each page frame: it can indicate the corresponding disk block number in the event that the page frame is non-sparse and represents data on disk, it can also be the file/data block number (sparse blocks of a file). 
     - pframes are retreived with a call to `mobj_get_pframe`. In the event that the `get_pframe` operation for that particular type of `mobj` is `NULL`, then `mobj_default_get_pframe` is used and the corresponding `fill_pframe` function is called to fill the data (for instance, filling data with all 0s, reading data from disk, or iterating down the shadow chain).
         - For vnodes, this operation is `s5fs_get_pframe`. 
+
+- What synchronization primitives are used with memory objects and page frames? 
+    - Each memory object and page frame has a kmutex associated with them, they are used because sometimes `pframe` operations can be blocking, thus they should not be modified. Page frames and memory objects have separate locks because page frames could be modified without necessarily with the lock of the memory object also acquired. 
 
 - When should a page frame be marked as dirty?
     - When you are writing to it -- i.e. when the `forwrite` flag is specified. Setting the `pf_dirty` field should already be handled for you in `mobj_default_get_pframe`. 
@@ -104,7 +107,7 @@ This wiki page is used to offer a big picture of the file and memory system of W
 
 - What is the point of using vmareas? How do they relate to pagetables? 
     - We use vmareas to access the memory object that corresponds to the virtual address being accessed (as seen in `handle_pagefault`). They allow a logical way of viewing the address space when a pagefault does occur and the pagetable needs to be updated. 
-    - This allows memory allocation to happen only when memory is accessed instead of having to do so in advance (if only pagetables were used, rather than having both the vmmap and the pagetables). In other words, using vmareas allows us to allocate memory only on demand. Thus, you can be allowed to `malloc` some huge amount of space, but behind the scenes, the actual physical memory will only be allocated once an address within this region is being used. 
+    - This allows memory allocation to happen only when memory is accessed instead of having to do so in advance. In other words, using vmareas allows the OS to only allocate memory only on demand. Thus, a process can be allowed to `malloc` some huge amount of space (perhaps more than the physical amount available), but behind the scenes, the actual physical memory will only be allocated once an address within this region is being used. 
 
 - What does it mean for a file to be mapped in the address space? 
     - This happens when a user uses the mmap the system call. This will evenutally propogate to call to `vmmap_map()`.
@@ -122,23 +125,16 @@ This wiki page is used to offer a big picture of the file and memory system of W
 
 **Pagetables in Weenix**
 
-- What is the `phys_map` region of memory? 
-    - TODO: is this all of physical memory? Or just a dynamic region for kernel memory allocation? 
+Weenix supports a 4 level page table. 
+
+- What is the `physmap` region of memory? 
+    - The physmap region includes all of physical memory and provides a one to one mapping between virtual addresses and physical addresses (to get the physical address an offset it subtracted from the virtual address). 
 
 - What is initially mapped into pagetables? 
-    - The kernel is mapped in initially as well as the phys_map region.
-    - When a pagetable is created with `pt_create`, the pagetables is copied from the parent, excluding the user mappings. 
+    - The kernel is mapped in initially as well as the physmap region (this effectively means that the kernel is mapped into memory twice). 
+    - When a pagetable is created with `pt_create`, the pagetables is copied from the parent, excluding the user mappings (thus, when a child process is created with `fork`, it has a new page table that doesn't include the user mappings). 
 
-#### Questions for Tom
-- Why do we lock the vnodes and their memory object? Is it because that we are modifying the list of pframes? 
-- When should reference counts be incremented? Is there ever a case in which we don't increment the reference count of a local variable and another process affects the reference count? 
-    - https://piazza.com/class/kjx9q48qro14cf?cid=450
-- Why are pframes locked in addition to memory objects? Isn't it enough that the memory objects are locked? 
-
-#### Things for the stencil
-- Increased documentation for the pagetables 
-    - https://piazza.com/class/kjx9q48qro14cf?cid=738
-- Increased documentation for the mobj operations 
-- More documentation for sata.c -- why do blocks need to be converted into sectors? 
-- More documentation for how things are being set up. For instance, when is s5fs_get_pframe set to be the get_pframe function 
-- What gets mapped in initially in the pagetables? 
+**Memory allocation in Weenix**
+- `kmalloc` 
+- `page_alloc` and `page_alloc_n` 
+- Binary tree data structure 
