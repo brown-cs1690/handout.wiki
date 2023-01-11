@@ -117,11 +117,12 @@ except where noted.
 
 ### Prerequisites
 
-If you have never used `gdb` before, we recommend finding online and
-reading it. Before you read more advanced or Weenix-specific debugging
+Before you read more advanced or Weenix-specific debugging
 tips, make sure you can use the following `gdb` features (most important
 ones listed first, more specialized ones later). Check out this helpful 
 list of frequently used commands [here](files/gdb-refcard.pdf).
+
+In order to run Weenix under gdb, you must use the following command: `./weenix -n -d gdb`. 
 
 -   Compiling with symbols.
 
