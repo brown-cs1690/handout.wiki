@@ -13,7 +13,7 @@ If this is your first time installing a Github Classroom assignment, or you need
 
 Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Vagrant Guide|Vagrant-Guide]] for more details. 
 
-To get started accept the Github assignment linked here. Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 9th at 11:59 PM ET**. 
+To get started accept the Github assignment linked here. Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 8th at 11:59 PM ET**. 
 
 Background
 ==========
@@ -82,8 +82,6 @@ void make_reapable(uthread_t *uth);
 void uthread_makecontext(uthread_ctx_t *ctx, char *stack,
                          int stacksz, void (*func)(),
                          long arg1, void *arg2);
-void uthread_swapcontext(uthread_ctx_t *oldctx,
-                         uthread_ctx_t *newctx);
 ```
 
 as well as the functions in `uthread_queue.h` and the macros in
@@ -93,21 +91,22 @@ The *uthreads* API functions which you must implement are:
 
 ```c
 // uthread.c
-void uthread_init();
+void uthread_start(uthread_func_t firstFunc, long argc, char *argv[]);
 int uthread_create(uthread_id_t *uidp, uthread_func_t func,
                    long arg1, void *arg2, int prio);
 void uthread_exit(void *status);
 int uthread_join(uthread_id_t uid, void **return_value);
 int uthread_detach(uthread_id_t uid);
+uthread_id_t uthread_self(void);
 uthread_id_t uthread_alloc();
 void uthread_destroy (uthread_t *uth);
 
 // uthread_sched.c
 void uthread_yield();
-void uthread_block();
 void uthread_wake(uthread_t *uthr);
 int uthread_setprio(uthread_id_t id, int prio);
-void uthread_switch();
+void uthread_startonrunq(uthread_id_t id, int prio);
+void uthread_switch(utqueue_t *q, int saveonrq);
 void clock_interrupt(int sig);
 
 // uthread_mtx.c
@@ -144,16 +143,16 @@ time, we will give you a brief summary of how the system works as a
 whole.
 
 The first thing that any executable that uses your threads package
-should call is `uthread_init()`. This should be called exactly once and
-is responsible for setting up all of your data structures such as the
-global `uthreads` array and `ut_curthr` (which you should make sure is
-always set to the thread that is currently executing). There is some
-special code provided for you in `uthread_init()` that will deal with
-making the currently executing context (from which the executable just
-called `uthread_init()`) a valid uthread and setting up `ut_curthr`. See
-the comments around `create_first_thr()` for more information, if you
-are interested. Once everything is initialized and `uthread_init` has
-completed, you can create threads using `uthread_create()`.
+should call is `uthread_start`. This should be called exactly once and
+is responsible for setting up global data structures such as the
+`uthreads` array (as it did in *uthreads*). It creates the first thread (and allocates its stack),
+which then calls the function that was passed to uthread_start.
+
+Threads may be in one of a number of states: UT_ON_CPU (at most one thread is in this state and is running),
+UT_RUNNABLE (it would like to be running, but is waiting its turn for the CPU),
+UT_WAIT (is in a queue, waiting for something to happen, such as a mutex being unlocked),
+UT_ZOMBIE (it has terminated and is waiting to be reaped (explained soon)).
+
 
 Once you can create threads, you need to schedule them. Whenever a
 thread needs to temporarily yield the processor to another thread (but
