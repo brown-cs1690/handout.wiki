@@ -129,7 +129,7 @@ As always, we recommend using gdb to help debug. You may also find that using pr
 
 If your Weenix is not able to halt cleanly due to reference counts, we recommend trying to follow this debugging strategy:
 
-1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point.
+1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point. This is one of the hardest parts: we recommend setting a breakpoint on 'make_devices' which is what initializes the filesystem using your vfs code.
 
 2. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main`, run `vfstest`, then try to halt Weenix (you might start by commenting out all of the test functions in `vfstest_main`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are dependent on each other! 
 
