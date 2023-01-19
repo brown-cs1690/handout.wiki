@@ -86,6 +86,10 @@ of the process and thread data structures can only be cleaned up from another
 thread’s context. You should determine what these elements are—everything else can be cleaned up by the process itself. Also note that processes which are children of the idle process will not be cleaned up
 using this method; they are dealt with separately.
 
+Here is a diagram of the lifecycle of a process and thread:
+
+![image of lifecyle process and thread diagram ](./files/lifecycleProcs.png)
+
 As a side note, you will be using linked lists extensively throughout Weenix.
 By this point, you may have looked at the code and seen that some data structures contain list objects or link objects. We provide you with a circular doubly linked list implementation where the links are stored inside of the objects that
 are in the list (hence the link fields inside the objects). Most of this list implementation is provided as a set of inline functions which can be found in the `kernel/util/list.c` and a set of macros in `kernel/include/util/list.h`. There is also a `list.py` file, which allows you to print and inspect the lists in gdb, which will be very useful for debugging.
