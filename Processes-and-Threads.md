@@ -2,7 +2,7 @@
 
 See the [FAQ](#38-frequently-asked-questions) for some common questions about this assignment!
 
-Out: January 30, 2023
+Released: January 30, 2023
 
 Soft-Deadline: February 13, 2023
 
@@ -96,7 +96,7 @@ test the edge cases of these functions early and often throughout the developmen
 
 * `do_waitpid()`: The purpose of `do_waitpid()` is that it blocks the current process that is calling `do_waitpid()` and waits for one of its child processes or a specified child process to execute. The process will then be destroyed after it has finished executing and the child status will be returned optionally.
 
-* `proc_kill_all()`(): In `proc_kill_all()`, the goal is to kill all the processes that are not the current process or the initial process. This occurs by iterating through the list of processes `proc_list` and calling `proc_kill` on all the processes that are not the current process or initial process. 
+* `proc_kill_all()`: In `proc_kill_all()`, the goal is to kill all the processes that are not the current process or the initial process. This occurs by iterating through the list of processes `proc_list` and calling `proc_kill` on all the processes that are not the current process or initial process. 
 
 ## 3.5 Scheduler
 Once you have created processes and threads, you will need a way to run these
