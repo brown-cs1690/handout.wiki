@@ -6,11 +6,11 @@
 
 Accept the assignment here **TODO: update this**! The project is due **Wednesday March 22nd**.
 
-The stencil for this assignment is a partially completed version of Weenix. **TODO: update this if needed** This code contains the >completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in >the `kernel/proc/` or `kernel/drivers/`. 
+The stencil for this assignment is a partially completed version of Weenix. **TODO: update this if needed** This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
 
 **Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown->cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you also will not see the panic mentioned in the guide as processes and threads have already been implemented for you.
 
-To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header >file).
+To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file).
 
 To run Weenix:
 * Normally: `./weenix -n`
@@ -96,7 +96,7 @@ There are multiple functions which work together to implement all of our name-to
 
 
 ## 5.4 Opening Files
-The functions found in `open.c` along with `namev_open` in `namev.c` will allow you to actually open files in a process. <!--When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.--> To additionally manipulate files in your system calls you can use the functions found in 'file.c' which deal with getting and putting files.
+The functions found in `open.c` along with `namev_open` in `namev.c` will allow you to actually open files in a process. <!--When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.--> To additionally manipulate files in your system calls you can use the functions found in `file.c` which deal with getting and putting files.
 
 ## 5.5 System Calls
 At this point you have mounted your ramfs, can look up paths in it, and open files. Now you want to write the code that will allow you to interface with your file system from user space. When a user space program makes a call to `read()`, your `do_read()` function will eventually be called. Thus you must be vigilant in checking for any and all types of errors that might occur (after all you are dealing with “user” input now) and return the appropriate error code.
@@ -129,7 +129,7 @@ As always, we recommend using gdb to help debug. You may also find that using pr
 
 If your Weenix is not able to halt cleanly due to reference counts, we recommend trying to follow this debugging strategy:
 
-1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point. This is one of the hardest parts: we recommend setting a breakpoint on 'make_devices' which is what initializes the filesystem using your vfs code.
+1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point. This is one of the hardest parts: we recommend setting a breakpoint on `make_devices` and/or `vfs_init` which is what initializes the filesystem using your vfs code.
 
 2. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main`, run `vfstest`, then try to halt Weenix (you might start by commenting out all of the test functions in `vfstest_main`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are dependent on each other! 
 
