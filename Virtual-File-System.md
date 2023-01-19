@@ -1,6 +1,22 @@
 # Virtual File System
 
-## 5.1 Introduction
+## 5.0 Logistics
+
+### For 1670 Students:
+
+>Accept the assignment here!
+>
+>The stencil for this assignment is a partially completed version of Weenix. This code contains the >completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in >the `kernel/proc/` or `kernel/drivers/`. 
+>
+>**Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown->cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you also will not see the panic mentioned in the guide as processes and threads have already been implemented for you.
+>
+>To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header >file).
+>
+>To run Weenix:
+>* Normally: `./weenix -n`
+>* With GDB: `./weenix -d gdb`
+
+## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
 
     $ cat foo.txt > /home/bar.txt
@@ -22,16 +38,20 @@ This section describes how the VFS structures work together to create the virtua
 Each process has a file descriptor table associated with it (the `proc_t` field `p_files`). Elements in the array are pointers to open file objects (`file_t` structs) in a system-wide list of all `file_t` objects that are currently in use by any process. You can think of this as the system file table discussed in the “Operating Systems Design” lectures. Each process’s array is indexed by the file descriptors the process has open. If a file descriptor is not in use, the pointer for that entry is `NULL`. Otherwise, it must point to a valid `file_t`. Note that multiple processes or even different file descriptor entries in the same process can point to the same `file_t` in the system file table. Each `file_t` contains a pointer to an active `vnode_t`. Once again, multiple system file table entries can point to the same `vnode_t`. You can think of the list of all active `vnode_t`s as the active inode table discussed in the “Operating Systems Design” lectures. Through the `vnode_t` function pointers you communicate with the underlying file system to manage the file the vnode represents.
 With all of these pointers sitting around it becomes hard to tell when we can clean up our allocated `vnode_ts` and `file_ts`. This is where reference counting comes in.
 
-
 ### Reference Counting and vnode Locking
 As discussed in the overview of VFS, there are a lot of pointers to `vnode_ts` and `file_ts`, but we need to make sure that once all of the pointers to a structure disappear, the structure is cleaned up, otherwise we will leak resources! To this end `vnode_t` and `file_t` both have reference counts associated with them, which are distinct but generally follow each other. These reference counts tell Weenix when a structure is no longer in use and should be cleaned up.
 
 Rather than allocating space for these structures directly, the `*get()` functions described below look up the structures in system tables and create new entries if the appropriate ones do not already exist. Similarly, rather than directly cleaning these structures up, Weenix uses the `*put()` functions to decrement reference counts and perform cleanup when necessary. `vput()` takes a pointer to a `vnode_t*` (so a `vnode_t**`) and will set the `vnode_t*` to point to `NULL` to ensure vnodes are not used after being "put".  Other systems in Weenix use these functions together with the `*ref()` functions to manage reference counts properly.
-For every new pointer to a `vnode_t` or a `file_t`, it may be necessary to increment the relevant reference count with the appropriate `*ref()` method if the new pointer will outlive the pointer it was copied from. For example, a process’s current directory pointer outlasts the method in which that pointer is copied from the filesystem, so you must use `vref()` on the `vnode_t` the filesystem gives you to ensure the `vnode_t` won’t be deallocated prematurely.
+For every new pointer to a `vnode_t` or a `file_t`, it may be necessary to increment the relevant reference count with the appropriate `*ref()` method if the new pointer will outlive the pointer it was copied from. For example, a process’s current directory pointer outlasts the method in which that pointer is copied from the filesystem, so you must use `vref()` on the `vnode_t` the filesystem gives you to ensure the `vnode_t` won’t be deallocated prematurely. Note that you will not need to you will not need to call `vget` or `vget_locked` directly in the code that you write. 
 
 **VERY Important Note:** Acquiring a vnode via `vget_locked()` automatically locks the vnode to synchronize access. As a consequence of this locking you have to be careful not to cause a deadlock. If you have a parent directory it is generally safe to lock a child of this directory. However, if you want to lock any two other vnodes you should use `vlock_in_order`.
 
-Note that you may have to add to your old **procs** code in order to properly manage reference counts.
+#### For 1670 Students:
+>**You may assume that processes properly manage reference counts when exiting.**
+
+#### For 1690 Students:
+> You have have to add to your old **procs** code in order to properly manage reference counts.
+
 Keeping reference counts correct is one of the toughest parts of the virtual file system. In order to make sure it is being done correctly, some sanity checking is done at shutdown time to make sure that all reference counts make sense. If they do not, the kernel will panic, alerting you to bugs in your file system. Below we discuss a few complications with this system.
 
 ### Mount Point References
@@ -40,51 +60,61 @@ It is important to note that the `vn_mtpt` pointer in `fs_t` does increment the 
 
 ### Mounting
 Before a file can be accessed, the file system containing the file must be “mounted” (a scary-sounding term for setting a couple of pointers). In standard UNIX, a superuser can use the system call `mount()` to do this. In your Weenix there is only one file system, and it will be mounted internally at bootstrap time.
-The virtual file system is initialized by a call to `vfs_init()` by the idle process. This in turn calls `mountproc()` to mount the file system of type `VFS_ROOTFS_TYPE`. In the final implementation of Weenix the root file system type will be `s5fs`, but since you have not implemented that yet you will be using `ramfs`, which is an in-memory file system that provides all of the operations of a S5FS except those that deal with pages (also, ramfs files are limited to a single page in size).
+The virtual file system is initialized by a call to `vfs_init()` by the idle process. This in turn calls `mountproc()` to mount the file system of type `VFS_ROOTFS_TYPE`. In this project, you will be using `ramfs`, which is an in-memory file system that provides all of the operations of a S5FS except those that deal with pages (also, `ramfs` files are limited to a single page in size).
 The mounted file system is represented by a `fs_t` structure that is dynamically allocated at mount time.
-Note that you do not have to handle mounting a file system on top of an existing file system, or deal with mount point issues, but you may implement it for fun if you so desire, see the additional features handout.
+Note that you do not have to handle mounting a file system on top of an existing file system, or deal with mount point issues, but you may implement it for fun if you so desire, see the additional features page in the Wiki.
 
 ## 5.1.4 Getting Started
-In this assignment, as before, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree. You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
-Remember to turn the `VFS` project on in `Config.mk` and `make clean` your project before you try to run your changes. As always, you can run `make nyi` to see which functions must be implemented.
+In this assignment, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree (found under the directory `kernel/`). You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
+As always, you can run `make nyi` to see which functions must be implemented.
 The following is a brief check-list of all the features which you will be adding to Weenix in this assignment.
 - Setting up the file system: `fs/vfs.c - fs/vnode.c - fs/file.c`
-- The ramfs file system: `fs/ramfs/ramfs.c` (provided in the support code)
+- The ramfs file system: `fs/ramfs/ramfs.c` (this is already implemented for you) 
 - Path name to vnode conversion: `fs/namev.c`
 - Opening files: `fs/open.c`
 - VFS syscall implementation: `fs/vfs_syscall.c`
-Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`.
-You can wait until the VM project to implement the special file functions which operate on pages.
+Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`, as well as `include/fs/stat.h` and `include/fs/fctnl.h`. 
+
+#### For 1670 Students
+- It may also be helpful to take a look at `include/proc/proc.h` for more information about a process and its open files and current working directory. The current running process can be referenced by a global variable called `curproc`.
+
+#### For 1690 Students
+- You can wait until the VM project to implement the special file functions which operate on pages
 
 ## 5.2 The ramfs File System
-The `ramfs` file system is an extremely simple file system that provides a basic implementation of all the file system operations except those that operate on a page level. There is no need for the page operations until VM, by which point you will have implemented S5FS. Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
+The `ramfs` file system is an extremely simple file system that provides a basic implementation of all the file system operations except those that operate on a page level. Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
 
 ## 5.3 Pathname to vnode Conversion
 At this point you will have a file system mounted, but still no way to convert a pathname into the vnode associated with the file at that path. This is where the `fs/namev.c` functions come into play.
-There are multiple functions which work together to implement all of our name-to-vnode conversion needs. There is a summary in the source code comments. Keeping track of vnode reference counts can be tricky here, make sure you understand exactly when reference counts are being changed. Copious commenting and [[debug|debugging]] statements will serve you well.
+There are multiple functions which work together to implement all of our name-to-vnode conversion needs. There is a summary in the source code comments. Keeping track of vnode reference counts can be tricky here, make sure you understand exactly when reference counts are being changed. Copious commenting and [[debug|Debugging]] statements will serve you well.
 
 ## 5.4 Opening Files
-These functions allow you to actually open files in a process. When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.
+The functions found in `open.c` along with `namev_open` in `namev.c` will allow you to actually open files in a process. <!--When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.-->
+
+**TODO: add stuff about fget**
 
 ## 5.5 System Calls
 At this point you have mounted your ramfs, can look up paths in it, and open files. Now you want to write the code that will allow you to interface with your file system from user space. When a user space program makes a call to `read()`, your `do_read()` function will eventually be called. Thus you must be vigilant in checking for any and all types of errors that might occur (after all you are dealing with “user” input now) and return the appropriate error code.
-Note that for each of these functions, we provide to you a list of error conditions you must handle. Make sure you always check the return values from subroutines. It is Weenix convention that you will handle error conditions by returning `-errno` if there is an error. Any return value less than zero is assumed to be an error. Do not set the current thread’s `errno` variable or return `-1` in the VFS code, although these behaviors will be presented to the user. You should read corresponding system call man pages for hints on the implementation of the system call functions. This may look like a lot of functions, but once you write one system call, the rest will seem much easier. Pay attention to the comments, and use debug statements. For more information on error handling, see the S5FS Error Handling section.
+Note that for each of these functions, we provide to you a list of error conditions you must handle. Make sure you always check the return values from subroutines. It is Weenix convention that you will handle error conditions by returning `-errno` if there is an error. Any return value less than zero is assumed to be an error. Do not set the current thread’s `errno` variable or return `-1` in the VFS code, although these behaviors will be presented to the user. You should read corresponding system call man pages for hints on the implementation of the system call functions. This may look like a lot of functions, but once you write one system call, the rest will seem much easier. Pay attention to the comments, and use debug statements.
 
 ## 5.6 Testing
-You should have lots of good test code. What does this mean? It means that you should be able to demonstrate fairly clearly – via TTY I/O and debug statements – that you have successfully implemented as much as possible without having S5FS yet. Moreover, you want to be sure that your reference counts are correct (when your Weenix shuts down, `vfs_shutdown()` will check reference counts and panic if something is wrong). Note that you must make sure you are actually shutting down cleanly (i.e. see the “Weenix halted cleanly” message), otherwise this check might not have happened successfully. Basically, convince yourself that this works and get ready for the next assignment – implementing the real file system.
+We have written some tests, which can be found in `kernel/test/vfstest/vfstest.c`, for you which you can either:
+1. Run from the main process (in `initproc_run`, found in `kmain.c`) by calling `vfstest_main`. Be sure to add a function prototype for `vfstest_main` at the top of `kmain.c`. Make sure that you call it after the `#ifdef __VFS__` block that calls `vfs_init` and `make_devices`. 
 
-We have written some tests for you which you can run from your main process by calling `vfstest_main`, which is defined in `test/vfstest/vfstest.c`. Be sure to add a function prototype for vfstest main at the top of the source file where you call the function. 
+2. Run the `vfstest` command in the kshell (the kernel shell). To shutdown Weenix, you can run the command `halt` from the kshell. 
 
-Note that the existence of vfstest is not an excuse for not writing your own tests.
+A fully working VFS implementation should be able to run `vfstest` multiple times in succession and still **halt cleanly**. **This means that you should see the message "Weenix halted cleanly!" message in the QEMU window.** <!-- You should have lots of good test code. What does this mean? It means that you should be able to demonstrate fairly clearly – via TTY I/O and debug statements – that you have successfully implemented as much as possible without having S5FS yet.--> Moreover, you want to be sure that your reference counts are correct (when your Weenix shuts down, `vfs_shutdown()` will check reference counts and panic if something is wrong). Note that you must make sure you are actually shutting down cleanly (i.e. see the “Weenix halted cleanly” message), otherwise this check might not have happened successfully.
+
+Note that the existence of `vfstest` is not an excuse for not writing your own tests, though the tests provided are fairly comprehensive.
 
 ## 5.7 Debugging
 
 As always, we recommend using gdb to help debug. You may also find that using print statements useful (we suggest enabling the VFS mode, found in `kernel/util/debug.c`)—see the [[Appendix on Debugging|Debugging]] for more information. One tricky part of implementing a virtual file system is managing the reference counts of vnodes. 
 
-If your Weenix is not able to halt cleanly, we recommend trying to follow this debugging strategy:
+If your Weenix is not able to halt cleanly due to reference counts, we recommend trying to follow this debugging strategy:
 
 1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point.
 
-2. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main`, run `vfstest`, then try to halt Weenix (you might start by commenting out all of the test functions in `vfstest_main`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are codependent! 
+2. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main`, run `vfstest`, then try to halt Weenix (you might start by commenting out all of the test functions in `vfstest_main`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are dependent on each other! 
 
 3. Set a conditional breakpoint on `vref` for the vnode of interest. [This](https://undo.io/resources/gdb-watchpoint/conditional-breakpoints/) is a guide for conditional breakpoints that may help. Essentially, you can break on the function `vref` if `vnode->vn_vno` equals some number. This method can be tedious as sometimes vnodes are referenced many times. However, it can provide a great starting point, or narrow down your potentially buggy functions.
