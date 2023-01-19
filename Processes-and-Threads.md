@@ -128,7 +128,13 @@ whose implementations you can find in `kernel/proc/kmutex.S` and
 
 Note that **spinlocks are necessary only for implementing SMP (symmetric multiprocessing) support, which is an extension of Weenix and not required.** Indeed, you can look at `kernel/proc/spinlock.c` and verify that without the `SMP` feature enabled, spinlock operations effectively do nothing. They can be ignored for your purposes.
 
-## 3.7 Testing
+## 3.7 Handling Errors
+
+ All Weenix system calls (and other functions) return NEGATIVE error codes so this means that when you are handling errors please make sure to return a negative value.
+
+For example if you are returning an invalid argument error (EINVAL) please return -EINVAL.
+
+## 3.8 Testing
 It is your responsibility to think of boundary conditions which could potentially
 cause problems in your kernel. Testing is an important part of software
 development, and if you cannot demonstrate that your kernel works properly,
@@ -154,7 +160,7 @@ making sure they are cleaned up properly.
 Keep in mind that this is not an exhaustive list, but you should certainly
 be able to demonstrate each of these tests passing by the end of this assignment.
 
-### 3.7.1 Setting Up A Test File
+### 3.8.1 Setting Up A Test File
 
 If you'd prefer to write tests for Procs in a separate file (and not directly in `initproc_run()`), you can create a new file in `kernel/test/` that mirrors the structure of `s5fstest.c` (which contains tests for Weenix's filesystem):
 ```c
