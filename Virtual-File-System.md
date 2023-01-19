@@ -4,9 +4,9 @@
 
 ### Logistics
 
-Accept the assignment here!
+Accept the assignment here **TODO: update this**! The project is due **Wednesday March 22nd**.
 
-The stencil for this assignment is a partially completed version of Weenix. This code contains the >completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in >the `kernel/proc/` or `kernel/drivers/`. 
+The stencil for this assignment is a partially completed version of Weenix. **TODO: update this if needed** This code contains the >completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in >the `kernel/proc/` or `kernel/drivers/`. 
 
 **Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown->cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you also will not see the panic mentioned in the guide as processes and threads have already been implemented for you.
 
@@ -17,8 +17,10 @@ To run Weenix:
 * With GDB: `./weenix -d gdb`
 
 ### Processes Overview
-
+**TODO**
 ### Drivers Overview
+**TODO**
+
 ## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
 
@@ -94,9 +96,7 @@ There are multiple functions which work together to implement all of our name-to
 
 
 ## 5.4 Opening Files
-The functions found in `open.c` along with `namev_open` in `namev.c` will allow you to actually open files in a process. <!--When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.--> To additionally manipulate files in your system calls you can use the functions found in 'file.c'.
-
-**TODO: add stuff about fget**
+The functions found in `open.c` along with `namev_open` in `namev.c` will allow you to actually open files in a process. <!--When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.--> To additionally manipulate files in your system calls you can use the functions found in 'file.c' which deal with getting and putting files.
 
 ## 5.5 System Calls
 At this point you have mounted your ramfs, can look up paths in it, and open files. Now you want to write the code that will allow you to interface with your file system from user space. When a user space program makes a call to `read()`, your `do_read()` function will eventually be called. Thus you must be vigilant in checking for any and all types of errors that might occur (after all you are dealing with “user” input now) and return the appropriate error code.
@@ -117,8 +117,6 @@ Note that the existence of `vfstest` is **not an excuse** for not writing your o
 ### 5.6.2 kshell capability
 The kernel shell is how we can interact with and test our Operating System :D. To see all the available commands at this point, you can type in the world 'help':
 ![image of kshell with the "help" command ](./files/kshell.png)
-
-**TODO: add things we can do in kshell to debug**
 
 Three kshells are created on init (accessed by F1, F2, and F3 respectively) so you must either 'exit' each kshell or use 'halt' to shutdown Weenix. To test with the kshell, make sure to test all of the commands printed out by help. If you want to test on files you must create them on your own, which you can do one of the following ways via file redirection:
 * `cat someExistingFile > someFile`
