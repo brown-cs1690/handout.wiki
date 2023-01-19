@@ -116,12 +116,12 @@ Note that the existence of `vfstest` is **not an excuse** for not writing your o
 
 ### 5.6.2 kshell capability
 The kernel shell is how we can interact with and test our Operating System :D. To see all the available commands at this point, you can type in the world 'help':
-![image of kshell with the "help" command ](kshell.png)
+![image of kshell with the "help" command ](./files/kshell.png)
 
 **TODO: add things we can do in kshell to debug**
 
 Three kshells are created on init (accessed by F1, F2, and F3 respectively) so you must either 'exit' each kshell or use 'halt' to shutdown Weenix. To test with the kshell, make sure to test all of the commands printed out by help. If you want to test on files you must create them on your own, which you can do one of the following ways via file redirection:
-- `cat someExistingFile > someFile'
+* `cat someExistingFile > someFile'
 - 'echo Virtual File Systems are fun :D > someFile'
 - '> someFile'
 
