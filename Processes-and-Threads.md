@@ -3,6 +3,7 @@
 See the [FAQ](#38-frequently-asked-questions) for some common questions about this assignment!
 
 Out: January 30, 2023
+
 Soft-Deadline: February 13, 2023
 
 ## 3.1 Introduction
