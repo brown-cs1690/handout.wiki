@@ -8,7 +8,7 @@
 >
 >The stencil for this assignment is a partially completed version of Weenix. This code contains the >completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in >the `kernel/proc/` or `kernel/drivers/`. 
 >
->**Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown->cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you also >will not see the panic mentioned in the guide as processes and threads have already been implemented >for you.
+>**Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown->cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you also will not see the panic mentioned in the guide as processes and threads have already been implemented for you.
 >
 >To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header >file).
 >
