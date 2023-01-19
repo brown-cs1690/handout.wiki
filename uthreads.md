@@ -148,22 +148,20 @@ is responsible for setting up global data structures such as the
 `uthreads` array (as it did in *uthreads*). It creates the first thread (and allocates its stack),
 which then calls the function that was passed to uthread_start.
 
-Threads may be in one of a number of states: UT_ON_CPU (at most one thread is in this state and is running),
+Threads may be in one of a number of states: UT_ON_CPU (at most one thread is in this state and it is running),
 UT_RUNNABLE (it would like to be running, but is waiting its turn for the CPU),
-UT_WAIT (is in a queue, waiting for something to happen, such as a mutex being unlocked),
+UT_WAIT (it is in a queue, waiting for something to happen, such as a mutex being unlocked),
 UT_ZOMBIE (it has terminated and is waiting to be reaped (explained soon)).
 
+After uthreads has been initialized (via the call to uthread_start), all actions are done in the context of the current thread, which is pointed to by ut_curthr (among your duties is to make sure that this is true). If the current thread wishes to make some other thread the current thread, it calls uthread_switch (in uthread_sched.c). Often, but not always, when the current thread calls uthread_switch, it puts itself on a queue as part of the call. This queue may be a queue of threads waiting for something to happen (such as a mutex being unlocked) or a queue of threads waiting for their turn to run (this queue is called the runq -- more on it later). Thus uthread_switch has two arguments. The first, if not zero, is the address of a wait queue the thread should be put on as part of the call to uthread_switch. The second, if non-zero, means that the current thread should be put on the runq. It definitely shouldn't be the case that both arguments are non-zero.
 
-Once you can create threads, you need to schedule them. Whenever a
-thread needs to temporarily yield the processor to another thread (but
-still remain runnable), it should call `uthread_yield()`. Threads can
-be put to sleep indefinitely and woken up using `uthread_block()` and
-`uthread_wake()` respectively. Choosing another thread to run is done
-inside the `uthread_switch()` function. Your scheduler should take
-thread priorities into account (which are set by `uthread_setprio()`).
-To do this, we recommend using a table of separate round-robin queues,
-one queue for each priority level. This data structure has been provided
-for you as `runq_table` in `uthread_sched.c`.
+The caller of thread_switch sets the state of the current thread to what it should be after it yields its current-thread status. For example, in uthread_mtx_lock, if the mutex is already locked, the current thread sets its state to UT_WAIT and then calls uthread_switch, specifying in its first argument the address of the queue of threads waiting on this mutex. Thus uthread_switch will put the thread on the proper queue (and it's already marked as being in the UT_WAIT state) and switch to some other thread.
+
+Another example is uthread_yield. The caller (again, the current thread -- ut_curthr) sets its state to be UT_RUNNABLE (it was UT_ON_CPU, but it will yield the CPU to some other thread) and calls uthread_switch. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the runq.
+
+When the current thread wishes to wakeup another, it calls uthread_wake. It's argument is the ID of the thread to be woken up. If that thread isn't in the UT_WAIT state, it does nothing, but if it is (the usual case), that thread is removed from the wait queue it is in, its state is set to UT_RUNNABLE, and it is moved to the runq.
+
+When we say that uthread_switch gives the CPU to some other thread, we mean that it gives the CPU to the highest priority, longest waiting runnable thread. the runq is actually an array of queues, one for each priority level -- threads with higher priority values run in preference to those with lower values. This priority value is initially set when the thread is created (it's an argument to uthread_create), but can be changed via calls to uthread_setprio. Keep in mind that if one thread sets the priority of another thread to a value higher than its own, then that other thread, if it's runnable preempts the thread calling uthread_setprio.
 
 In general, the *uthreads* assignment has been designed to behave like a
 system you are familiar with, *pthreads*. As such, it has functions to
@@ -199,11 +197,10 @@ Swapping Contexts
 
 In *uthreads*, you will use `uthread_makecontext()` to create a machine
 context for a thread. When you want to change which thread is currently
-executing (i.e. in your scheduler), you will need to call
-`uthread_swapcontext()`. This will cause the current CPU context to be
-saved and a new context to begin executing. The saved context will
-resume at a later time when `uthread_swapcontext()` is called with it as
-the `newctx` argument.
+executing (i.e. in uthread_switch), you will need to call
+'getcontext() to save the context of the thread that has just called uthread_switch, and at some later point call setcontext to resume the context of the thread that is now to run. You might think of getcontext as saving its caller's registers, particularly including the stack pointer, and you might think of setcontext as restoring the registers of some thread that has recently saved them.
+
+Note that when a thread is resumed via a call to setcontext, it resumes execution returning from its previous call to getcontext. We suggest using a local variable, declared volatile int, to help keep track of whether a thread has returned from getcontext immediately after calling it, or is it returning from it because of the setcontext.
 
 Time Slicing and Preemption
 ---------------------------
