@@ -116,7 +116,7 @@ Note that the existence of `vfstest` is **not an excuse** for not writing your o
 
 ### 5.6.2 kshell capability
 The kernel shell is how we can interact with and test our Operating System :D. To see all the available commands at this point, you can type in the world 'help':
-![image of kshell with the "help" command ](https://github.com/brown-cs1690/handout.wiki/files/kshell.png)
+![image of kshell with the "help" command ](kshell.png)
 
 **TODO: add things we can do in kshell to debug**
 
