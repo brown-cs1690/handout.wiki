@@ -46,7 +46,11 @@ For every new pointer to a `vnode_t` or a `file_t`, it may be necessary to incre
 
 **VERY Important Note:** Acquiring a vnode via `vget_locked()` automatically locks the vnode to synchronize access. As a consequence of this locking you have to be careful not to cause a deadlock. If you have a parent directory it is generally safe to lock a child of this directory. However, if you want to lock any two other vnodes you should use `vlock_in_order`.
 
-**You may assume that processes properly manage reference counts when exiting.**
+#### For 1670 Students:
+>**You may assume that processes properly manage reference counts when exiting.**
+
+#### For 1690 Students:
+> You have have to add to your old **procs** code in order to properly manage reference counts.
 
 Keeping reference counts correct is one of the toughest parts of the virtual file system. In order to make sure it is being done correctly, some sanity checking is done at shutdown time to make sure that all reference counts make sense. If they do not, the kernel will panic, alerting you to bugs in your file system. Below we discuss a few complications with this system.
 
