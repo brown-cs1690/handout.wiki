@@ -2,6 +2,9 @@
 
 See the [FAQ](#38-frequently-asked-questions) for some common questions about this assignment!
 
+Out: January 30, 2023
+Soft-Deadline: February 13, 2023
+
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
 building blocks for the Weenix operating system: threads, processes, and synchronization primitives. These objects are implemented fully in kernel code, and interactions with user-level processes and threads will not be possible until you implement virtual memory at the end of the semester.
