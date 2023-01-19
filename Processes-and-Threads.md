@@ -119,7 +119,7 @@ processor. There are also many wait queues in the system, most of which will
 be used as a part of some mutex. When a thread reaches the front of its wait
 queue, it can be woken up, which requires putting it on the run queue. 
 When the thread reaches the head of the run queue, it should then be switched onto the
-processor by the thread running the switching routine (think about which thread should be doing the switching).
+processor by the thread running the switching routine (think about which thread should be doing the switching).  
 
 Switching between threads is the most tricky code in this area, but again, this part
 is implemented in `core_switch()`. It takes the first thread off of the run queue, 
