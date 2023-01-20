@@ -198,7 +198,7 @@ long procstest_main(void)
 ```
 You can then make a `.h` file which declares `procstest_main()`, and `#include` that in `kmain.c` so you can call into your test code from `initproc_run()`. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`).
 
-## 3.8 Frequently Asked Questions
+## 3.9 Frequently Asked Questions
 
 - **What are the spinlocks for?**
     - You'll notice many references to spinlocks throughout the Procs code (as well as code for other projects). These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.
