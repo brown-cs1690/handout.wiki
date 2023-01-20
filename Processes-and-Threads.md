@@ -198,6 +198,8 @@ long procstest_main(void)
 ```
 You can then make a `.h` file which declares `procstest_main()`, and `#include` that in `kmain.c` so you can call into your test code from `initproc_run()`. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`).
 
+When running your tests in weenix, if you have any outputs from the debugging print statements, they should print out. After all the tests are executed, weenix should return to its sleeping state.
+
 ## 3.9 Frequently Asked Questions
 
 - **What are the spinlocks for?**
