@@ -1,8 +1,8 @@
 # Virtual File System
 
-## 5.0 Logistics and Weenix for 1670 Students
+## 5.0 Logistics and Additional Documentation
 
-### Logistics
+### Logistics for 1670 Students
 
 Accept the assignment here **TODO: update this**! The project is due **Wednesday March 22nd**.
 
@@ -15,6 +15,11 @@ To build Weenix: `make clean all` or `make all` (use `make clean all` if you've 
 To run Weenix:
 * Normally: `./weenix -n`
 * With GDB: `./weenix -d gdb`
+
+### Additional Documentation
+For additional wiki information, see the document [here](https://docs.google.com/document/d/124c8zQGgAC_pYuxHuaxO4oeDxb1vVynHZlaUGMKOt7U/edit?usp=sharing). **TODO: permissions?**
+
+See the FAQ on [Edstem]() **TODO: add this when created**. 
 
 ## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
@@ -127,7 +132,7 @@ Note that the existence of `vfstest` is **not an excuse** for not writing your o
 The kernel shell is how we can interact with and test our Operating System :D. To see all the available commands at this point, you can type in the world 'help':
 ![image of kshell with the "help" command ](./files/kshell.png)
 
-Three kshells are created on init (accessed by F1, F2, and F3 respectively) so you must either 'exit' each kshell or use 'halt' to shutdown Weenix. To test with the kshell, make sure to test all of the commands printed out by help. If you want to test on files you must create them on your own, which you can do one of the following ways via file redirection:
+Three kshells are created on init (accessed by F1, F2, and F3 respectively) so you must either 'exit' each kshell or use 'halt' to shutdown Weenix. To test with the kshell, make sure to test **all** of the commands printed out by help. If you want to test on files you must create them on your own, which you can do one of the following ways via file redirection:
 * `cat someExistingFile > someFile`
 * `echo Virtual File Systems are fun :D > someFile`
 * `> someFile`
