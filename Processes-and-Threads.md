@@ -1,6 +1,5 @@
 # Processes and Threads
 
-See the [FAQ](#38-frequently-asked-questions) for some common questions about this assignment!
 
 Released: January 30, 2023
 
@@ -98,9 +97,9 @@ The trickiest parts of this segment are `do_waitpid()` and `proc_kill_all()`,
 not because they are conceptually difficult, but because it is very easy to accidentally introduce bugs that you will discover much later. As such, you should
 test the edge cases of these functions early and often throughout the development of your operating system.
 
-* `do_waitpid()`: The purpose of `do_waitpid()` is that it blocks the current process that is calling `do_waitpid()` and waits for one of its child processes or a specified child process to execute. The process will then be destroyed after it has finished executing and the child status will be returned optionally.
+* `do_waitpid()`: The purpose of `do_waitpid()` is that it blocks the current process that is calling `do_waitpid()` and waits for one of its child processes or a specified child process to execute. The child process will then be destroyed after it has finished executing and the child status will be returned optionally.
 
-* `proc_kill_all()`: In `proc_kill_all()`, the goal is to kill all the processes that are not the current process or the initial process. This occurs by iterating through the list of processes `proc_list` and calling `proc_kill` on all the processes that are not the current process or initial process. 
+* `proc_kill_all()`: In `proc_kill_all()`, the goal is to kill all the processes that are not the current process or the initial process. This occurs by iterating through the list of processes `proc_list` and calling `proc_kill` on all the processes that are not the current process or initial process.
 
 ## 3.5 Scheduler
 Once you have created processes and threads, you will need a way to run these
@@ -119,7 +118,7 @@ processor. There are also many wait queues in the system, most of which will
 be used as a part of some mutex. When a thread reaches the front of its wait
 queue, it can be woken up, which requires putting it on the run queue. 
 When the thread reaches the head of the run queue, it should then be switched onto the
-processor by the thread running the switching routine (think about which thread should be doing the switching).
+processor by the thread running the switching routine (think about which thread should be doing the switching).  
 
 Switching between threads is the most tricky code in this area, but again, this part
 is implemented in `core_switch()`. It takes the first thread off of the run queue, 
@@ -198,7 +197,9 @@ long procstest_main(void)
 ```
 You can then make a `.h` file which declares `procstest_main()`, and `#include` that in `kmain.c` so you can call into your test code from `initproc_run()`. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`).
 
-## 3.8 Frequently Asked Questions
+When running your tests in weenix, if you have any outputs from the debugging print statements, they should print out. After all the tests are executed, weenix should return to its sleeping state.
+
+## 3.9 Frequently Asked Questions
 
 - **What are the spinlocks for?**
     - You'll notice many references to spinlocks throughout the Procs code (as well as code for other projects). These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.

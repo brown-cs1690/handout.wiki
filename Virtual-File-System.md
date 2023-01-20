@@ -1,8 +1,8 @@
 # Virtual File System
 
-## 5.0 Logistics and Weenix for 1670 Students
+## 5.0 Logistics and Additional Documentation
 
-### Logistics
+### Logistics for 1670 Students
 
 Accept the assignment here **TODO: update this**! The project is due **Wednesday March 22nd**.
 
@@ -16,10 +16,10 @@ To run Weenix:
 * Normally: `./weenix -n`
 * With GDB: `./weenix -d gdb`
 
-### Processes Overview
-**TODO**
-### Drivers Overview
-**TODO**
+### Additional Documentation
+For additional wiki information, see the document [here](https://docs.google.com/document/d/124c8zQGgAC_pYuxHuaxO4oeDxb1vVynHZlaUGMKOt7U/edit?usp=sharing). **TODO: permissions?**
+
+See the FAQ on [Edstem]() **TODO: add this when created**. 
 
 ## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
@@ -69,7 +69,21 @@ The virtual file system is initialized by a call to `vfs_init()` by the idle pro
 The mounted file system is represented by a `fs_t` structure that is dynamically allocated at mount time.
 Note that you do not have to handle mounting a file system on top of an existing file system, or deal with mount point issues, but you may implement it for fun if you so desire, see the additional features page in the Wiki.
 
-## 5.1.4 Getting Started
+## 5.1.4 Weenix Overview for 1670 Students
+
+### Processes Overview
+As the name suggests, the Procs part of Weenix adds the capability for processes, threads, and synchronization primitives. Weenix is run on only one processor and each process has a single kernel thread. 
+
+During boot, the last thing that happens is the execution of `kmain()` which eventually calls `initproc_start()`. The goal of this function is to set up the first kernel thread and process (which are together called the init process) and execute it's main routine: `initproc_run`.
+
+This is where more initialization of the system happens: VFS and Drivers related initialization code is related here. This is where you would run any of your own tests if so desired.
+
+### Drivers Overview
+The driver project is where the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero` are located. This is the code that enables the tty devices that allow us to write to the terminal. The memory devices are something you might be familiar with if you've used a Linux/UNIX machine. Writing to `/dev/null` will always succeed (data is discarded), while reading will return `0` immediately. Writing to `/dev/zero` is the same as to `/dev/null` but reading will return as many `\0` bytes as you tried to read.
+
+You should already find some drivers code in `initproc_run` which inits 3 kernel shells on the ttys. Further, the `make_devices()` function called below `vfs_init` is used to create files for the devices that are mentioned above. 
+
+## 5.1.5 Getting Started
 In this assignment, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree (found under the directory `kernel/`). You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
 As always, you can run `make nyi` to see which functions must be implemented.
 The following is a brief check-list of all the features which you will be adding to Weenix in this assignment.
@@ -118,7 +132,7 @@ Note that the existence of `vfstest` is **not an excuse** for not writing your o
 The kernel shell is how we can interact with and test our Operating System :D. To see all the available commands at this point, you can type in the world 'help':
 ![image of kshell with the "help" command ](./files/kshell.png)
 
-Three kshells are created on init (accessed by F1, F2, and F3 respectively) so you must either 'exit' each kshell or use 'halt' to shutdown Weenix. To test with the kshell, make sure to test all of the commands printed out by help. If you want to test on files you must create them on your own, which you can do one of the following ways via file redirection:
+Three kshells are created on init (accessed by F1, F2, and F3 respectively) so you must either 'exit' each kshell or use 'halt' to shutdown Weenix. To test with the kshell, make sure to test **all** of the commands printed out by help. If you want to test on files you must create them on your own, which you can do one of the following ways via file redirection:
 * `cat someExistingFile > someFile`
 * `echo Virtual File Systems are fun :D > someFile`
 * `> someFile`

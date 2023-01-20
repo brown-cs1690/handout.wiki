@@ -11,7 +11,7 @@ Download the stencil here.
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
-Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Vagrant Guide|Vagrant-Guide]] for more details. 
+Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Developing Locally Guide|Developing Locally Guide]] for more details. 
 
 To get started accept the Github assignment linked here. Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 8th at 11:59 PM ET**. 
 
@@ -97,26 +97,24 @@ int uthread_create(uthread_id_t *uidp, uthread_func_t func,
 void uthread_exit(void *status);
 int uthread_join(uthread_id_t uid, void **return_value);
 int uthread_detach(uthread_id_t uid);
-uthread_id_t uthread_self(void);
 uthread_id_t uthread_alloc();
 void uthread_destroy (uthread_t *uth);
+void reaper_init(void);
+void make_reapable(uthread_t *uth);
 
 // uthread_sched.c
 void uthread_yield();
 void uthread_wake(uthread_t *uthr);
 int uthread_setprio(uthread_id_t id, int prio);
-void uthread_startonrunq(uthread_id_t id, int prio);
 void uthread_switch(utqueue_t *q, int saveonrq);
 void clock_interrupt(int sig);
 
 // uthread_mtx.c
-void uthread_mtx_init(uthread_mtx_t *mtx);
 void uthread_mtx_lock(uthread_mtx_t *mtx);
 int uthread_mtx_trylock(uthread_mtx_t *mtx);
 void uthread_mtx_unlock(uthread_mtx_t *mtx);
 
 // uthread_cond.c
-void uthread_cond_init(uthread_cond_t *cond);
 void uthread_cond_wait(uthread_cond_t *cond,
                        uthread_mtx_t *mtx);
 void uthread_cond_broadcast(uthread_cond_t *cond);
@@ -145,7 +143,7 @@ whole.
 The first thing that any executable that uses your threads package
 should call is `uthread_start`. This should be called exactly once and
 is responsible for setting up global data structures such as the
-`uthreads` array (as it did in *uthreads*). It creates the first thread (and allocates its stack),
+`uthreads` array. It creates the first thread (and allocates its stack),
 which then calls the function that was passed to uthread_start.
 
 Threads may be in one of a number of states: UT_ON_CPU (at most one thread is in this state and it is running),
@@ -155,7 +153,7 @@ UT_ZOMBIE (it has terminated and is waiting to be reaped (explained soon)).
 
 After uthreads has been initialized (via the call to uthread_start), all actions are done in the context of the current thread, which is pointed to by ut_curthr (among your duties is to make sure that this is true). If the current thread wishes to make some other thread the current thread, it calls uthread_switch (in uthread_sched.c). Often, but not always, when the current thread calls uthread_switch, it puts itself on a queue as part of the call. This queue may be a queue of threads waiting for something to happen (such as a mutex being unlocked) or a queue of threads waiting for their turn to run (this queue is called the runq -- more on it later). Thus uthread_switch has two arguments. The first, if not zero, is the address of a wait queue the thread should be put on as part of the call to uthread_switch. The second, if non-zero, means that the current thread should be put on the runq. It definitely shouldn't be the case that both arguments are non-zero.
 
-The caller of thread_switch sets the state of the current thread to what it should be after it yields its current-thread status. For example, in uthread_mtx_lock, if the mutex is already locked, the current thread sets its state to UT_WAIT and then calls uthread_switch, specifying in its first argument the address of the queue of threads waiting on this mutex. Thus uthread_switch will put the thread on the proper queue (and it's already marked as being in the UT_WAIT state) and switch to some other thread.
+The caller of uthread_switch sets the state of the current thread to what it should be after it yields its current-thread status. For example, in uthread_mtx_lock, if the mutex is already locked, the current thread sets its state to UT_WAIT and then calls uthread_switch, specifying in its first argument the address of the queue of threads waiting on this mutex. Thus uthread_switch will put the thread on the proper queue (and it's already marked as being in the UT_WAIT state) and switch to some other thread.
 
 Another example is uthread_yield. The caller (again, the current thread -- ut_curthr) sets its state to be UT_RUNNABLE (it was UT_ON_CPU, but it will yield the CPU to some other thread) and calls uthread_switch. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the runq.
 
@@ -200,7 +198,7 @@ context for a thread. When you want to change which thread is currently
 executing (i.e. in uthread_switch), you will need to call
 'getcontext() to save the context of the thread that has just called uthread_switch, and at some later point call setcontext to resume the context of the thread that is now to run. You might think of getcontext as saving its caller's registers, particularly including the stack pointer, and you might think of setcontext as restoring the registers of some thread that has recently saved them.
 
-Note that when a thread is resumed via a call to setcontext, it resumes execution returning from its previous call to getcontext. We suggest using a local variable, declared volatile int, to help keep track of whether a thread has returned from getcontext immediately after calling it, or is it returning from it because of the setcontext.
+Note that when a thread is resumed via a call to setcontext, it resumes execution returning from its previous call to getcontext. We suggest using a local variable, declared volatile int, to help keep track of whether a thread has returned from getcontext immediately after calling it, or is it returning from it because of the setcontext. There is an example of this in the lecture slides.
 
 Time Slicing and Preemption
 ---------------------------
@@ -230,7 +228,7 @@ Unfortunately, adding preemption to your code does not "just work." Some
 routines (think about mutexes) must run to completion without yielding
 the processor. Use the `uthread_nopreempt_on/off` functions to maintain
 the correctness of key functions by disabling/enabling preemption.
-In general, it is safest to disable preemption for long as possible within
+In general, it is safest to disable preemption for long as necessary within
 your functions (but don't forget to re-enable it before every `return`!).
 There may also be cases with nested preemption; we deal with this by letting
 each thread keep track of its own `no_preempt_count`.
@@ -253,14 +251,6 @@ As a rule, one should use the standard error types defined in `errno.h`
 values) and as mentioned in the *pthreads* `man` page. Following the POSIX
 specification, return the proper error value from the function, or '0' if
 no error occurs.  
-> A note about error reporting: in past years, this assignment used 
-> some magic called interpositioning which Professor Doeppner touched on briefly in his
->[lectures on Linking and Libraries in CS033](https://cs0330-fall21.github.io/lecture/30libraryX.pdf) (slide XXX-27). When you run an
-> executable that was using your *uthreads* package, some system calls were
-> interposed on by wrapper code and when system calls failed, a field called 
-> `ut_errno` would be set for the current running thread to set `errno` in a way that was thread safe, 
-> but now that this practice of interpositioning is no longer being used, this causes the modification of `errno` and use of `perror` to no
-> longer be thread safe. 
 
 Compiling and Testing
 =====================
