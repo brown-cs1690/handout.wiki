@@ -97,26 +97,24 @@ int uthread_create(uthread_id_t *uidp, uthread_func_t func,
 void uthread_exit(void *status);
 int uthread_join(uthread_id_t uid, void **return_value);
 int uthread_detach(uthread_id_t uid);
-uthread_id_t uthread_self(void);
 uthread_id_t uthread_alloc();
 void uthread_destroy (uthread_t *uth);
+void reaper_init(void);
+void make_reapable(uthread_t *uth);
 
 // uthread_sched.c
 void uthread_yield();
 void uthread_wake(uthread_t *uthr);
 int uthread_setprio(uthread_id_t id, int prio);
-void uthread_startonrunq(uthread_id_t id, int prio);
 void uthread_switch(utqueue_t *q, int saveonrq);
 void clock_interrupt(int sig);
 
 // uthread_mtx.c
-void uthread_mtx_init(uthread_mtx_t *mtx);
 void uthread_mtx_lock(uthread_mtx_t *mtx);
 int uthread_mtx_trylock(uthread_mtx_t *mtx);
 void uthread_mtx_unlock(uthread_mtx_t *mtx);
 
 // uthread_cond.c
-void uthread_cond_init(uthread_cond_t *cond);
 void uthread_cond_wait(uthread_cond_t *cond,
                        uthread_mtx_t *mtx);
 void uthread_cond_broadcast(uthread_cond_t *cond);
