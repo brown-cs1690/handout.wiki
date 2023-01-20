@@ -74,9 +74,9 @@ During boot, the last thing that happens is the execution of `kmain()` which eve
 This is where more initialization of the system happens: VFS and Drivers related initialization code is related here. This is where you would run any of your own tests if so desired.
 
 ### Drivers Overview
-The driver project is where the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero` are located. This is the code that enables the tty devices that allow us to write to the terminal.
+The driver project is where the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero` are located. This is the code that enables the tty devices that allow us to write to the terminal. The memory devices are something you might be familiar with if you've used a Linux/UNIX machine. Writing to `/dev/null` will always succeed (data is discarded), while reading will return `0` immediately. Writing to `/dev/zero` is the same as to `/dev/null` but reading will return as many `\0` bytes as you tried to read.
 
-You should already find some drivers code in `initproc_run` which inits 3 kernel shells on the ttys. Further, the `make_devices()` function called below `vfs_init` is related to the Drivers code. This is the first time some of your VFS code is called and it is to initialize the initial devices that the drivers code was written for.
+You should already find some drivers code in `initproc_run` which inits 3 kernel shells on the ttys. Further, the `make_devices()` function called below `vfs_init` is used to create files for the devices that are mentioned above. 
 
 ## 5.1.5 Getting Started
 In this assignment, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree (found under the directory `kernel/`). You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
