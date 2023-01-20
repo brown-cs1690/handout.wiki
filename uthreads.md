@@ -200,7 +200,7 @@ context for a thread. When you want to change which thread is currently
 executing (i.e. in uthread_switch), you will need to call
 'getcontext() to save the context of the thread that has just called uthread_switch, and at some later point call setcontext to resume the context of the thread that is now to run. You might think of getcontext as saving its caller's registers, particularly including the stack pointer, and you might think of setcontext as restoring the registers of some thread that has recently saved them.
 
-Note that when a thread is resumed via a call to setcontext, it resumes execution returning from its previous call to getcontext. We suggest using a local variable, declared volatile int, to help keep track of whether a thread has returned from getcontext immediately after calling it, or is it returning from it because of the setcontext.
+Note that when a thread is resumed via a call to setcontext, it resumes execution returning from its previous call to getcontext. We suggest using a local variable, declared volatile int, to help keep track of whether a thread has returned from getcontext immediately after calling it, or is it returning from it because of the setcontext. There is an example of this in the lecture slides.
 
 Time Slicing and Preemption
 ---------------------------
