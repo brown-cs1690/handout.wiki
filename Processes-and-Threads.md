@@ -1,6 +1,5 @@
 # Processes and Threads
 
-See the [FAQ](#38-frequently-asked-questions) for some common questions about this assignment!
 
 Released: January 30, 2023
 
