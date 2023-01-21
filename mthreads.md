@@ -136,9 +136,8 @@ is responsible for setting up global data structures such as the
 calls the function to be executed by the first user thread of the
 program.
 
-The major differences between the setup done by `uthread_start` and
-`uthread_init` (from *uthreads*) lies in `create_first_thr`. This
-function is responsible for setting up the main thread and the reaper
+The major differences between the setup done by `uthread_start` lie in `create_first_thr`. This
+function is not only responsible for setting up the main thread and the reaper
 thread, and placing them both on the run queue. It is also responsible for 
 setting up all the LWPs, by calling `uthread_start_lwp`.
 `uthread_start_lwp` spawns a pthread which runs `lwp_start`. It is
@@ -152,7 +151,7 @@ __thread uthread_t *ut_curthr = 0;
 __thread lwp_t     *curlwp;
 ```
 
-The `__thread` storage class keyword is an extension to GCC that can be
+The `__thread` storage class keyword (known as *thread local storage* is an extension to GCC that can be
 used alone or with the `extern` or `static` qualifiers for a global,
 file-scoped static, or function-scoped static variable to ensure that
 each thread is allocated its own private copy of that variable. When
