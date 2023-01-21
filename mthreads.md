@@ -17,7 +17,7 @@ If this is your first time installing a Github Classroom assignment, or you need
 
 Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Vagrant Guide|Vagrant-Guide]] for more details. Note that the Mthreads stencil already has a Vagrantfile. 
 
-This project is due on **March 4th at 11:59 PM ET**. 
+This project is due on **March 3rd at 11:59 PM ET**. 
 
 Background
 ==========
