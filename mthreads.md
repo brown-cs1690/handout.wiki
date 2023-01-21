@@ -1,7 +1,7 @@
 Introduction
 ============
 
-In this project you will build on the TA solution for the *uthreads*
+In this project you will build on your solution for the *uthreads*
 assignment to make it multiprocessor-safe. In *uthreads*, you
 implemented a threading library with an N-to-1 (N uthreads multiplexed
 on 1 "kernel" thread) threading model. In *mthreads*, you will be
