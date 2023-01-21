@@ -79,9 +79,8 @@ which it has no lookup entry in the page table or the permissions on
 that entry do not allow the type of access that is being attempted.
 
 At this point in the project, any page faults that have occurred have
-resulted in a kernel panic. That is because Weenix does not support
-kernel-level page faults, meaning that the entire kernel address space
-must reside in memory at all times. This functionality is written into a
+resulted in a kernel panic. That is because those were kernel-level page faults, which Weenix does not support. Essentially, Weenix requires the entire kernel address space
+to reside in memory at all times. This functionality is written into a
 wrapper for the page fault handler you will write which short-circuits
 kernel page faults. More details on how this function works can most
 easily be found in the code.
@@ -100,24 +99,18 @@ This is your first step towards having a functional userland.
 
 A simple implementation of the page fault handler will be enough to
 start with, but eventually this will be a relatively logic-heavy
-function. First, the page fault handler should search for the virtual
-memory area containing the address that was faulted on. Then, the
-permissions of this area should be checked against the flags variable
-that is passed to the handler, which tells the handler whether the
-attempted access is a read or a write. If no memory area contains the
-accessed page or if the permissions would make this access
-illegal, the current process is killed with an exit status of `EFAULT`.
-Of course, if Weenix supported UNIX signals, it would send a `SIGSEGV`
+function. Make sure to check the stencil comments to fully familiarise yourself with all functionality. Note that in your implementation, given the right conditions, the pagefault handler may kill the current process with an exit status of `EFAULT`,
+but if Weenix supported UNIX signals it would send a `SIGSEGV`
 signal instead.
 
-Once the virtual memory area is found, Weenix must search for the
+If the pagefault handler finds a virtual memory area, Weenix must search for the
 missing page and map it into the page table of the current process so
 that the access can be retried using the virtual address of the page
 that’s being added and the physical address where it resides. Fetching
 the missing page will require a lot of help from the page frame caching
 system, namely for looking up the page and dirtying it if the access is
 a write. This, in turn, will rely on two new types of memory objects you
-will need to implement.
+will need to implement (anon objects and shadow objects are covered in their separate sections below).
 
 ### The Memory Management Unit
 
@@ -126,14 +119,6 @@ you will need to use the page table functions. A good portion of memory
 management is done for you, but you will have to fill in page table
 entries when page faults occur, flush the translation lookaside buffer
 (TLB) when necessary, and manage copy-on-write pages yourself.
-
-<!-- Memory Management (I)
------------------ -->
-
-<!-- As you have implemented it currently, the caching layer of Weenix works
-exclusively for pages of files or disks that have been mapped into
-memory. You will extend it by creating memory objects which will provide
-two new types of memory which are not backed by any on-disk structures. -->
 
 ## Anonymous Objects
 
