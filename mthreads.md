@@ -151,7 +151,7 @@ __thread uthread_t *ut_curthr = 0;
 __thread lwp_t     *curlwp;
 ```
 
-The `__thread` storage class keyword (known as *thread local storage* is an extension to GCC that can be
+The `__thread` storage class keyword is an extension to GCC that can be
 used alone or with the `extern` or `static` qualifiers for a global,
 file-scoped static, or function-scoped static variable to ensure that
 each thread is allocated its own private copy of that variable. When
@@ -159,7 +159,7 @@ used with `extern` or `static`, `__thread` must appear as the last
 storage class keyword. Addresses of such variables can be used by other
 threads, though you shouldn't need to worry about that for this
 assignment. This type of storage is known as thread-local storage (TLS). GCC implements it for
-POSIX threads (which you use as your LWPs; not for user threads. Note that TLS is not async-signal safe. This means that if a signal handler can access a TLS item, you must make sure that
+POSIX threads (which you use as your LWPs; not for your uthreads. Note that TLS is not async-signal safe. This means that if a signal handler can access a TLS item, you must make sure that
 when threads access the item, signals are masked.
 
 What this means for us is that each LWP stores its own context *in
