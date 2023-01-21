@@ -248,14 +248,15 @@ different animal from `mmap()` and friends. A good implementation of the
 previous sections is essential; `fork()` is complicated enough without
 having to debug the rest of your VM code at the same time. The `man`
 pages, while useful as always, will not be as helpful for `fork()` as
-for the other system calls, so most of the documentation for `fork()` is
-given here.
+for the other system calls, so the core documentation for `fork()` is
+given in the stencil comments.
 
+<!--
 `fork()` is a moderately complicated system call. We present it here as
 one long algorithm, but it will make your life much easier if you break
 it down into separate subroutines. Close attention to detail will help
 you; an under-debugged `fork()` can cause subtle instabilities and bugs
-later on.
+later on. -->
 
 Bugs in the virtual memory portion of `fork()` tend to cause bizarre
 behavior: user process memory may not be what it ought to be, so almost
@@ -273,20 +274,15 @@ forget that you have written buggy code, and waste time debugging code
 that you should have thrown away. We know this because it has happened
 to us.
 
-Note that these steps are not all in the correct order; consider the
-order in which you do them, keeping in mind what kind of cleanup you
-will need to do if one of them fails. Look out for steps which cannot be
-undone.
+Follow the steps in the stencil comments very carefully. In addition, you will need to modify previously written functions with some added VM functionality:
 
-- Create a new process using `proc_create()`.
-
-- Copy the `vmmap_t` from the parent process into the child using
-  `vmmap_clone()` (which you should write if you haven’t already).
+- When you create the child process, copy the `vmmap_t` from the parent process into the child using
+  `vmmap_clone()`.
   Remember to increase the reference counts on the underlying memory
   objects.
 
-- For each private mapping in the original process, point the virtual
-  memory areas of the new and old processes to two new shadow objects,
+- For each private mapping in the parent process, point the virtual
+  memory areas of the child and parent processes to two new shadow objects,
   which in turn should point to the original underlying memory object.
   This is how you know that pages corresponding to this mapping are
   copy-on-write. Be careful with reference counts. Also note that for
@@ -300,45 +296,23 @@ undone.
   so it can dirty the page, which will invoke the copy-on-write
   actions.
 
-- Set up the new process thread context. You will need to set the
-  following:
-
-  - `c_pdptr` - the page table pointer
-
-  - `c_rip` - function pointer for `userland_entry()`
-
-  - `c_rsp` - the value returned by `fork_setup_stack()`
-
-  - `c_kstack` - the top of the new thread’s kernel stack
-
-  - `c_kstacksz` - size of the new thread’s kernel stack
-
 - Copy the file table of the parent into the child. Remember to use
   `fref()` here.
 
 - Set the child’s working directory to point to the parent’s working
   directory. Once again, don’t forget reference counts.
 
-- Use `kthread_clone()` (which you should write if you haven’t yet) to
-  copy the thread from the parent process into the child process.
+- Make the child thread runnable, which will add it to the run queue.
 
-- Set any other fields in the new process which need to be set.
+- You should revisit your implementation of `proc_cleanup()` to make sure that your implementation is
+  releasing all resources it should.
 
-- Make the new thread runnable, which will add it to the run queue.
-
-Remember that the only difference between the parent and child processes
-is the return value of `fork()`. By 64-bit x86 convention, this value is
-returned in the `rax` register, which should be set in the context
-values of both threads. You should also revisit your implementation of
-the `proc_cleanup()` function to make sure that your implementation is
-releasing all resources it should.
-
-Note that a simpler, less correct implementation of `fork()` can
-function without actually using shadow objects, as long as you don’t
+At this stage, your implementation of `fork()` is (unfortunately) still slightly less correct.
+This is because memory objects will be shared by the child and parent processes, when we want the child to be performing completely independent execution.
+Still, this is ok as long as we don’t
 care what happens to whichever process (parent or child) wakes up last
-from the syscall. If you’re having trouble getting shadow objects to
-work correctly, you can write `fork()` without them for testing
-purposes.
+from the syscall.
+To fix the issue with memory objects, we'll have to deal with a bit more memory management: shadow objects.
 
 ## Shadow Objects
 
