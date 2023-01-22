@@ -170,7 +170,7 @@ you are writing the scheduling mechanism, you know that a call to
 *pthreads*).
 
 If you need a refresher on
-these subjects, feel free to consult the [CS033 slides on pthreads](https://cs0330-fall21.github.io/lecture/32Threads2X.pdf).
+these subjects, feel free to consult the [CS033 slides on pthreads](https://cs0330-fall2022.github.io/lecture/31Threads1.pdf).
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/44309688/105413931-cc2c1e00-5c04-11eb-98ed-1841fa8fa777.png" alt="Life cycle of a uthread" height="400" />
@@ -215,7 +215,7 @@ scheduling a periodic timer interrupt, and yielding the processor in an
 interrupt handler.
 
 You will use interval timers (see `setitimer`) and `SIGVTALRM` to
-simulate a timer interrupt; your signal handler will simulate an
+simulate a timer interrupt; your signal handler `clock_interrupt` will simulate an
 interrupt handler.
 
 <a name="myfootnote1">1</a>: And when they do, they often aren't called threads; more often,
@@ -225,7 +225,7 @@ interrupt handler.
 
 Unfortunately, adding preemption to your code does not "just work." Some
 routines (think about mutexes) must run to completion without yielding
-the processor. Use the `uthread_nopreempt_on/off` functions to maintain
+the processor. Use the `uthread_nopreempt_on/off` functions which have already been written for you to maintain
 the correctness of key functions by disabling/enabling preemption.
 In general, it is safest to disable preemption for long as necessary within
 your functions (but don't forget to re-enable it before every `return`!).
