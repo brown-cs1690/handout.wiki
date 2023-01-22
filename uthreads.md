@@ -97,7 +97,7 @@ void uthread_exit(void *status);
 int uthread_join(uthread_id_t uid, void **return_value);
 int uthread_detach(uthread_id_t uid);
 uthread_id_t uthread_alloc();
-void uthread_destroy (uthread_t *uth);
+void uthread_destroy(uthread_t *uth);
 void reaper_init(void);
 void make_reapable(uthread_t *uth);
 
@@ -145,16 +145,17 @@ is responsible for setting up global data structures such as the
 `uthreads` array. It creates the first thread (and allocates its stack),
 which then calls the function that was passed to uthread_start.
 
-Threads may be in one of a number of states: UT_ON_CPU (at most one thread is in this state and it is running),
-UT_RUNNABLE (it would like to be running, but is waiting its turn for the CPU),
-UT_WAIT (it is in a queue, waiting for something to happen, such as a mutex being unlocked),
-UT_ZOMBIE (it has terminated and is waiting to be reaped (explained soon)).
+Threads may be in one of a number of states: 
+* `UT_ON_CPU`, at most one thread is in this state and it is running
+* `UT_RUNNABLE`, it would like to be running, but is waiting its turn for the CPU
+* `UT_WAIT`, it is in a queue, waiting for something to happen, such as a mutex being unlocked
+* `UT_ZOMBIE`, it has terminated and is waiting to be reaped (explained soon)
 
-After uthreads has been initialized (via the call to `uthread_start`), all actions are done in the context of the current thread, which is pointed to by ut_curthr (among your duties is to make sure that this is true). If the current thread wishes to make some other thread the current thread, it calls uthread_switch (in uthread_sched.c). Often, but not always, when the current thread calls uthread_switch, it puts itself on a queue as part of the call. This queue may be a queue of threads waiting for something to happen (such as a mutex being unlocked) or a queue of threads waiting for their turn to run (this queue is called the `runq` -- more on it later). Thus uthread_switch has two arguments. The first, if not zero, is the address of a wait queue the thread should be put on as part of the call to uthread_switch. The second, if non-zero, means that the current thread should be put on the `runq`. It definitely shouldn't be the case that both arguments are non-zero.
+After the uthreads have been initialized (via the call to `uthread_start`), all actions are done in the context of the current thread, which is pointed to by `ut_curthr` (among your duties is to make sure that this is true). If the current thread wishes to make some other thread the current thread, it calls `uthread_switch` (in uthread_sched.c). Often, but not always, when the current thread calls `uthread_switch`, it puts itself on a queue as part of the call. This queue may be a queue of threads waiting for something to happen (such as a mutex being unlocked) or a queue of threads waiting for their turn to run (this queue is called the `runq` -- more on it later). Thus `uthread_switch` has two arguments. The first, if not zero, is the address of a wait queue the thread should be put on as part of the call to `uthread_switch`. The second, if non-zero, means that the current thread should be put on the `runq`. It definitely shouldn't be the case that both arguments are non-zero.
 
 The caller of `uthread_switch` sets the state of the current thread to what it should be after it yields its current-thread status. For example, in `uthread_mtx_lock`, if the mutex is already locked, the current thread sets its state to `UT_WAIT` and then calls `uthread_switch`, specifying in its first argument the address of the queue of threads waiting on this mutex. Thus `uthread_switch` will put the thread on the proper queue (and it's already marked as being in the `UT_WAIT` state) and switch to some other thread.
 
-Another example is `uthread_yield`. The caller (again, the current thread -- `ut_curthr`) sets its state to be UT_RUNNABLE (it was `UT_ON_CPU`, but it will yield the CPU to some other thread) and calls `uthread_switch`. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the `runq`.
+Another example is `uthread_yield`. The caller (again, the current thread -- `ut_curthr`) sets its state to be `UT_RUNNABLE` (it was `UT_ON_CPU`, but it will yield the CPU to some other thread) and calls `uthread_switch`. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the `runq`.
 
 When the current thread wishes to wakeup another, it calls `uthread_wake`. Its argument is the ID of the thread to be woken up. If that thread isn't in the `UT_WAIT` state, it does nothing, but if it is (the usual case), that thread is removed from the wait queue it is in, its state is set to `UT_RUNNABLE`, and it is moved to the `runq`.
 
