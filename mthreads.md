@@ -164,17 +164,17 @@ assignment. This type of storage is known as thread-local storage (TLS). GCC imp
 POSIX threads (which you use as your LWPs; not for your uthreads. Note that TLS is not async-signal safe. This means that if a signal handler can access a TLS item, you must make sure that
 when threads access the item, signals are masked.
 
-What this means for us is that each LWP stores its own context *in
+The implications of this are really important and somewhat subtle. As in uthreads, time slicing is implemented using the SIGVTALRM signal, whose signal handler calls uthread_yield. Thus, effectively, the thread being yielded to is in the signal handler. In particular, it could happen (somewhat unlikely but possible) that a user thread is interrupted while accessing a TLS variable, whose value is computed while the user thread is running on one LWP, but the value is used when it's running on another. This can cause problems that are very difficult to identify and debug. To avoid this, make sure that interrupts are masked while a TLS variable is being accessed and used.
+
+Each LWP can refer to its own context *in
 addition to* the context of the `uthread` that it is currently running.
-Thus we can expect that `ut_curthr` will change frequently throughout
-the LWP's lifetime (in `lwp_switch`) as it multiplexes various
-user-level threads, whereas `curlwp` will remain constant so that
+Thus we can expect that `ut_curthr` (the pointer to the user-thread information of the thread an LWP is currently running) will change frequently throughout
+the LWP's lifetime (in `lwp_switch`) as it switches among various
+user-level threads, whereas `curlwp` will remain constant for each LWP. so that
 various `uthreads` can switch back into the context of their invoking
-LWPs if they need to block or yield. This is exactly what the
-interaction between `uthread_switch` and `lwp_switch` facilitates. A
-`uthread` invoking `uthread_switch` uses its thread-local `curlwp` to
-jump back into `lwp_switch`, whereas an LWP uses the `ut_ctx` member of
-a runnable `uthread` to switch into its context and begin running.
+LWPs if they need to block or yield. A
+`uthread` running within `uthread_switch` uses the thread-local `curlwp` to identify the context information that makes it possible for it to
+jump back into `lwp_switch`, whereas an LWP uses the `ut_curthr->ut_ctx` to identify the uthread context it is to switch into.
 
 By the end of `uthead_start` all the LWPs are ready to begin multiplexing
 `uthread`s. The remainder of the assignment consists of ensuring that
