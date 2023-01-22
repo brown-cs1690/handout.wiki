@@ -68,7 +68,7 @@ threads which can be joined with or detached, a simple priority based
 scheduler, mutexes and condition variables. You will be writing the
 majority of the *uthreads* code, but your generous TAs have provided you
 with some code for dealing with dead threads in addition to some
-wrappers around the Linux functions for creating and swapping contexts.
+wrappers around the Linux functions for creating contexts.
 The *uthreads* functions which we give you that you might have to call
 yourself are:
 
