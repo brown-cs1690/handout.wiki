@@ -1,7 +1,7 @@
 Welcome to the handout wiki!
 
 **Guides for setting up:** 
-1. [[Vagrant Guide]] 
+1. [[Developing Locally Guide]] 
 2. [[Github and Gradescope]]
 
 **Assignments for CS1670, CS1690, and CS2670:**
