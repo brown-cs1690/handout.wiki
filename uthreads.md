@@ -67,8 +67,8 @@ based on the familiar *pthreads* interface. It supports the creation of
 threads which can be joined with or detached, a simple priority based
 scheduler, mutexes and condition variables. You will be writing the
 majority of the *uthreads* code, but your generous TAs have provided you
-with some code for dealing with dead threads in addition to some
-wrappers around the Linux functions for creating contexts.
+with some code for dealing with dead threads in addition to a wrapper around the 
+Linux function for creating contexts.
 The *uthreads* functions which we give you that you might have to call
 yourself are:
 
@@ -76,7 +76,6 @@ yourself are:
 // uthread.c
 char *alloc_stack();
 void free_stack(char*stack);
-void make_reapable(uthread_t *uth);
 
 // uthread_ctx.c
 void uthread_makecontext(uthread_ctx_t *ctx, char *stack,
@@ -130,7 +129,7 @@ to, it is mercifully short.
 These functions are marked by `NOT_YET_IMPLEMENTED` macros found in the
 code. To see a list of all the functions you still need to implement,
 type `make nyi` from the command line, while in the same directory as
-the makefile we have included.
+the Makefile we have included.
 
 Overview
 --------
@@ -151,15 +150,15 @@ UT_RUNNABLE (it would like to be running, but is waiting its turn for the CPU),
 UT_WAIT (it is in a queue, waiting for something to happen, such as a mutex being unlocked),
 UT_ZOMBIE (it has terminated and is waiting to be reaped (explained soon)).
 
-After uthreads has been initialized (via the call to uthread_start), all actions are done in the context of the current thread, which is pointed to by ut_curthr (among your duties is to make sure that this is true). If the current thread wishes to make some other thread the current thread, it calls uthread_switch (in uthread_sched.c). Often, but not always, when the current thread calls uthread_switch, it puts itself on a queue as part of the call. This queue may be a queue of threads waiting for something to happen (such as a mutex being unlocked) or a queue of threads waiting for their turn to run (this queue is called the runq -- more on it later). Thus uthread_switch has two arguments. The first, if not zero, is the address of a wait queue the thread should be put on as part of the call to uthread_switch. The second, if non-zero, means that the current thread should be put on the runq. It definitely shouldn't be the case that both arguments are non-zero.
+After uthreads has been initialized (via the call to `uthread_start`), all actions are done in the context of the current thread, which is pointed to by ut_curthr (among your duties is to make sure that this is true). If the current thread wishes to make some other thread the current thread, it calls uthread_switch (in uthread_sched.c). Often, but not always, when the current thread calls uthread_switch, it puts itself on a queue as part of the call. This queue may be a queue of threads waiting for something to happen (such as a mutex being unlocked) or a queue of threads waiting for their turn to run (this queue is called the `runq` -- more on it later). Thus uthread_switch has two arguments. The first, if not zero, is the address of a wait queue the thread should be put on as part of the call to uthread_switch. The second, if non-zero, means that the current thread should be put on the `runq`. It definitely shouldn't be the case that both arguments are non-zero.
 
-The caller of uthread_switch sets the state of the current thread to what it should be after it yields its current-thread status. For example, in uthread_mtx_lock, if the mutex is already locked, the current thread sets its state to UT_WAIT and then calls uthread_switch, specifying in its first argument the address of the queue of threads waiting on this mutex. Thus uthread_switch will put the thread on the proper queue (and it's already marked as being in the UT_WAIT state) and switch to some other thread.
+The caller of `uthread_switch` sets the state of the current thread to what it should be after it yields its current-thread status. For example, in `uthread_mtx_lock`, if the mutex is already locked, the current thread sets its state to `UT_WAIT` and then calls `uthread_switch`, specifying in its first argument the address of the queue of threads waiting on this mutex. Thus `uthread_switch` will put the thread on the proper queue (and it's already marked as being in the `UT_WAIT` state) and switch to some other thread.
 
-Another example is uthread_yield. The caller (again, the current thread -- ut_curthr) sets its state to be UT_RUNNABLE (it was UT_ON_CPU, but it will yield the CPU to some other thread) and calls uthread_switch. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the runq.
+Another example is `uthread_yield`. The caller (again, the current thread -- `ut_curthr`) sets its state to be UT_RUNNABLE (it was `UT_ON_CPU`, but it will yield the CPU to some other thread) and calls `uthread_switch`. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the `runq`.
 
-When the current thread wishes to wakeup another, it calls uthread_wake. It's argument is the ID of the thread to be woken up. If that thread isn't in the UT_WAIT state, it does nothing, but if it is (the usual case), that thread is removed from the wait queue it is in, its state is set to UT_RUNNABLE, and it is moved to the runq.
+When the current thread wishes to wakeup another, it calls `uthread_wake`. Its argument is the ID of the thread to be woken up. If that thread isn't in the `UT_WAIT` state, it does nothing, but if it is (the usual case), that thread is removed from the wait queue it is in, its state is set to `UT_RUNNABLE`, and it is moved to the `runq`.
 
-When we say that uthread_switch gives the CPU to some other thread, we mean that it gives the CPU to the highest priority, longest waiting runnable thread. the runq is actually an array of queues, one for each priority level -- threads with higher priority values run in preference to those with lower values. This priority value is initially set when the thread is created (it's an argument to uthread_create), but can be changed via calls to uthread_setprio. Keep in mind that if one thread sets the priority of another thread to a value higher than its own, then that other thread, if it's runnable preempts the thread calling uthread_setprio.
+When we say that `uthread_switch` gives the CPU to some other thread, we mean that it gives the CPU to the highest priority, longest waiting runnable thread. the `runq` is actually an array of queues, one for each priority level -- threads with higher priority values run in preference to those with lower values. This priority value is initially set when the thread is created (it's an argument to `uthread_create`), but can be changed via calls to `uthread_setprio`. Keep in mind that if one thread sets the priority of another thread to a value higher than its own, then that other thread, if it's runnable preempts the thread calling `uthread_setprio`.
 
 In general, the *uthreads* assignment has been designed to behave like a
 system you are familiar with, *pthreads*. As such, it has functions to
@@ -195,10 +194,10 @@ Swapping Contexts
 
 In *uthreads*, you will use `uthread_makecontext()` to create a machine
 context for a thread. When you want to change which thread is currently
-executing (i.e. in uthread_switch), you will need to call
-'getcontext() to save the context of the thread that has just called uthread_switch, and at some later point call setcontext to resume the context of the thread that is now to run. You might think of getcontext as saving its caller's registers, particularly including the stack pointer, and you might think of setcontext as restoring the registers of some thread that has recently saved them.
+executing (i.e. in `uthread_switch`), you will need to call
+'getcontext() to save the context of the thread that has just called uthread_switch, and at some later point call `setcontext` to resume the context of the thread that is now to run. You might think of `getcontext` as saving its caller's registers, particularly including the stack pointer, and you might think of `setcontext` as restoring the registers of some thread that has recently saved them.
 
-Note that when a thread is resumed via a call to setcontext, it resumes execution returning from its previous call to getcontext. We suggest using a local variable, declared volatile int, to help keep track of whether a thread has returned from getcontext immediately after calling it, or is it returning from it because of the setcontext. There is an example of this in the lecture slides.
+Note that when a thread is resumed via a call to `setcontext`, it resumes execution returning from its previous call to `getcontext`. We suggest using a local variable, declared `volatile int`, to help keep track of whether a thread has returned from `getcontext` immediately after calling it, or is it returning from it because of the `setcontext`. There is an example of this in the lecture slides.
 
 Time Slicing and Preemption
 ---------------------------
