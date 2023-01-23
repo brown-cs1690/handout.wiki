@@ -45,7 +45,7 @@ If a handler was registered with the driver via the `intr_handler` function, the
 The tty driver is already implemented for you. For anyone feeling adventurous, feel free to take a look at `drivers/keyboard.c`, `drivers/screen.c`, and `drivers/tty/vterminal.c`.
 
 ## 4.4 Disk Device Driver
-A block device struct is associated with each disk device. This structure contains information the device ID and the block device operations <!--and any other information required by the SATA protocol-->. In Weenix, you can assume that all disk blocks are page-sized (4096 bytes). We have defined the `BLOCK_SIZE` macro in `blockdev.h` for you to be the same size as the size of a page of memory; use it instead of a hard-coded value. The functions that you will be writing are `sata_read_block` and `sata_write_block` (which are the block device operations), these are the routines that will send a command to the host bus adapter (HBA), to initiate a disk operation. 
+A block device struct is associated with each disk device. This structure contains information the device ID and the block device operations<!--and any other information required by the SATA protocol-->. In Weenix, you can assume that all disk blocks are page-sized (4096 bytes). We have defined the `BLOCK_SIZE` macro in `blockdev.h` for you to be the same size as the size of a page of memory; use it instead of a hard-coded value. The functions that you will be writing are `sata_read_block` and `sata_write_block` (which are the block device operations), these are the routines that will send a command to the host bus adapter (HBA), to initiate a disk operation. These routines will be used when getting a particular block of a file that is stored on disk, for instance (this will become more relevant for S5FS). 
 
 ## 4.5 Memory Devices
 You will also be writing two memory devices, a data sink and source. These will not really be necessary until VFS. Still, these fit will with the other device drivers so they are included in this part of the assignment. If you have played around with a Linux/UNIX machine, you might be familiar with `/dev/null` and `/dev/zero`. These are both files that represent memory devices. Writing to `/dev/null` will always succeed (the data is discarded), while reading from it will return `0` immediately (i.e., not read anything). Writing to `/dev/zero` is the same as writing to `/dev/null`, but reading any amount from `/dev/zero` will always return as many zero bytes (’\0’) as you tried to read. The former is a data sink and the latter is a data source. The low level drivers for both of these willbe implemented in `drivers/memdevs.c`.
@@ -87,7 +87,7 @@ while (do_waitpid(-1, &status, 0) != -ECHILD)
 The code above will spawn three kshell terminals, to toggle between them, you can use the F1, F2, and F3 keys. If you would like to add your own kshell commands, add the following code to `kshell_init`:
 
 ```c
-/* Add some commands to the shell, you should add these to kshell_init */
+/* Add some commands to the shell */
 kshell_add_command("test1", test1, "tests something...");  
 kshell_add_command("test2", test2, "tests something else...");
 ```
