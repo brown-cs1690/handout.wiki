@@ -16,7 +16,7 @@ Here's a quick introduction to the code structure of this assignment:
     - `drivers/blockdev.c` - block devices (reads and writes are in terms of blocks of bytes)
     - `drivers/chardev.c` - character (byte) devices
     - `drivers/keyboard.c` - implementation of keyboard interaction
-    - `drivers/pcie.c` - PCIe
+    - `drivers/pcie.c` - PCIe or peripheral component interconnect express
     - `drivers/screen.c` - code that actually writes stuff to the screen
 
 ## 4.2 Object-Oriented C
@@ -43,16 +43,16 @@ If a handler was registered with the driver via the `intr_handler` function, the
 The tty driver is already implemented for you. For anyone feeling adventurous, feel free to take a look at `drivers/keyboard.c`, `drivers/screen.c`, and `drivers/tty/vterminal.c`.
 
 ## 4.4 Disk Device Driver
-A block device struct is associated with each disk device. This structure contains information the device ID and the block device operations, and any other information required by the SATA protocol. In Weenix, you can assume that all disk blocks are page-sized (4096 bytes). We have defined the `BLOCK_SIZE` macro in `blockdev.h` for you to be the same size as the size of a page of memory; use it instead of a hard-coded value. The code you will be writing can be found in `sata_read_block` and `sata_write_block`.
+A block device struct is associated with each disk device. This structure contains information the device ID and the block device operations <!--and any other information required by the SATA protocol-->. In Weenix, you can assume that all disk blocks are page-sized (4096 bytes). We have defined the `BLOCK_SIZE` macro in `blockdev.h` for you to be the same size as the size of a page of memory; use it instead of a hard-coded value. The functions that you will be writing are `sata_read_block` and `sata_write_block` (which are the block device operations), these are the routines that will send a command to the host bus adapter (HBA), to initiate a disk operation. 
 
 ## 4.5 Memory Devices
-You will also be writing two memory devices, a data sink and source. These will not really be necessary until VFS. Still, these fit will with the other device drivers so they are included in this part of the assignment. If you have played around with a Linux/UNIX machine, you might be familiar with `/dev/null` and `/dev/zero`. These are both files that represent memory devices. Writing to `/dev/null` will always succeed (the data is discarded), while reading from it will return `0` immediately (i.e., not read anything). Writing to `/dev/zero` is the same as writing to `/dev/null`, but reading any amount from `/dev/zero` will always return as many zero bytes (’\0’) as you tried to read. The former is a data sink and the latter is a data source. The low level drivers for both of these will
-be implemented in `drivers/memdevs.c`.
+You will also be writing two memory devices, a data sink and source. These will not really be necessary until VFS. Still, these fit will with the other device drivers so they are included in this part of the assignment. If you have played around with a Linux/UNIX machine, you might be familiar with `/dev/null` and `/dev/zero`. These are both files that represent memory devices. Writing to `/dev/null` will always succeed (the data is discarded), while reading from it will return `0` immediately (i.e., not read anything). Writing to `/dev/zero` is the same as writing to `/dev/null`, but reading any amount from `/dev/zero` will always return as many zero bytes (’\0’) as you tried to read. The former is a data sink and the latter is a data source. The low level drivers for both of these willbe implemented in `drivers/memdevs.c`.
 
 ## 4.6 Testing
 
 As always, it is important to stress test your terminal code.
 
+* Test out different scenarios for your line discipline code: typing a character, deleting a character, filling the buffer 
 * Have two threads read from the same terminal, which will cause each thread to read every other line. If you’re not sure why this is, ask.
 * Make sure that, if the internal terminal buffer is full, Weenix cleanly discards any excess data that comes in.
 * Ensure that you can have two threads writing to the same terminal.
