@@ -47,9 +47,9 @@ The first block of the disk (block number zero) is called the superblock, which 
 
 Next, there is an array containing all the inodes for the file system. Each inode requires 128 bytes of space, and each disk block is 4096 bytes, so we store 32 inodes per block. Inodes are referred to by their index in the array, and are stored in memory as `s5_inode_t` structs. Each inode is either free, or it corresponds to some file in the file system.
 
-If an inode is not free, it represents a file presently on disk. The inode holds of the size of the file, the type of the file (whether it is a directory, character device, block device, or a regular file), the number of links to the file from other locations in the file system, and where the data blocks of the file are stored on disk.
+If an inode is not free, it represents a file presently on disk. The inode holds of the size of the file, the type of the file (whether it is a directory, character device, block device, or a regular file), the number of links to the file from other locations in the file system, and where the data blocks of the file are stored on disk. The file size is stored in the inode's `s5_un` field and can be accessed with `s5_un.s5_size`.
 
-If an inode is free, it need only be marked as empty and contain the inode number of the next free inode in the free list (or `-1` if it is the last element in the list). Note that the inode number is of type `uint32_t`, so to check for `-1`, you will have to cast it, like so: `(uint32_t)-1`. This link is stored in the `s5_freesize` field (you can think of that field as being a union whose interpretation depends on whether the inode is free or not).
+If an inode is free, it need only be marked as empty and contain the inode number of the next free inode in the free list (or `-1` if it is the last element in the list). Note that the inode number is of type `uint32_t`, so to check for `-1`, you will have to cast it, like so: `(uint32_t)-1`. This link is stored in the `s5_un` field and can be accessed with `s5_un.s5_next_free`.
 
 <p align=center>
 [[figures/s5fs/inode_with_indirect_block.svg]]
@@ -62,18 +62,20 @@ It's important to note that an inode doesn't contain any actual file data, rathe
 
 While the default disk size gives you space for several hundred data blocks, the indirect block will allow a single file to use thousands of blocks. This might seem unnecessary, however it allows for the implementation of sparse files. If a file has a big chunk of zeros in it, Weenix will not waste actual space on the disk to represent them; it just sets the block index to zero. When reading a file, if a block number of zero is encountered, then that entire block should consist of zeroes. Remember that zero is guaranteed to be an invalid data block number because it is the block number of the superblock.
 
-<p align=center>
-[[figures/s5fs/free_block_list.svg]]
-<p align=center><sup>The free block list.</sup></p>
-</p>
-
-To use an inode from disk, you must get its page from the disk memory object (the `S5_INODE_BLOCK()` macro will tell you which disk block to get) and then use the `S5_INODE_OFFSET()` macro to index into the page. When you are changing a file or the filesystem data structures, make sure that you remember to dirty the inode if necessary (mark it as modified so it can be written back to disk). Note the presence of the `dirtied_inode` field in `s5_node_t`, which can be set for this purpose. Remember that you should never clean pages yourself as either the the Weenix shutdown sequence will take care of that automatically.
+To use an inode from disk, you must get its page from the disk memory object (the `S5_INODE_BLOCK()` macro will tell you which disk block to get) and then use the `S5_INODE_OFFSET()` macro to index into the page. When you are changing a file or the filesystem data structures, make sure that you remember to dirty the inode if necessary (mark it as modified so it can be written back to disk). Note the presence of the `dirtied_inode` field in `s5_node_t`, which can be set for this purpose. Remember that you should never clean pages yourself as the Weenix shutdown sequence will take care of that automatically.
 
 ### Data Blocks
 
 Data blocks are where actual file contents are stored. They occur on disk after the inode array and fill the remainder of the disk. For simplicity, disk blocks and virtual memory pages are the same number of bytes in Weenix, although this is not necessarily true for other operating systems.
 
-The contents of the data blocks are obviously dependent on what file they are filled with (except for directories, which also use data blocks but have a special format described below) unless they are in the free block list. Instead of a free list where each link only points to one more link, which would be wildly inefficient due to frequent seek delays, S5FS uses a list where each link in the list contains the numbers of many free blocks, the last of which points to the next link in the free list. The first segment of the free list is stored in the superblock, where up to `S5_NBLKS_PER_FNODE` blocks are stored. The last element of this array is a pointer to a block containing `S5_NBLKS_PER_FNODE` more free blocks, the last of which is a pointer to a block with more free pointers, and so on. The last free block in the list has a `-1` in the last position to indicate there are no more free blocks. After the second-to-last free block in the superblock’s array is used, the next set of free blocks should be copied out of the next block, and then the block they were just copied from can be returned as the next free page.
+The contents of the data blocks are obviously dependent on what file they are filled with (except for directories, which also use data blocks but have a special format described below) unless they are in the free block list. 
+
+<p align=center>
+[[figures/s5fs/free_block_list.svg]]
+<p align=center><sup>The free block list.</sup></p>
+</p>
+
+Instead of a free list where each link only points to one more link, which would be wildly inefficient due to frequent seek delays, S5FS uses a list where each link in the list contains the numbers of many free blocks, the last of which points to the next link in the free list. The first segment of the free list is stored in the superblock, where up to `S5_NBLKS_PER_FNODE` blocks are stored. The last element of this array is a pointer to a block containing `S5_NBLKS_PER_FNODE` more free blocks, the last of which is a pointer to a block with more free pointers, and so on. The last free block in the list has a `-1` in the last position to indicate there are no more free blocks. After the second-to-last free block in the superblock’s array is used, the next set of free blocks should be copied out of the next block, and then the block they were just copied from can be returned as the next free page.
 
 ### Directories
 
