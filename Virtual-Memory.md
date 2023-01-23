@@ -99,11 +99,11 @@ This is your first step towards having a functional userland.
 
 A simple implementation of the page fault handler will be enough to
 start with, but eventually this will be a relatively logic-heavy
-function. Make sure to check the stencil comments to fully familiarise yourself with all functionality. Note that in your implementation, given the right conditions, the pagefault handler may kill the current process with an exit status of `EFAULT`,
+function. Make sure to check the stencil comments to fully familiarise yourself with all functionality. Note that in your implementation, given the right conditions, the page fault handler may kill the current process with an exit status of `EFAULT`,
 but if Weenix supported UNIX signals it would send a `SIGSEGV`
 signal instead.
 
-If the pagefault handler finds a virtual memory area, Weenix must search for the
+If the page fault handler finds a virtual memory area, Weenix must search for the
 missing page and map it into the page table of the current process so
 that the access can be retried using the virtual address of the page
 that’s being added and the physical address where it resides. Fetching
@@ -235,13 +235,6 @@ having to debug the rest of your VM code at the same time. The `man`
 pages, while useful as always, will not be as helpful for `fork()` as
 for the other system calls, so the core documentation for `fork()` is
 given in the stencil comments.
-
-<!--
-`fork()` is a moderately complicated system call. We present it here as
-one long algorithm, but it will make your life much easier if you break
-it down into separate subroutines. Close attention to detail will help
-you; an under-debugged `fork()` can cause subtle instabilities and bugs
-later on. -->
 
 Bugs in the virtual memory portion of `fork()` tend to cause bizarre
 behavior: user process memory may not be what it ought to be, so almost
@@ -532,6 +525,8 @@ linking, check out the appendix for more information.
 Turning dynamic linking on will make the above tests even more thorough.
 For instance, the test using `forkbomb` and `eatmem` simultaneously is
 notoriously hard to get right in the presence of dynamic linking.
+
+Please note that if `DYNAMIC` is off, any tests validating that weenix runs out of disk blocks will fail!
 
 ## Conclusion
 
