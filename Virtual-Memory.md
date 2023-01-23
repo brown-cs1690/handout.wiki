@@ -23,7 +23,7 @@ Because VM bugs can spring up in code you wrote months ago, this is
 where you will probably find out whether or not your implementations of
 the previous assignments are up to par. We would like to point out that
 there are several Weenix- and OS-specific debugging tools and techniques
-in Appendix [Debugging] which will be _extremely_ useful if you have not
+in Appendix [[Debugging]] which will be _extremely_ useful if you have not
 been using them so far.
 
 ## Virtual Memory Maps
