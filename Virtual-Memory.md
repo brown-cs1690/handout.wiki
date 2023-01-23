@@ -389,6 +389,8 @@ These shells will allow you to execute any of the provided binaries
 - `/usr/bin/hello` - A simple “Hello world!” test. Getting this to
   execute properly should be a big step in VM.
 
+Note: You can test `/usr/bin/segfault` and `/usr/bin/hello` before getting `/sbin/init` to work.
+
 - `/usr/bin/args` - Prints command arguments.
 
 - `/usr/bin/forktest` - Simple program which forks, and prints out
@@ -511,7 +513,7 @@ commands below.
 
 ### Dynamic Linking
 
-Once you feel everything is in good shape, enable the `DYNAMIC` variable
+Once you feel everything is in good shape, enable the `DYNAMIC` variable in `Config.mk`
 and recompile the project from scratch. This will cause your userland
 libraries to be dynamically linked, which puts much more stress on your
 VM (especially `mmap()` code). This essentially adds another layer of
