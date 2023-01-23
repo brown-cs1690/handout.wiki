@@ -16,6 +16,13 @@ To run Weenix:
 * Normally: `./weenix -n`
 * With GDB: `./weenix -d gdb`
 
+### Logistics for 1690 Students:
+Turn on the `VFS` project in your `Config.mk` file and make clean your project before you make any changes.
+
+It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your Procs code for stuff you need to do in this project!
+
+The soft deadline is **Friday, March 17th**.
+
 ### Additional Documentation
 For additional wiki information, see the document [here](https://docs.google.com/document/d/124c8zQGgAC_pYuxHuaxO4oeDxb1vVynHZlaUGMKOt7U/edit?usp=sharing). **TODO: permissions?**
 
