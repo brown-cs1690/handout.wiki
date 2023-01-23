@@ -108,6 +108,26 @@ At this point you will have a file system mounted, but still no way to convert a
 
 There are multiple functions which work together to implement all of our name-to-vnode conversion needs. There is a summary in the source code comments. Keeping track of vnode reference counts can be tricky here, make sure you understand exactly when reference counts are being changed. Copious commenting and [[debug|Debugging]] statements will serve you well.
 
+We also recommend you test some of these functions to have an idea of what they do. One important function to test would be `namev_tokenize()` found in `fs/namev.c`. You can see an example main() function for testing it below:
+
+```
+int main(int argc, char** argv) {
+    if (argc != 2) {
+	fprintf(stderr, "Number of arguments is incorrect: %d\n", argc);
+	return 1;
+    }
+    const char* test_str = argv[1]; 
+    printf("test string: %s\n", test_str);
+    
+    size_t len;
+    const char* res = namev_tokenize(&test_str, &len);
+
+    printf("return value of namev_tokenize: %s\n", res);
+    printf("returned length is now: %zu\n", len);
+    printf("test string is now: %s\n", test_str);
+}
+```
+
 
 ## 5.4 Opening Files
 The functions found in `open.c` along with `namev_open` in `namev.c` will allow you to actually open files in a process. <!--When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.--> To additionally manipulate files in your system calls you can use the functions found in `file.c` which deal with getting and putting files.
@@ -136,8 +156,6 @@ Three kshells are created on init (accessed by F1, F2, and F3 respectively) so y
 * `cat someExistingFile > someFile`
 * `echo Virtual File Systems are fun :D > someFile`
 * `> someFile`
-
-### 5.6.3 Testing namev
 
 ## 5.7 Debugging
 
