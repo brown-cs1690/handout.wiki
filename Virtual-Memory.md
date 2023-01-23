@@ -1,8 +1,6 @@
-Virtual Memory
-==============
+# Virtual Memory
 
-Introduction
-------------
+## Introduction
 
 At this point, your Weenix contains a threading library, some thin
 wrappers around device drivers, and basic file system support with a
@@ -25,11 +23,10 @@ Because VM bugs can spring up in code you wrote months ago, this is
 where you will probably find out whether or not your implementations of
 the previous assignments are up to par. We would like to point out that
 there are several Weenix- and OS-specific debugging tools and techniques
-in Appendix [Debugging] which will be *extremely* useful if you have not
+in Appendix [Debugging] which will be _extremely_ useful if you have not
 been using them so far.
 
-Virtual Memory Maps
--------------------
+## Virtual Memory Maps
 
 The first thing you should do in this assignment is write the code for
 managing a process’ virtual address space. The virtual address space for
@@ -42,22 +39,22 @@ of Weenix processes, and it should now make even more sense why we used
 memory objects extensively in the last assignment instead of reading and
 writing directly to disk. Of course, some memory areas will not
 correspond to existing data (the stack and heap, for instance). We will
-explain how that works in the section on 
+explain how that works in the section on
 [Anonymous Objects](#anonymous-objects).
 
 In order to manage address spaces, you must maintain each process’ list
 of virtual memory areas. Each memory region is essentially a range of
 virtual page numbers, a memory object, and the page offset into that
 memory object that the first page of the virtual memory area corresponds
-to. These numbers are all stored at page resolution instead of byte 
+to. These numbers are all stored at page resolution instead of byte
 (address) resolution because x86 paging manages memory at page granularity.
-Therefore, defining sub-page level permissions wouldn't make sense since 
-they would not be enforced by the memory management unit (MMU). 
+Therefore, defining sub-page level permissions wouldn't make sense since
+they would not be enforced by the memory management unit (MMU).
 
-For example a memory region could span from page 2000 to 2005, be backed by 
+For example a memory region could span from page 2000 to 2005, be backed by
 a memory object corresponding to a file and have offset 3. In this
-example, the virtual page 2000 (which is at address 2000\*PAGE_SIZE) 
-should contain the content of the 3rd page of the file 
+example, the virtual page 2000 (which is at address 2000\*PAGE_SIZE)
+should contain the content of the 3rd page of the file
 (bytes 3\*PAGE_SIZE to 4\*PAGE_SIZE - 1).
 
 You must keep the
@@ -72,8 +69,7 @@ section of the assignment, off-by-one bugs are extremely common and
 become very difficult to track down later on, so unit-testing this code
 is a good idea.
 
-Page Fault Handler
-------------------
+## Page Fault Handler
 
 After your memory maps are working, you will need a way to actually load
 the data into memory when a process attempts to access it. This is done
@@ -83,9 +79,8 @@ which it has no lookup entry in the page table or the permissions on
 that entry do not allow the type of access that is being attempted.
 
 At this point in the project, any page faults that have occurred have
-resulted in a kernel panic. That is because Weenix does not support
-kernel-level page faults, meaning that the entire kernel address space
-must reside in memory at all times. This functionality is written into a
+resulted in a kernel panic. That is because those were kernel-level page faults, which Weenix does not support. Essentially, Weenix requires the entire kernel address space
+to reside in memory at all times. This functionality is written into a
 wrapper for the page fault handler you will write which short-circuits
 kernel page faults. More details on how this function works can most
 easily be found in the code.
@@ -104,24 +99,18 @@ This is your first step towards having a functional userland.
 
 A simple implementation of the page fault handler will be enough to
 start with, but eventually this will be a relatively logic-heavy
-function. First, the page fault handler should search for the virtual
-memory area containing the address that was faulted on. Then, the
-permissions of this area should be checked against the flags variable
-that is passed to the handler, which tells the handler whether the
-attempted access is a read or a write. If no memory area contains the
-accessed page or if the permissions would make this access
-illegal, the current process is killed with an exit status of `EFAULT`.
-Of course, if Weenix supported UNIX signals, it would send a `SIGSEGV`
+function. Make sure to check the stencil comments to fully familiarise yourself with all functionality. Note that in your implementation, given the right conditions, the page fault handler may kill the current process with an exit status of `EFAULT`,
+but if Weenix supported UNIX signals it would send a `SIGSEGV`
 signal instead.
 
-Once the virtual memory area is found, Weenix must search for the
+If the page fault handler finds a virtual memory area, Weenix must search for the
 missing page and map it into the page table of the current process so
 that the access can be retried using the virtual address of the page
 that’s being added and the physical address where it resides. Fetching
 the missing page will require a lot of help from the page frame caching
 system, namely for looking up the page and dirtying it if the access is
 a write. This, in turn, will rely on two new types of memory objects you
-will need to implement.
+will need to implement (anon objects and shadow objects are covered in their separate sections below).
 
 ### The Memory Management Unit
 
@@ -129,17 +118,9 @@ In order to map the virtual address to its corresponding page of memory,
 you will need to use the page table functions. A good portion of memory
 management is done for you, but you will have to fill in page table
 entries when page faults occur, flush the translation lookaside buffer
-(TLB) when necessary, and manage copy-on-write pages yourself. 
+(TLB) when necessary, and manage copy-on-write pages yourself.
 
-Memory Management
------------------
-
-As you have implemented it currently, the caching layer of Weenix works
-exclusively for pages of files or disks that have been mapped into
-memory. You will extend it by creating memory objects which will provide
-two new types of memory which are not backed by any on-disk structures.
-
-### Anonymous Objects
+## Anonymous Objects
 
 So far, you have used the memory objects of your block device and files
 to fill page frames as you needed data from disk, but it does not make
@@ -156,67 +137,7 @@ chose not to implement this feature because memory pressure will rarely
 be an issue in your operating system, and implementing a swap space is
 not terribly interesting or vital to implement as a result.
 
-### Shadow Objects
-
-Anonymous objects are easy to implement, however you will also need a
-much more sophisticated form of memory object called a shadow object to
-implement `fork()`. These will be used to implement copy-on-write for
-privately-mapped blocks that are accessed after forking. Because of how
-involved shadow objects must be, you should refer to lecture slides or
-the book for more general information about how and why they are used.
-The rest of this section will only cover how to implement them in
-Weenix.
-
-To implement shadow objects, it will be extremely helpful to understand
-how the methods of memory objects are called during a page lookup or
-dirty operation. If you don’t remember this well from the last
-assignment, we recommend that you go back and either re-read the
-relevant sections of the last assignment or search through the code
-paths in question and draw a graph showing what functions in the page
-frame system call what functions in the related memory objects.
-
-The main difference between shadow objects and other types of memory
-management objects is that shadow objects can be part of arbitrarily
-long chains of memory objects. Therefore, many calls to shadow objects
-will be rerouted to the object that is being shadowed, or occasionally
-to the root object in a tree of memory objects, which cannot be a shadow
-object. At a high level, this is similar to how file memory objects
-forward requests to the disk memory object, but in practice it ends up
-seeming a lot more recursive when implementing shadow objects since
-there is no translation layer as there was between file block numbers
-and disk block numbers. However, shadow objects are still responsible
-for storing some data and, more importantly, causing copy-on-write to
-work after a `fork()` has taken place.
-
-One potential problem with shadow objects is that the chains must be
-cleaned up when the process that creates them exits to avoid temporary
-memory leaks. Ideally, this could happen at process exit. A process
-exiting might cause a shadow object’s refcount to drop to one, at which
-point the pages attached to the object could be reassigned to the single
-shadow object beneath it, and the object itself could be deallocated.
-However, this would require the shadow object to know what its remaining
-child is and, at the moment, shadow objects do not maintain a list of
-their children.
-
-This apparent design flaw leaves two other avenues for shadow chain
-cleanup. First, there is a shadow daemon known as `shadowd` which was
-built for this purpose. It should be invoked when the kernel is out of
-memory (this code is already written) or when a shadow object which can
-be cleaned up is created (you can tell this by checking for it when you
-remove either of its child shadow objects). To enable the shadow daemon,
-just set `SHADOWD=1` in the project environment settings. The shadowd
-code exists as a testing tool, but you should *not* use it for your
-final product.
-
-The second method would be to collapse shadow chains during `fork()`.
-This requires a relatively easy traversal of the forking process’ object
-chains, where you shift the pages from any objects with a single reference
-back to their parent process’s memory object, and then deallocate the 
-now-useless intermediate objects. You should implement this for your final 
-product inside your fork logic.
-
-System Calls
-------------
+## System Calls
 
 System calls are the only way user processes can communicate with the
 Weenix kernel directly. The way that system calls are generated from
@@ -246,8 +167,8 @@ if a region of user memory is a valid section of the process’ address
 space. To check this, you will need to implement `addr_perm()` and
 `range_perm()`, which will rely on your virtual memory map code.
 These checks are performed in `copy_from_user()` and `copy_to_user()` which
-is why you should use these functions instead of accessing user memory 
-directly from the kernel. 
+is why you should use these functions instead of accessing user memory
+directly from the kernel.
 
 ### Running Userland Programs
 
@@ -305,28 +226,21 @@ functionality, so rather than spending a lot of time getting it right
 before testing, we recommend starting with something naive and gradually
 fixing it to pass the tests after you can run them in userland.
 
-`fork()`
---------
+## `fork()`
 
 Although it is also a VM-related system call, `fork()` is an entirely
 different animal from `mmap()` and friends. A good implementation of the
 previous sections is essential; `fork()` is complicated enough without
 having to debug the rest of your VM code at the same time. The `man`
 pages, while useful as always, will not be as helpful for `fork()` as
-for the other system calls, so most of the documentation for `fork()` is
-given here.
-
-`fork()` is a moderately complicated system call. We present it here as
-one long algorithm, but it will make your life much easier if you break
-it down into separate subroutines. Close attention to detail will help
-you; an under-debugged `fork()` can cause subtle instabilities and bugs
-later on.
+for the other system calls, so the core documentation for `fork()` is
+given in the stencil comments.
 
 Bugs in the virtual memory portion of `fork()` tend to cause bizarre
 behavior: user process memory may not be what it ought to be, so almost
 anything can happen. The user process may end up executing what should
 be data, jumping into the middle of a random subroutine, etc. These
-sorts of bugs are *very* difficult to track down. For this reason, you
+sorts of bugs are _very_ difficult to track down. For this reason, you
 should code more defensively than you may be used to. Assert everything
 you can, `panic()` at the first sign of trouble, and include apparently
 unnecessary sanity checks.
@@ -338,75 +252,106 @@ forget that you have written buggy code, and waste time debugging code
 that you should have thrown away. We know this because it has happened
 to us.
 
-Note that these steps are not all in the correct order; consider the
-order in which you do them, keeping in mind what kind of cleanup you
-will need to do if one of them fails. Look out for steps which cannot be
-undone.
+Follow the steps in the stencil comments very carefully. In addition, you will need to modify previously written functions with some added VM functionality:
 
--   Create a new process using `proc_create()`.
+- When you create the child process, copy the `vmmap_t` from the parent process into the child using
+  `vmmap_clone()`.
+  Remember to increase the reference counts on the underlying memory
+  objects.
 
--   Copy the `vmmap_t` from the parent process into the child using
-    `vmmap_clone()` (which you should write if you haven’t already).
-    Remember to increase the reference counts on the underlying memory
-    objects.
+- For each private mapping in the parent process, point the virtual
+  memory areas of the child and parent processes to two new shadow objects,
+  which in turn should point to the original underlying memory object.
+  This is how you know that pages corresponding to this mapping are
+  copy-on-write. Be careful with reference counts. Also note that for
+  shared mappings, there is no need to make a shadow object.
 
--   For each private mapping in the original process, point the virtual
-    memory areas of the new and old processes to two new shadow objects,
-    which in turn should point to the original underlying memory object.
-    This is how you know that pages corresponding to this mapping are
-    copy-on-write. Be careful with reference counts. Also note that for
-    shared mappings, there is no need to make a shadow object.
+- Unmap the userland page table entries and flush the TLB using
+  `pt_unmap_range()` and `tlb_flush_all()`. This is necessary because
+  the parent process might still have some entries marked as
+  “writable”, but since we are implementing copy-on-write we would
+  like access to these pages to cause a trap to our page fault handler
+  so it can dirty the page, which will invoke the copy-on-write
+  actions.
 
--   Unmap the userland page table entries and flush the TLB using
-    `pt_unmap_range()` and `tlb_flush_all()`. This is necessary because
-    the parent process might still have some entries marked as
-    “writable”, but since we are implementing copy-on-write we would
-    like access to these pages to cause a trap to our page fault handler
-    so it can dirty the page, which will invoke the copy-on-write
-    actions.
+- Copy the file table of the parent into the child. Remember to use
+  `fref()` here.
 
--   Set up the new process thread context. You will need to set the
-    following:
+- Set the child’s working directory to point to the parent’s working
+  directory. Once again, don’t forget reference counts.
 
-    -   `c_pdptr` - the page table pointer
+- Make the child thread runnable, which will add it to the run queue.
 
-    -   `c_rip` - function pointer for `userland_entry()`
+- You should revisit your implementation of `proc_cleanup()` to make sure that your implementation is
+  releasing all resources it should.
 
-    -   `c_rsp` - the value returned by `fork_setup_stack()`
-
-    -   `c_kstack` - the top of the new thread’s kernel stack
-
-    -   `c_kstacksz` - size of the new thread’s kernel stack
-
--   Copy the file table of the parent into the child. Remember to use
-    `fref()` here.
-
--   Set the child’s working directory to point to the parent’s working
-    directory. Once again, don’t forget reference counts.
-
--   Use `kthread_clone()` (which you should write if you haven’t yet) to
-    copy the thread from the parent process into the child process.
-
--   Set any other fields in the new process which need to be set.
-
--   Make the new thread runnable, which will add it to the run queue.
-
-Remember that the only difference between the parent and child processes
-is the return value of `fork()`. By 64-bit x86 convention, this value is
-returned in the `rax` register, which should be set in the context
-values of both threads. You should also revisit your implementation of
-the `proc_cleanup()` function to make sure that your implementation is
-releasing all resources it should.
-
-Note that a simpler, less correct implementation of `fork()` can
-function without actually using shadow objects, as long as you don’t
+At this stage, your implementation of `fork()` is (unfortunately) still slightly less correct.
+This is because memory objects will be shared by the child and parent processes, when we want the child to be performing completely independent execution.
+Still, this is ok as long as we don’t
 care what happens to whichever process (parent or child) wakes up last
-from the syscall. If you’re having trouble getting shadow objects to
-work correctly, you can write `fork()` without them for testing
-purposes.
+from the syscall.
+To fix the issue with memory objects, we'll have to deal with a bit more memory management: shadow objects.
 
-Odds and Ends
--------------
+## Shadow Objects
+
+Anonymous objects are easy to implement, however you will also need a
+much more sophisticated form of memory object called a shadow object to
+implement `fork()`. These will be used to implement copy-on-write for
+privately-mapped blocks that are accessed after forking. Because of how
+involved shadow objects must be, you should refer to lecture slides or
+the book for more general information about how and why they are used.
+The rest of this section will only cover how to implement them in
+Weenix.
+
+To implement shadow objects, it will be extremely helpful to understand
+how the methods of memory objects are called during a page lookup or
+dirty operation. If you don’t remember this well from the last
+assignment, we recommend that you go back and either re-read the
+relevant sections of the last assignment or search through the code
+paths in question and draw a graph showing what functions in the page
+frame system call what functions in the related memory objects.
+
+The main difference between shadow objects and other types of memory
+management objects is that shadow objects can be part of arbitrarily
+long chains of memory objects. Therefore, many calls to shadow objects
+will be rerouted to the object that is being shadowed, or occasionally
+to the root object in a tree of memory objects, which cannot be a shadow
+object. At a high level, this is similar to how file memory objects
+forward requests to the disk memory object, but in practice it ends up
+seeming a lot more recursive when implementing shadow objects since
+there is no translation layer as there was between file block numbers
+and disk block numbers. However, shadow objects are still responsible
+for storing some data and, more importantly, causing copy-on-write to
+work after a `fork()` has taken place.
+
+One potential problem with shadow objects is that the chains must be
+cleaned up when the process that creates them exits to avoid temporary
+memory leaks. Ideally, this could happen at process exit. A process
+exiting might cause a shadow object’s refcount to drop to one, at which
+point the pages attached to the object could be reassigned to the single
+shadow object beneath it, and the object itself could be deallocated.
+However, this would require the shadow object to know what its remaining
+child is and, at the moment, shadow objects do not maintain a list of
+their children.
+
+This apparent design flaw leaves two other avenues for shadow chain
+cleanup. First, there is a shadow daemon known as `shadowd` which was
+built for this purpose. It should be invoked when the kernel is out of
+memory (this code is already written) or when a shadow object which can
+be cleaned up is created (you can tell this by checking for it when you
+remove either of its child shadow objects). To enable the shadow daemon,
+just set `SHADOWD=1` in the project environment settings. The shadowd
+code exists as a testing tool, but you should _not_ use it for your
+final product.
+
+The second method would be to collapse shadow chains during `fork()`.
+This requires a relatively easy traversal of the forking process’ object
+chains, where you shift the pages from any objects with a single reference
+back to their parent process’s memory object, and then deallocate the
+now-useless intermediate objects. You should implement this for your final
+product inside your fork logic.
+
+## Odds and Ends
 
 Finally, there are a number of other functions which you might remember
 seeing in earlier assignments spread throughout the kernel which you
@@ -416,8 +361,7 @@ small, but if you miss one, some things will break. Two examples are
 these finished, you should be able to test your kernel with any binary
 file you find on the Weenix file system.
 
-Testing
--------
+## Testing
 
 Testing your code at this point becomes rather difficult, since you must
 be able to create data and text in user land and execute it. This is an
@@ -436,70 +380,70 @@ userland binaries we provide for you. All you need to do is call
 These shells will allow you to execute any of the provided binaries
 (roughly in order of difficulty):
 
--   `/usr/bin/segfault` - Even simpler than hello, this should just
-    segfault on address `0x0`. Good if you’re having a lot of trouble
-    getting hello to run. When run through the userland shell the shell
-    should print "sh: child process accessed invalid memory". When run 
-    directly via kernel_execve(), no output is expected. 
+- `/usr/bin/segfault` - Even simpler than hello, this should just
+  segfault on address `0x0`. Good if you’re having a lot of trouble
+  getting hello to run. When run through the userland shell the shell
+  should print "sh: child process accessed invalid memory". When run
+  directly via kernel_execve(), no output is expected.
 
--   `/usr/bin/hello` - A simple “Hello world!” test. Getting this to
-    execute properly should be a big step in VM.
+- `/usr/bin/hello` - A simple “Hello world!” test. Getting this to
+  execute properly should be a big step in VM.
 
--   `/usr/bin/args` - Prints command arguments.
+- `/usr/bin/args` - Prints command arguments.
 
--   `/usr/bin/forktest` - Simple program which forks, and prints out
-    everything of note. The waitpid called from the child process should 
-    return -1 and ERRNO=10 (ECHILD) since the child process won't have 
-    any child processes of its own.
+- `/usr/bin/forktest` - Simple program which forks, and prints out
+  everything of note. The waitpid called from the child process should
+  return -1 and ERRNO=10 (ECHILD) since the child process won't have
+  any child processes of its own.
 
--   `/bin/uname` - Prints system information.
+- `/bin/uname` - Prints system information.
 
--   `/bin/stat` - Prints information about a file.
+- `/bin/stat` - Prints information about a file.
 
--   `/usr/bin/kshell` - Traps into the kernel and starts a kshell.
+- `/usr/bin/kshell` - Traps into the kernel and starts a kshell.
 
--   `/bin/ls` - List the contents of a directory.
+- `/bin/ls` - List the contents of a directory.
 
--   `/sbin/halt` - Kills all processes and shuts the system down.
+- `/sbin/halt` - Kills all processes and shuts the system down.
 
--   `/usr/bin/wc` - Counts characters, words and lines.
+- `/usr/bin/wc` - Counts characters, words and lines.
 
--   `/bin/hd` - Dumps input in hexadecimal.
+- `/bin/hd` - Dumps input in hexadecimal.
 
--   `/bin/sh` - The shell itself. Yay subshell fun!
+- `/bin/sh` - The shell itself. Yay subshell fun!
 
--   `/usr/bin/spin` - Executes “`while(1);`”. Without user-mode preemption, 
-    the process will never yield and spin forever. Note that you should still
-    be able to type text as the line discipline code is driven by interrupts and 
-    thus is independent of the scheduler.
+- `/usr/bin/spin` - Executes “`while(1);`”. Without user-mode preemption,
+  the process will never yield and spin forever. Note that you should still
+  be able to type text as the line discipline code is driven by interrupts and
+  thus is independent of the scheduler.
 
--   `/usr/bin/forkbomb` - A forkbomb test which should theoretically run
-    forever.
+- `/usr/bin/forkbomb` - A forkbomb test which should theoretically run
+  forever.
 
--   `/usr/bin/stress` - A test to stress various parts of your system
-    and then run a forkbomb.
+- `/usr/bin/stress` - A test to stress various parts of your system
+  and then run a forkbomb.
 
--   `check` - Contains checks for various test cases (this is a shell
-    built-in command).
+- `check` - Contains checks for various test cases (this is a shell
+  built-in command).
 
--   `/usr/bin/vfstest` - Lots of VFS tests (error conditions, etc.).
+- `/usr/bin/vfstest` - Lots of VFS tests (error conditions, etc.).
 
--   `/usr/bin/memtest` - Lots of memory management tests (mmap and brk).
+- `/usr/bin/memtest` - Lots of memory management tests (mmap and brk).
 
--   `/usr/bin/eatinodes` - Devours filesystem resources. Keeps on creating files until it fails with "could not open file %d: No space left on device.".
+- `/usr/bin/eatinodes` - Devours filesystem resources. Keeps on creating files until it fails with "could not open file %d: No space left on device.".
 
--   `/usr/bin/eatmem` - Devours kernel memory. 
+- `/usr/bin/eatmem` - Devours kernel memory.
 
--   `/bin/ed` - `ed` is the standard text editor. This is not a text editor that is easy to use, nor does it display much useful input about the file you're editing. If this doesn't work as you would expect, see [this](https://en.wikipedia.org/wiki/Ed_(text_editor)).
+- `/bin/ed` - `ed` is the standard text editor. This is not a text editor that is easy to use, nor does it display much useful input about the file you're editing. If this doesn't work as you would expect, see [this](<https://en.wikipedia.org/wiki/Ed_(text_editor)>).
 
 The shell also has a bunch of builtins. Type `help` in a shell to see a
 list of them. In particular, `repeat` and `parallel` can be very useful
 for stress testing your kernel.
 
-Note that in a default configuration, some tests in `/usr/bin/s5fstest` are 
-expected to fail if `DYNAMIC` is disabled. This is because the statically linked 
-binaries take up too much space on the disk. 
-To be able to run this test, set `DISK_BLOCKS=3072` in `Config.mk`. 
+Note that in a default configuration, some tests in `/usr/bin/s5fstest` are
+expected to fail if `DYNAMIC` is disabled. This is because the statically linked
+binaries take up too much space on the disk.
+To be able to run this test, set `DISK_BLOCKS=3072` in `Config.mk`.
 
 ### A Relatively Difficult Test Suite
 
@@ -511,41 +455,41 @@ type of testing can frequently be quite random, so here is a more
 systematic list of some things you can try. Make sure you start with a
 fresh disk.
 
--   `cat hamlet`
+- `cat hamlet`
 
--   `cat hamlet > hamlet2`
+- `cat hamlet > hamlet2`
 
--   `halt` (to shut down, then make sure the changes still exist on disk
-    when you reboot)
+- `halt` (to shut down, then make sure the changes still exist on disk
+  when you reboot)
 
--   `rm hamlet`
+- `rm hamlet`
 
--   `cat /dev/null > foo`
+- `cat /dev/null > foo`
 
--   `ln foo bar`
+- `ln foo bar`
 
--   `cat README > foo`
+- `cat README > foo`
 
--   `cat bar`
+- `cat bar`
 
--   `check all` (do this three or four times in a row)
+- `check all` (do this three or four times in a row)
 
--   `vfstest`
+- `vfstest`
 
--   `memtest` (do this three or four times in a row)
+- `memtest` (do this three or four times in a row)
 
--   `parallel vfstest –- vfstest`
+- `parallel vfstest –- vfstest`
 
--   `parallel memtest –- memtest`
+- `parallel memtest –- memtest`
 
--   `vfstest` and then `halt` while running (use `repeat` to re-run
-    `vfstest` if it finishes too quickly)
+- `vfstest` and then `halt` while running (use `repeat` to re-run
+  `vfstest` if it finishes too quickly)
 
--   `memtest` and then `halt` while running
+- `memtest` and then `halt` while running
 
--   `forkbomb` and then `halt` while running
+- `forkbomb` and then `halt` while running
 
--   `forkbomb` and then `eatmem`
+- `forkbomb` and then `eatmem`
 
 An easy way to make these tests harder is to check the kernel memory
 allocators for any leaks. See the appendix to see how to do this. You
@@ -554,16 +498,16 @@ blocks. To do this, set the `DISK_BLOCKS` variable to 2048 if it is not
 already, and then re-run Weenix with a fresh disk and execute the
 commands below.
 
--   `cat hamlet >> hamlet` (this should reach the maximum file size and
-    then exit)
+- `cat hamlet >> hamlet` (this should reach the maximum file size and
+  then exit)
 
--   `vfstest` (this should work - the disk is not yet filled)
+- `vfstest` (this should work - the disk is not yet filled)
 
--   `cat README >> README` (this should fill the disk but not quite
-    reach the maximum file size)
+- `cat README >> README` (this should fill the disk but not quite
+  reach the maximum file size)
 
--   `vfstest` (this should fail to run most of the tests due to no disk
-    data blocks being available)
+- `vfstest` (this should fail to run most of the tests due to no disk
+  data blocks being available)
 
 ### Dynamic Linking
 
@@ -582,8 +526,9 @@ Turning dynamic linking on will make the above tests even more thorough.
 For instance, the test using `forkbomb` and `eatmem` simultaneously is
 notoriously hard to get right in the presence of dynamic linking.
 
-Conclusion
-----------
+Please note that if `DYNAMIC` is off, any tests validating that weenix runs out of disk blocks will fail!
+
+## Conclusion
 
 We hope you’ve enjoyed working on Weenix and that you learned a lot.
 Good luck finishing your project, and don’t forget to read the appendix
