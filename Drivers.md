@@ -85,7 +85,7 @@ while (do_waitpid(-1, &status, 0) != -ECHILD)
 The code above will spawn three kshell terminals, to toggle between them, you can use the F1, F2, and F3 keys. If you would like to add your own kshell commands, add the following code to `kshell_init`:
 
 ```c
-/* Add some commands to the shell, you should add these to kshell_init instead of initproc_run */
+/* Add some commands to the shell, you should add these to kshell_init */
 kshell_add_command("test1", test1, "tests something...");  
 kshell_add_command("test2", test2, "tests something else...");
 ```
