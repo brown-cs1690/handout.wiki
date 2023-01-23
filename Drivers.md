@@ -1,6 +1,6 @@
 # Drivers
 ## 4.1 Introduction
-Now that you have processes and threads working properly, you can begin writing the device drivers for terminals, disks, and the memory devices `/dev/zero` and `/dev/null`. The code you will write for this part is in the `drivers/` directory. There are two different types of devices: block devices and character devices. The disk devices you will be writing are block devices, while the terminals and memory devices are character devices. These are similar because they share the same interface, but there are significant differences in their implementation. In order to make the relationships between devices easier to manage we use some magic.
+Now that you have processes and threads working properly, you can begin writing the device drivers for terminals, disks, and the memory devices `/dev/zero` and `/dev/null`. The code you will write for this part is in the `drivers/` directory. There are two different types of devices: block devices and character devices. The disk devices you will be working with are block devices, while the terminals and memory devices are character devices. These are similar because they share the same interface, but there are significant differences in their implementation. In order to make the relationships between devices easier to manage we use some magic.
 
 Remember to turn the `DRIVERS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
 
@@ -13,7 +13,7 @@ Here's a quick introduction to the code structure of this assignment:
     - `drivers/memdevs.c` - memory devices (`/dev/zero` and `/dev/null`)
 - Other files (you shouldn't have to modify these)
     - `drivers/tty/vterminal.c` - virtual terminal implementation
-    - `drivers/blockdev.c` - block devices
+    - `drivers/blockdev.c` - block devices (reads and writes are in terms of blocks of bytes)
     - `drivers/chardev.c` - character (byte) devices
     - `drivers/keyboard.c` - implementation of keyboard interaction
     - `drivers/pcie.c` - PCIe
@@ -33,18 +33,17 @@ Once you have a working virtual file system (after VFS) you will access the term
 ### 4.3.1 Line Discipline
 The line discipline is the high-level part of the tty. It provides the terminal semantics you are used to. Essentially, there are two things the line discipline is responsible for – buffering input it receives and telling the tty what characters to print. Buffering input is what allows users to edit a line in a terminal before pressing enter, or, as we call it, cooking the buffer. The buffer for a line discipline is split into two sections, raw and cooked, so that the buffer can be filled circularly. Before a circularly-contiguous segment of the buffer is cooked, the user is able to edit it by editing the current line of text on the screen. When the user presses enter, that segment of the buffer is cooked, a newline is echoed, and the text becomes available to the running program via the `read()` system call. This is why `read()` does not return until it receives a newline when reading from a terminal. For simplicity, do not store more input than you can put in the primary buffer (even though you could theoretically use the buffer that the waiting program provided as well).
 
-The other important job of the line discipline is telling the tty which characters to echo. After all, when you type into a terminal, the characters you press appear on the screen. From the user’s perspective, this all happens automatically. From your perspective (you being a kernel hacker), this must be done manually from the tty and the line discipline. The line discipline is also responsible for performing any required processing on characters which will be output to the tty via the `write()` system call. In Weenix, the only characters that are not just echoed are the newline, backspace, and `Ctrl+D` characters.
+The other important job of the line discipline is telling the tty which characters to echo. After all, when you type into a terminal, the characters you press appear on the screen. From the user’s perspective, this all happens automatically. From your perspective (you being a kernel hacker), this must be done manually from the tty and the line discipline. The line discipline is also responsible for performing any required processing on characters which will be output to the tty via the `write()` system call. In Weenix, the only characters that are not just echoed are the newline, backspace, `Ctrl+D`, and `Ctrl-C` characters.
 
 
 ### 4.3.2 TTY Driver
 The tty driver is the low level part of the tty, and is responsible for communicating with hardware. When a key is pressed, the appropriate tty driver is notified.
-If a handler was registered with the driver via the `intr_handler` function, the key press is sent off to the handler. In our case, the tty subsystem registers the `keyboard_intr_handler` function with the driver, which calls the line discipline’s `tty_receive_char_multiplexer` method. Then, after any high level processing, any characters which need to be displayed on the screen are sent directly to the driver via the `vterminal_write` function.
+If a handler was registered with the driver via the `intr_handler` function, the key press is sent off to the handler. In our case, the tty subsystem registers the `keyboard_intr_handler` function with the driver, which calls the line discipline’s `tty_receive_char_multiplexer` method. Then, after any high level processing (some of which you will be handling in the section above), any characters which need to be displayed on the screen are sent directly to the driver via the `vterminal_write` function.
 
-The tty driver is already implemented for you. For anyone feeling adventurous, feel free to take a look at `drivers/keyboard.c`, `drivers/screen.c`,
-and `drivers/tty/vterminal.c`.
+The tty driver is already implemented for you. For anyone feeling adventurous, feel free to take a look at `drivers/keyboard.c`, `drivers/screen.c`, and `drivers/tty/vterminal.c`.
 
 ## 4.4 Disk Device Driver
-A block device struct is associated with each disk device. This structure contains information about what threads are waiting to perform I/O operations on the disk, any necessary synchronization primitives, the device ID, and any other information required by the SATA protocol. In Weenix, you can assume that all disk blocks are page-sized. We have defined the `BLOCK_SIZE` macro for you to be the same size as the size of a page of memory; use it instead of a hard-coded value.
+A block device struct is associated with each disk device. This structure contains information the device ID and the block device operations, and any other information required by the SATA protocol. In Weenix, you can assume that all disk blocks are page-sized (4096 bytes). We have defined the `BLOCK_SIZE` macro in `blockdev.h` for you to be the same size as the size of a page of memory; use it instead of a hard-coded value. The code you will be writing can be found in `sata_read_block` and `sata_write_block`.
 
 ## 4.5 Memory Devices
 You will also be writing two memory devices, a data sink and source. These will not really be necessary until VFS. Still, these fit will with the other device drivers so they are included in this part of the assignment. If you have played around with a Linux/UNIX machine, you might be familiar with `/dev/null` and `/dev/zero`. These are both files that represent memory devices. Writing to `/dev/null` will always succeed (the data is discarded), while reading from it will return `0` immediately (i.e., not read anything). Writing to `/dev/zero` is the same as writing to `/dev/null`, but reading any amount from `/dev/zero` will always return as many zero bytes (’\0’) as you tried to read. The former is a data sink and the latter is a data source. The low level drivers for both of these will
@@ -63,13 +62,10 @@ As always, it is important to stress test your terminal code.
 
 It is very important that you get this code working flawlessly, since it can be a constant source of headaches later on if you don’t. Note that the disk driver only works with page-aligned data, so you should use `page_alloc()` to allocate the memory used in your test cases, not `kmalloc()`.
 
-Since you should now have a functional tty, you should try using the kernel shell to test it out. Once you are confident in your tty code, try implementing your own `kshell` commands to run further kernel tests. Below is what to add to `initproc_run()` (`#include "test/kshell/kshell.h"` at the top of `kernel/main/kmain.c`):
+Since you should now have a functional tty, you should try using the kernel shell to test it out. Once you are confident in your tty code, try implementing your own `kshell` commands to run further kernel tests. 
 
+Below is what to add to `initproc_run()` (`#include "test/kshell/kshell.h"` at the top of `kernel/main/kmain.c`):
 ```c
-/* Add some commands to the shell, you should add these to kshell_init instead of initproc_run */
-kshell_add_command("test1", test1, "tests something...");  
-kshell_add_command("test2", test2, "tests something else...");
-
 /* To create a kshell on each terminal */
 #ifdef __DRIVERS__
     char name[32] = {0};
@@ -85,4 +81,11 @@ kshell_add_command("test2", test2, "tests something else...");
 /* Run kshell commands until user exits */
 while (do_waitpid(-1, &status, 0) != -ECHILD)
         ;
+```
+The code above will spawn three kshell terminals, to toggle between them, you can use the F1, F2, and F3 keys. If you would like to add your own kshell commands, add the following code to `kshell_init`:
+
+```c
+/* Add some commands to the shell, you should add these to kshell_init instead of initproc_run */
+kshell_add_command("test1", test1, "tests something...");  
+kshell_add_command("test2", test2, "tests something else...");
 ```
