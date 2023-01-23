@@ -1,9 +1,6 @@
 # Processes and Threads
 
-
-Released: January 30, 2023
-
-Soft-Deadline: February 13, 2023
+The soft deadline for Procs is Monday, February 13.
 
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
