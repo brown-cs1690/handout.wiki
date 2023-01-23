@@ -6,7 +6,7 @@
 
 Accept the assignment here **TODO: update this**! The project is due **Wednesday March 22nd**.
 
-The stencil for this assignment is a partially completed version of Weenix. **TODO: update this if needed** This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
+The stencil for this assignment is a partially completed version of Weenix. This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
 
 **Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown->cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you also will not see the panic mentioned in the guide as processes and threads have already been implemented for you.
 
@@ -136,6 +136,8 @@ Three kshells are created on init (accessed by F1, F2, and F3 respectively) so y
 * `cat someExistingFile > someFile`
 * `echo Virtual File Systems are fun :D > someFile`
 * `> someFile`
+
+### 5.6.3 Testing namev
 
 ## 5.7 Debugging
 
