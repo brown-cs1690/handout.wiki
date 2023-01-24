@@ -10,12 +10,14 @@ You’ll no longer have to create an ssh connection or depend on the department 
 Follow the instructions to [setup Vagrant here](https://docs.google.com/document/d/1smtXZF_3lgogzD4JJzcsmnHJaxJcw2w9UDjidpJNKRM/edit#heading=h.dgsllnq0w6fa)—provided from cs33. This process will take less than thirty minutes and save you a lot of time!
 
 **Software Used**
+
 * Download [Vagrant](https://developer.hashicorp.com/vagrant/downloads) 
 * Download [VirtualBox](https://www.virtualbox.org/wiki/Downloads) 
 
 Please use this cs1670-specific [Vagrantfile](https://gist.githubusercontent.com/ess476/321a1da04061d8dec24c9f1e9624a2bd/raw/28ebfb144a4f0b3a8d0d6f38388bb40e0e8a78f7/Vagrantfile) (also in every assignment stencil!), instead of the one provided in the guide. Note that when you are setting up a VM for Weenix, there is also a Vagrantfile in the stencil. When running Weenix, it is important that when you ssh, you enable X forwarding with the following command: `vagrant ssh -- -Y`, see [[Getting Started with Weenix]] for more information. 
 
 **Using the VM**
+
 The commands that you will mostly frequently use are the following: 
 * `vagrant up` will turn on your VM
 * `vagrant halt` will turn off your VM (you will have to run `vagrant up` in order to use your VM)
