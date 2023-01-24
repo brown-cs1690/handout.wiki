@@ -13,7 +13,7 @@ Taking notes
 ------------
 
 At risk of seeming low-tech, using code tags such as `TODO`, `XXX`, and
-`FIXME` with helpful notes about what you were thinking when you noticed
+`FIXME` (or even your cs login) with helpful notes about what you were thinking when you noticed
 something was broken or unfinished will be incredibly useful. This also
 allows you to search for remaining tasks by using `grep` (or, if you’re
 using Git) `git grep`.
@@ -28,13 +28,9 @@ Text Editors and IDEs
 Because the fights between text editors are near-religious in severity,
 we won’t recommend a particular code editor here, but we do recommend
 that you find a “serious” text editor with some built-in niceness to
-work in while you code. These include everything from Vim and Emacs
+work in while you code. These include Vim and Emacs
 (which typically run at the command line and can run commands without
-leaving the editor) to Eclipse (which does about a thousand things in
-addition to being a code editor). Some of the nice things that you’ve
-probably learned to love about IDEs can be approximated quite well in
-more stripped-down environments as well if you use `cscope` to index
-your project.
+leaving the editor), VSCode, and CLion. (Many TAs have used VSCode in the past and can offer tips and suggestions for how to navigate the Weenix codebase, please reach out to your mentor if you would like any pointers on how to use VSCode most effectively.)
 
 ### Integration with `cscope`
 
