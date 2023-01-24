@@ -4,7 +4,9 @@ You will need to run and compile code for this class in a Linux-based environmen
 There are a few options if you want to develop locally:
 1. Virtual Machines (Vagrant) -- Note that as of right now, VirtualBox does not support virtualization for ARM processors, thus we recommend that you run your code on department machines. Please see the SSH section below.
 2. SSH
-3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the `README.md` found in the Weenix repository (or by requesting the TAs). 
+3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the `README.md` found in the Weenix repository (or by requesting the TAs).
+
+If you use any other setup, we will be unable to provide support in resolving issues.
 
 ## Virtual Machines (Vagrant)
 If you want to work on Weenix on your own machine and not have to create an ssh connection or depend on the department machines to run your code, we recommend using Vagrant. Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. *This setup does not work for those using ARM architecture*. 
