@@ -21,7 +21,7 @@ Note that although we're providing some functions, you'll still have to implemen
 
 There are a few options if you want to develop locally:
 1. SSH -- Tom implemented Weenix just by SSHing from his Windows machine into the department machines, which works well if you use a terminal-based text editor. You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. The `-Y` flag is case sensitive. 
-* If you do not use a terminal based editor, we recommend using VSCode's SSH plugin and following the instructions found [here](). However, the specific cluster that you are connecting does not support X Forwarding, so while you are able to have your changes reflected on the department file system and edit it "locally", to run your code, you must open a separate terminal window and SSH with X forwarding enabled into the department machines and run Weenix there. 
+* If you do not use a terminal based editor, we recommend using VSCode's SSH plugin and follow the instructions found [here](https://cs.brown.edu/about/system/connecting/). However, the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the department machines and run Weenix there.** 
 2. Virtual machine -- this will be discussed further down below, in the section on "Vagrant".
 3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the `README.md` found in your repository. 
 
@@ -52,7 +52,7 @@ If you see the following error after running `./weenix -n`:
 ```
 QEMU error: Could not initialize SDL(No available video device) - exiting
 ```
-make sure that you have both:
+Make sure that you have both:
 1. installed an XServer as described in step 3 of the "Vagrant" section. 
 2. if running Weenix using a VM, that you have ssh'ed with `vagrant ssh -- -Y`. 
 
