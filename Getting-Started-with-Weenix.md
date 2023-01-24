@@ -36,7 +36,7 @@ If you want to work on Weenix on your own machine, we recommend using [Vagrant](
 1. Clone your Weenix repository from GitHub Classroom onto your computer.
 2. Follow our [[Developing Locally Guide]] to set up your VM. (The Vagrantfile is already provided in the repository.) 
 3. Install an X server and an SSH client. 
-* For Mac, this will be [XQuartz](https://www.xquartz.org/)
+* For Mac, this will be [XQuartz](https://www.xquartz.org/).
 * For Windows, this will be [PuTTY](https://www.putty.org/) and [MobaXTerm](https://mobaxterm.mobatek.net/) or [Xming](http://www.straightrunning.com/XmingNotes/). More information about the setup can be found below. 
 4. In your Weenix repository on your home computer, run `vagrant up` from the terminal on macOS or Linux, or the command prompt on Windows. Vagrant will traverse up until it finds the Vagrantfile at the root of the repository, create a VM with the correct specifications, and launch it in the background (headless). This will take some time.
 
