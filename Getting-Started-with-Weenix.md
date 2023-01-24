@@ -20,7 +20,7 @@ Note that although we're providing some functions, you'll still have to implemen
 ./weenix -n -d gdb
 ```
 
-We have provided some scripts (in the section below) on how to use shortened commands to run Weenix and gdb. 
+We have provided some [scripts](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix#scripts) below on how to use shortened commands to run Weenix and gdb. 
 
 ## Developing Locally
 
