@@ -1,6 +1,6 @@
 ## Getting Started
 
-To get started accept the Weenix Assignment from GitHub classroom. **Make sure to read the section ["Developing Locally"](https://github.com/brown-cs1690/handout/wiki/Developing-Locally-Guide) before running Weenix.** 
+To get started accept the Weenix Assignment from GitHub classroom. **Make sure to read the page ["Developing Locally"](https://github.com/brown-cs1690/handout/wiki/Developing-Locally-Guide) before running Weenix.** 
 
 To run Weenix, use the following commands from the project root:
 ```bash
@@ -22,8 +22,6 @@ Note that although we're providing some functions, you'll still have to implemen
 
 We have provided some [scripts](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix#scripts) below on how to use shortened commands to run Weenix and gdb. Check out the [[Tools]] page for tips and tricks that we recommend when working on Weenix.
 
-
-
 ## Scripts
 You may have noticed that when running Weenix in GDB, the QEMU window annoyingly stays open even after you quit GDB. You've probably noticed that running Weenix requires first cd'ing into the directory containing Weenix or typing the absolute path of the Weenix executable. The TAs a couple years ago wrote two very simple functions that rectified these problems: `rw` and `wg` (short for "run Weenix" and "Weenix GDB"). The first script will run Weenix (with the `-n` argument, if provided), while the second will run Weenix with GDB (with the `-n` argument, if provided), and will close QEMU after GDB exits. Both commands can be run from any directory. Inside Vagrant, these commands are preinstalled. On other systems, copy and paste the text found in weenix-scripts.txt into your `.bashrc` to use them (`cat <weenix home dir>/weenix-scripts.txt >> ~/.bashrc`). Make sure to source it afterwards (`source ~/.bashrc`). You must also replace `<weenix home dir>` with the directory where you normally run `./weenix`. You can find this using `pwd`.
 
@@ -37,8 +35,8 @@ To learn how to use Cscope, we recommend reading [this (short) guide][1]. There 
 [3]: https://techtooltip.wordpress.com/2012/01/06/how-to-integrate-emacs-cscope-to-browse-linux-kernel-source-code/
 [4]: http://tobepragmatic.blogspot.com/2013/07/know-your-tools-cscope-plugin-for.html
 
-<!--## Tmux
-If you use a terminal-based editor like Vim or Emacs (or ed or sam), you may find it useful to have various "panes" open in the same terminal window, where there might be a couple panes with Vim open, a pane with GDB running, etc. Tmux is a "terminal multiplexer" that allows you to do just this. It is a terminal based program, and thus can be run over SSH without X forwarding. Many TAs have a lot of experience with this.-->
+## Tmux
+If you use a terminal-based editor like Vim or Emacs (or ed or sam), you may find it useful to have various "panes" open in the same terminal window, where there might be a couple panes with Vim open, a pane with GDB running, etc. Tmux is a "terminal multiplexer" that allows you to do just this. It is a terminal based program, and thus can be run over SSH without X forwarding. Many TAs have a lot of experience with this.
 
 <!--## Syntastic
 Syntastic is a Vim plugin that will automatically compile your code whenever you save it, and will show you your compile errors right in Vim. Needless to say, this is extraordinarily useful.
