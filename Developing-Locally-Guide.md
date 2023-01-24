@@ -1,7 +1,15 @@
 # Developing Locally
+You will need to run and compile code for this class in a Linux-based environment. This means you can either use department machines to work, or you can install Vagrant, a way to manage virtual machines. Note that as of right now, VirtualBox does not support virtualization for ARM processors, thus we recommend that you run your code on department machines. Please see the section on department machines below.
+
+## Connecting to Department Machines 
+There are a couple of options with working from department machines: 
+
+- Connecting to department machines using [SSH](https://cs.brown.edu/about/system/connecting/ssh/). You can develop locally, but you will have to `ssh` through a terminal window locally to run your code. 
+- One option that we recommend is to using VSCode to connect to the department machines through `ssh`, more instructions of which can be found [here](https://cs.brown.edu/about/system/connecting/). Note that if developing Weenix (or any project that needs X11 Forwarding), you will need a separate SSH window when trying to run weenix (`./weenix -n`).
+- Using [FastX](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely and locally on department machines. 
+- You can also use Fuse/SSHFS, a guide for which can be found [here](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs).
 
 ## Virtual Machines
-You will need to run and compile code for this class in a Linux-based environment. This means you can either use department machines to work, or you can install Vagrant, a way to manage virtual machines. Note that as of right now, VirtualBox does not support virtualization for ARM processors, thus we recommend that you run your code on department machines. Please see the section on department machines below.
  
 ### What is virtualization?
 You’ll no longer have to create an ssh connection or depend on the department machines to run your code. After setting up your VM, you’ll be able to edit files locally and then compile them in your VM with ease.
@@ -34,11 +42,3 @@ If running `vagrant up` times out, we recommend trying the following steps:
 * Make sure that the version of vagrant that you are using is up to date and turn on cable connect for the VM. You can do this by going into the VirtualBox application, selecting the VM, navigating to Settings > Network > Advanced, and turning cable connect on. 
 
 As always, if you run into any questions or problems, please don’t hesitate to reach out to us on EdStem. 
-
-## Connecting to Department Machines 
-There are a couple of options with working from department machines: 
-
-- Connecting to department machines using [SSH](https://cs.brown.edu/about/system/connecting/ssh/). You can develop locally, but you will have to `ssh` through a terminal window locally to run your code. 
-- One option that we recommend is to using VSCode to connect to the department machines through `ssh`, more instructions of which can be found [here](https://cs.brown.edu/about/system/connecting/). Note that if developing Weenix (or any project that needs X11 Forwarding), you will need a separate SSH window when trying to run weenix (`./weenix -n`).
-- Using [FastX](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely and locally on department machines. 
-- You can also use Fuse/SSHFS, a guide for which can be found [here](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs).
