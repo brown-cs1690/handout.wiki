@@ -26,6 +26,10 @@ there are several Weenix- and OS-specific debugging tools and techniques
 in Appendix [[Debugging]] which will be _extremely_ useful if you have not
 been using them so far.
 
+For additional wiki information, also see this document [here](https://docs.google.com/document/d/124c8zQGgAC_pYuxHuaxO4oeDxb1vVynHZlaUGMKOt7U/edit?usp=sharing). TODO: permissions?
+
+Finally, use the FAQ on [Edstem](https://github.com/brown-cs1690/handout/wiki/Virtual-Memory) TODO: add this when created.
+
 ## Virtual Memory Maps
 
 The first thing you should do in this assignment is write the code for
