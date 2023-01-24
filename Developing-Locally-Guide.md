@@ -9,6 +9,15 @@ There are a couple of options with working from department machines:
 - Using [FastX](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely and locally on department machines. 
 - You can also use Fuse/SSHFS, a guide for which can be found [here](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs).
 
+### VSCode SSH Example Config
+If using VSCode to ssh into the department, we suggest you use an example config file
+```
+Host BrownCS
+  HostName fastx-cluster.cs.brown.edu
+  User <cs_login>
+  ConnectTimeout 60
+```
+
 ## Virtual Machines
  
 ### What is virtualization?
