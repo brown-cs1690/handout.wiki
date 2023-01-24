@@ -37,6 +37,6 @@ As always, if you run into any questions or problems, please don’t hesitate to
 There are a couple of options with working from department machines: 
 
 - Connecting to department machines using [SSH](https://cs.brown.edu/about/system/connecting/ssh/). You can develop locally, but you will have to `ssh` through a terminal window locally to run your code. 
-- One option that we recommend is to using VSCode to connect to the department machines through ssh, more instructions of which can be found [here](https://cs.brown.edu/about/system/connecting/).
+- One option that we recommend is to using VSCode to connect to the department machines through `ssh`, more instructions of which can be found [here](https://cs.brown.edu/about/system/connecting/).
 - Using [FastX](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely and locally on department machines. 
 - You can also use Fuse/SSHFS, a guide for which can be found [here](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs).
