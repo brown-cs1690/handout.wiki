@@ -180,13 +180,13 @@ During VFS and VM, you'll likely come across ref counting errors, where
 either objects have too many references (and can never be cleaned up) or
 too few references (and are cleaned up too early, and their memory refers
 to junk). It's helpful to be able to assert pre and post-conditions about
-refcounts in certain functions that have tricky ref-counting logic.
+ref counts in certain functions that have tricky ref counting logic.
 
-To this end, we've provided two macros, `VREF_CONTRACT_INIT` and `VREF_CONTRACT_FINI(delta)`.
-The former records (say, to some local variable `x`) the total number of refcounts the
-current thread has made, and the latter checks the the current number of refcounts
+To this end, we've provided two macros, `REF_CONTRACT_INIT` and `REF_CONTRACT_FINI(delta)`.
+The former records (say, to some local variable `x`) the total number of ref counts the
+current thread has made, and the latter checks the the current number of ref counts
 made by the thread is `x + delta`. You can use these at the start and end of functions
-to assert that refcounts are changing in the way that you expect them to.
+to assert that ref counts are changing in the way that you expect them to.
 
 ### Using the Weenix `gdb` Scripts
 
