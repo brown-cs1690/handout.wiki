@@ -179,6 +179,8 @@ Thanks also to the many course TAs since the creation of Weenix.
 
 -   Floria Tsui, Richard Abou Chaaya, Nick Cancellaro, Thomas Castleman, Divyam Dang, James Yang, Peter Theodores, Charlie Gagnon
 
+-   Floria Tsui, Sahil Bansal, Vanessa Chang, Divyam Dang, Siddharth Diwan, Harisen Luby, Eshaan Mangat, Austin Miles, Virak Pond-Tor, Neil Ramaswamy
+
 In particular, many thanks Keith Adams, Adam Fenn, Dave Pacheco,
 Dimitar Bounov, Alvin Kerber, Chris Siden, and David Armanious for their major
 contributions to the project.
