@@ -40,7 +40,7 @@ If you want to work on Weenix on your own machine, we recommend using [Vagrant](
 * For Windows, this will be [PuTTY](https://www.putty.org/) and [MobaXTerm](https://mobaxterm.mobatek.net/) or [Xming](http://www.straightrunning.com/XmingNotes/). More information about the setup can be found below. 
 4. In your Weenix repository on your home computer, run `vagrant up` from the terminal on macOS or Linux, or the command prompt on Windows. Vagrant will traverse up until it finds the Vagrantfile at the root of the repository, create a VM with the correct specifications, and launch it in the background (headless). This will take some time.
 
-After these steps, your virtual machine will be setup. You'll be able to SSH into the machine (with X11 forwarding), by running `vagrant ssh -- -Y` in a terminal on macOS. 
+After these steps, your virtual machine will be setup. You'll be able to SSH into the machine (with X11 forwarding), by running `vagrant ssh -- -Y` in a terminal on macOS. This command is case sensitive.
 
 If you're on Windows, we recommend following these instructions: 
 * Download [Xming](http://www.straightrunning.com/XmingNotes/) 
