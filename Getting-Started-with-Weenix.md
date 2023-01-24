@@ -15,7 +15,12 @@ initproc_start(): Not yet implemented: PROCS: initproc_start, file main/kmain.c,
 ```
 If this happens, you are all set to start working on [[Procs|Processes-and-Threads]]! (Note that all future assignment handouts are already on the [[Wiki|Home]]).
 
-Note that although we're providing some functions, you'll still have to implement everything listed by the output of `make nyi`.
+Note that although we're providing some functions, you'll still have to implement everything listed by the output of `make nyi`. To run Weenix with gdb, you should run the following 
+```bash
+./weenix -n -d gdb
+```
+
+We have provided some scripts (in the section below) on how to use shortened commands to run Weenix and gdb. 
 
 ## Developing Locally
 
