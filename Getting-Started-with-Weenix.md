@@ -58,7 +58,7 @@ If you see the following error after running `./weenix -n`:
 QEMU error: Could not initialize SDL(No available video device) - exiting
 ```
 Make sure that you have both:
-1. installed an X Server as described in step 3 of the "Vagrant" section. 
+1. installed an X server as described in step 3 of the "Vagrant" section. 
 2. if running Weenix using a VM, that you have ssh'ed with `vagrant ssh -- -Y`. 
 
 If none of the above suggestions help, please feel free to make a post on EdStem! 
