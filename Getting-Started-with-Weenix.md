@@ -31,7 +31,7 @@ There are a few options if you want to develop locally:
 3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the `README.md` found in your repository. 
 
 ## Vagrant
-If you want to work on Weenix on your own machine, we recommend using [Vagrant](https://developer.hashicorp.com/vagrant/downloads). Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. To get this working:
+If you want to work on Weenix on your own machine, we recommend using [Vagrant](https://developer.hashicorp.com/vagrant/downloads). Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. This setup *does not work for those using ARM architecture*. To get this working:
 
 1. Clone your Weenix repository from GitHub Classroom onto your computer.
 2. Follow our [[Developing Locally Guide]] to set up your VM. (The Vagrantfile is already provided in the repository.) 
