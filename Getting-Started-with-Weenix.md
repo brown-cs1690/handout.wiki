@@ -20,23 +20,31 @@ Note that although we're providing some functions, you'll still have to implemen
 ## Developing Locally
 
 There are a few options if you want to develop locally:
-1. SSH -- Tom implemented Weenix just by SSHing from his Windows machine into the department machines, which works well if you use a terminal-based text editor. You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. The `-Y` flag is case sensitive.
+1. SSH -- Tom implemented Weenix just by SSHing from his Windows machine into the department machines, which works well if you use a terminal-based text editor. You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. The `-Y` flag is case sensitive. 
+* If you do not use a terminal based editor, we recommend using VSCode's SSH plugin and following the instructions found [here](). However, the specific cluster that you are connecting does not support X Forwarding, so while you are able to have your changes reflected on the department file system and edit it "locally", to run your code, you must open a separate terminal window and SSH with X forwarding enabled into the department machines and run Weenix there. 
 2. Virtual machine -- this will be discussed further down below, in the section on "Vagrant".
-3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the README found in your repository. 
+3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the `README.md` found in your repository. 
 
 ## Vagrant
-If you want to work on Weenix on your own machine, we recommend using [Vagrant](http://www.vagrantup.com/). Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. You'll also need a virtualizer, such as VirtualBox or VMWare. To get this working:
+If you want to work on Weenix on your own machine, we recommend using [Vagrant](http://www.vagrantup.com/). Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. To get this working:
 
 1. Clone your Weenix repository from GitHub Classroom onto your computer.
-2. Follow our [[Vagrant Guide]] to set up your VM. (The Vagrantfile is already provided in the repository). 
-3. Install an X server and an SSH client. Most people probably already have one installed XQuartz on Mac; PuTTY, MobaXTerm, or Xming on Windows), particularly if you've set up SSH with X11 forwarding.
+2. Follow our [[Developing Locally Guide]] to set up your VM. (The Vagrantfile is already provided in the repository.) 
+3. Install an X server and an SSH client. 
+* For Mac, this will be [XQuartz](https://www.xquartz.org/)
+* For Windows, this will be [PuTTY](https://www.putty.org/), [MobaXTerm](https://mobaxterm.mobatek.net/), or [Xming](http://www.straightrunning.com/XmingNotes/). More information about the setup can be found below. 
 4. In your Weenix repository on your home computer, run `vagrant up` from the terminal on macOS or Linux, or the command prompt on Windows. Vagrant will traverse up until it finds the Vagrantfile at the root of the repository, create a VM with the correct specifications, and launch it in the background (headless). This will take some time.
 
-After these steps, your virtual machine will be setup. You'll be able to SSH into the machine (with X11 forwarding), by running `vagrant ssh -- -Y` in a terminal on macOS. If you're on Windows, running this command may fail, but it will give you information that you can use to configure an SSH session in MobaXTerm or another SSH client, which you can use to SSH in to the VM. Once you're SSH'd in, you should see your shared Weenix directory. You can compile and run Weenix from here (note that `cd /vagrant` has been added to the Vagrantfile). 
+After these steps, your virtual machine will be setup. You'll be able to SSH into the machine (with X11 forwarding), by running `vagrant ssh -- -Y` in a terminal on macOS. 
 
-<!-- **Note:** You'll have to change the `CC` line of `Global.mk` to equal `gcc`, and change this line back to the old path when working on department machines. Make sure to comment out the old path so you can get it back later! -->
+If you're on Windows, we recommend following the instructions: 
+* Download [Xming](http://www.straightrunning.com/XmingNotes/) 
+* Download [PuTTY](https://www.putty.org/)
+* The following [YouTube video](https://www.youtube.com/watch?v=MlACzrm0SCw) has an explanation about how to connect to your VM with PuTTY. You will have to configure the settings in PuTTY to enable X11 Forwarding: in the "PuTTY Configuration" window, see Connection > SSH > X11.
 
-When you're done working, remember to `vagrant suspend` or `vagrant halt` from the same place you ran `vagrant up`, otherwise it will continue running the VM in the background.
+Once you're SSH'd in, you should see your shared Weenix directory. You can compile and run Weenix from here (note that `cd /vagrant` has been added to the Vagrantfile). 
+
+When you're done working, remember to `vagrant suspend` or `vagrant halt` from the same place you ran `vagrant up`, otherwise it will continue running the VM in the background. 
 
 ## Frequently Asked Questions 
 If you see the following error after running `./weenix -n`: 
@@ -52,6 +60,9 @@ If none of the above suggestions help, please feel free to make a post on EdStem
 
 <!-- ## Cygwin -->
 <!-- Cygwin may be used for editing the Weenix source files. However, we strongly recommend you **DO NOT** use it to transfer the Weenix source to your Windows computer. Doing so may cause issues with symbolic links. WinSCP and macOS users do not need to worry about this. If this happens, we recommend copying it from the department machines again using WinSCP. If this is impossible, you must manually copy all the files listed [here](/courses/cs167/content/cygwin_files_list.txt) from the location on the left to the one on the right. Similar symlink issues may arise if using SFTP on Linux. -->
+
+## Code Editor 
+We don't have a specific code editor recommendation, but many TAs have used VSCode in the past and can offer tips and suggestions for how to navigate such a large codebase, please reach out to them if you would like any pointers on how to use VSCode most effectively. 
 
 ## Scripts
 You may have noticed that when running Weenix in GDB, the QEMU window annoyingly stays open even after you quit GDB. You've probably noticed that running Weenix requires first cd'ing into the directory containing Weenix or typing the absolute path of the Weenix executable. The TAs a couple years ago wrote two very simple functions that rectified these problems: `rw` and `wg` (short for "run Weenix" and "Weenix GDB"). The first script will run Weenix (with the `-n` argument, if provided), while the second will run Weenix with GDB (with the `-n` argument, if provided), and will close QEMU after GDB exits. Both commands can be run from any directory. Inside Vagrant, these commands are preinstalled. On other systems, copy and paste the text found in weenix-scripts.txt into your `.bashrc` to use them (`cat <weenix home dir>/weenix-scripts.txt >> ~/.bashrc`). Make sure to source it afterwards (`source ~/.bashrc`). You must also replace `<weenix home dir>` with the directory where you normally run `./weenix`. You can find this using `pwd`.
@@ -69,11 +80,11 @@ To learn how to use Cscope, we recommend reading [this (short) guide][1]. There 
 ## Tmux
 If you use a terminal-based editor like Vim or Emacs (or ed or sam), you may find it useful to have various "panes" open in the same terminal window, where there might be a couple panes with Vim open, a pane with GDB running, etc. Tmux is a "terminal multiplexer" that allows you to do just this. It is a terminal based program, and thus can be run over SSH without X forwarding. Many TAs have a lot of experience with this.
 
-## Syntastic
+<!--## Syntastic
 Syntastic is a Vim plugin that will automatically compile your code whenever you save it, and will show you your compile errors right in Vim. Needless to say, this is extraordinarily useful.
 
 To download and set up Syntastic, first follow the instructions in the "Installation" section of [this github page](https://github.com/scrooloose/syntastic) (the setup is mercifully short). Then, add the following line to your `~/.vimrc` file:
 ```
 let g:syntastic_c_checkers = ['make']
 ```
-That line will tell Syntastic to compile your code with the Makefile in the current directory rather than by using gcc directly.
+That line will tell Syntastic to compile your code with the Makefile in the current directory rather than by using gcc directly.-->
