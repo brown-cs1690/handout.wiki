@@ -37,7 +37,7 @@ If you want to work on Weenix on your own machine, we recommend using [Vagrant](
 
 After these steps, your virtual machine will be setup. You'll be able to SSH into the machine (with X11 forwarding), by running `vagrant ssh -- -Y` in a terminal on macOS. 
 
-If you're on Windows, we recommend following the instructions: 
+If you're on Windows, we recommend following these instructions: 
 * Download [Xming](http://www.straightrunning.com/XmingNotes/) 
 * Download [PuTTY](https://www.putty.org/)
 * The following [YouTube video](https://www.youtube.com/watch?v=MlACzrm0SCw) has an explanation about how to connect to your VM with PuTTY. You will have to configure the settings in PuTTY to enable X11 Forwarding: in the "PuTTY Configuration" window, see Connection > SSH > X11.
