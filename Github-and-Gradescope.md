@@ -19,7 +19,7 @@ You can now open the folder in your favorite text editor and start coding!
 # Handing In
 
 You will be handing in using your Github repository through Gradescope. If this is your first time using Gradescope:
-* Please sign up using your Brown email [here](www.gradescope.com). 
+* Please sign up using your Brown email [here](https://www.gradescope.com). 
 * In order to facilitate anonymous grading, we ask that you edit the Full Name field for your account into an anonymous string, feel free to use something like https://www.random.org/strings/ to generate a random string. 
     * Please make sure the email contains your name so we can keep track of who you are and assign you a grade at the end of the semester! If you already have a Gradescope account with an anonymous name, but with an anonymous email, that is also fine, just make sure to indicate that in the Onboarding Form. 
 
