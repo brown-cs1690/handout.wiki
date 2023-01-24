@@ -38,7 +38,7 @@ Most of the boot sequence is handled by the support code. The last thing the
 boot loader does is execute the function `kmain()`, which initializes the support
 subsystems and then calls `initproc_start()`.
 At this point, we are running in the idle process (PID 0), which is created with the call to `proc_idleproc_init()` right before `kmain()` is executed. We are still in the boot sequence here, which means that we do not
-have a thread context in which to properly execute anything (note that `curthr` is set to `NULL` in `proc_idleproc_init()`). We cannot block, and we cannot execute user code. The idle process is a special process that is core-specific - this means that it won't be on the thread list and is only used in `core_switch()` when switching the current (non-idle) thread/process (remember that each Weenix process only ever has 1 thread) to another non-idle thread/process. Feel free to take a look at `core_switch()` in `kernel/proc/sched.c` to understand this better. 
+have a thread context in which to properly execute anything (note that `curthr` is set to `NULL` in `proc_idleproc_init()`). We cannot block, and we cannot execute user code. The idle process is a special process that is core-specific - this means that it won't be on the list of processes and is only used in `core_switch()` when switching the current (non-idle) thread/process (remember that each Weenix process only ever has 1 thread) to another non-idle thread/process. Feel free to take a look at `core_switch()` in `kernel/proc/sched.c` to understand this better. 
 
 The goal of `initproc_start()` is to set up the first kernel
 thread and process, which together are called the init process, and execute its
@@ -150,7 +150,7 @@ we will assume that it does not.
 
 For lack of a better location, you should run all your test code from the init process’s
 main function (`initproc_run()` in `kernel/main/kmain.c`), although you can add a new file to
-hold your tests (See 3.7.1 below). To be in the best shape possible before moving on, you should
+hold your tests (See 3.8.1 below). To be in the best shape possible before moving on, you should
 be able to test all of the following situations.
 
 * Run several threads and processes concurrently. Devise a way to show
