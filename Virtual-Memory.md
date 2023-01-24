@@ -180,7 +180,16 @@ Once you have implemented the page fault handler, anonymous objects, and
 `write()`, you should be able to run a variety of simple user-level
 programs. Of course, the first you should try to get running should also
 be one of the simplest, so we recommend `hello`, which should print
-“Hello, world!” to the screen. To run correctly, this will require a
+“Hello, world!” to the screen. 
+
+For this, you can use `kernel_execve` in `initproc_run` and pass in `/usr/bin/hello`, something like this:
+```c
+char *argv[2] = {"hello", NULL}; 
+char *envp[1] = {NULL}; 
+kernel_execve("/usr/bin/hello", argv, envp);
+```
+
+To run correctly, this will require a
 mostly-functional page fault handler to fill in pages as the process
 attempts to access them; otherwise, the operating system will probably
 go into an infinite loop, trying to access the same address over and
