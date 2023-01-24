@@ -32,7 +32,7 @@ If you want to work on Weenix on your own machine, we recommend using [Vagrant](
 2. Follow our [[Developing Locally Guide]] to set up your VM. (The Vagrantfile is already provided in the repository.) 
 3. Install an X server and an SSH client. 
 * For Mac, this will be [XQuartz](https://www.xquartz.org/)
-* For Windows, this will be [PuTTY](https://www.putty.org/), [MobaXTerm](https://mobaxterm.mobatek.net/), or [Xming](http://www.straightrunning.com/XmingNotes/). More information about the setup can be found below. 
+* For Windows, this will be [PuTTY](https://www.putty.org/) and [MobaXTerm](https://mobaxterm.mobatek.net/) or [Xming](http://www.straightrunning.com/XmingNotes/). More information about the setup can be found below. 
 4. In your Weenix repository on your home computer, run `vagrant up` from the terminal on macOS or Linux, or the command prompt on Windows. Vagrant will traverse up until it finds the Vagrantfile at the root of the repository, create a VM with the correct specifications, and launch it in the background (headless). This will take some time.
 
 After these steps, your virtual machine will be setup. You'll be able to SSH into the machine (with X11 forwarding), by running `vagrant ssh -- -Y` in a terminal on macOS. 
@@ -53,7 +53,7 @@ If you see the following error after running `./weenix -n`:
 QEMU error: Could not initialize SDL(No available video device) - exiting
 ```
 Make sure that you have both:
-1. installed an XServer as described in step 3 of the "Vagrant" section. 
+1. installed an X Server as described in step 3 of the "Vagrant" section. 
 2. if running Weenix using a VM, that you have ssh'ed with `vagrant ssh -- -Y`. 
 
 If none of the above suggestions help, please feel free to make a post on EdStem! 
