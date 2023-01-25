@@ -1,14 +1,6 @@
 Tools for Working in a Large Codebase
 =====================================
 
-Version Control with `git`
---------------------------
-
-Git is a fantastic tool for version control. There are many tutorials
-available online that give a good introduction to Git, but one of the
-most highly recommended is on . If you prefer to work by example, try
-the tutorial.
-
 Taking notes
 ------------
 
@@ -46,7 +38,6 @@ up your editor to use the generated index file.
 
 Debugging with `gdb`
 --------------------
-
 If you have never used a debugger before, we highly recommend you learn
 to use one, either through a graphical interface like the one in many
 IDEs, or from the command line. This will be a development tool you will
