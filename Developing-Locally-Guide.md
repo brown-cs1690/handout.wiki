@@ -52,9 +52,8 @@ end
 7. Run the vagrant VM by double clicking on the saved PuTTY vagrant session that was just created.
 8. Once you're SSH'd in, if you are not already in your shared Weenix directory. Use the command `cd /vagrant` to enter the shared directory. You can compile and run your code from here.
 
-When you're done working, remember to run `vagrant suspend` or `vagrant halt` from the same place you ran `vagrant up`, otherwise your VM will continue running in the background. 
-
 ### Using the VM
+When you're done working, remember to run `vagrant suspend` or `vagrant halt` from the same place you ran `vagrant up`, otherwise your VM will continue running in the background. 
 
 The commands that you will use most frequently are the following: 
 * `vagrant up` will turn on your VM
