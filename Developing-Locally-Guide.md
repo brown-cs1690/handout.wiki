@@ -1,22 +1,21 @@
 # Developing Locally
-You will need to run and compile code for this class in a Linux-based environment. This means you can either install Vagrant, a way to manage virtual machines, or use department machines to work. 
+You will need to run and compile code for this class in a Linux-based environment. 
 
-There are a few options if you want to develop locally:
+Here are the options for development in this course:
 1. Virtual Machines (Vagrant) -- Note that as of right now, VirtualBox does not support virtualization for ARM processors, thus we recommend that you run your code on department machines. Please see the SSH section below.
-2. SSH
-3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the `README.md` found in the Weenix repository (or by requesting the TAs).
+2. Connecting to department machines -- Using SSH, FastX, etc. 
+3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the `README.md` found in the Weenix repository (or by asking the TAs).
 
-If you use any other setup, we will be unable to provide support in resolving issues.
+If you use any other setup, we may not be able to provide support in resolving any issues that you might come across.
 
 ## Virtual Machines (Vagrant)
-If you want to work on Weenix on your own machine and not have to create an ssh connection or depend on the department machines to run your code, we recommend using Vagrant. Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. *This setup does not work for those using ARM architecture*. 
+If you want to work on Weenix on your own machine and not have to create an ssh connection or depend on the department machines to run your code, we recommend using Vagrant. Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. *Because VirtualBox does not support virtualization for ARM processors, those who are using M1s and M2s will not be able to use this setup, please see see the section on working from department machines*. 
 
 To get this working:
-
-1. Clone your Weenix repository from GitHub Classroom onto your computer.
-2. Install an X server and an SSH client. 
+1. Install an X server and an SSH client. 
 * For Mac, this will be [XQuartz](https://www.xquartz.org/).
 * For Windows, this will be [PuTTY](https://www.putty.org/) and [MobaXTerm](https://mobaxterm.mobatek.net/).
+2. Clone your assignment repository from GitHub Classroom onto your computer and `cd` into the directory.
 3. Follow the instructions to [setup Vagrant here](https://docs.google.com/document/d/1smtXZF_3lgogzD4JJzcsmnHJaxJcw2w9UDjidpJNKRM/edit#heading=h.dgsllnq0w6fa)—provided from cs33.
 
 Please use the Vagrantfile in the assignment stencil or the one below, instead of the one provided in the guide. 
@@ -59,7 +58,7 @@ When you're done working, remember to `vagrant suspend` or `vagrant halt` from t
 
 The commands that you will mostly frequently use are the following: 
 * `vagrant up` will turn on your VM
-* `vagrant halt` will turn off your VM (you will have to run `vagrant up` in order to use your VM)
+* `vagrant halt` will shut down your VM (you will have to run `vagrant up` in order to use your VM)
 * `vagrant ssh` allows you to connect to your VM 
 * `vagrant status` allows you to check the status of your VM 
 * To see more commands for `vagrant`, please see the following [resource](https://developer.hashicorp.com/vagrant/docs/cli). 
@@ -79,8 +78,8 @@ As always, if you run into any questions or problems, please don’t hesitate to
 ### VSCode SSH
 One option is to use VSCode to connect to the department machines through `ssh`, more instructions of which can be found  at the bottom of this [page](https://cs.brown.edu/about/system/connecting/). Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the department machines and run Weenix there. (`./weenix -n`)** 
 
-If the guide above does not work you can attempt to edit the configuration file.
-Open the command palette by navigating to View > Command Palette and type Remote-SSH: Open Configuration File. Add the configuration below to the configuration file that exists in your home directory in the .ssh directory.
+If the guide above does not work you can attempt to edit the configuration file. 
+Open the command palette by navigating to View > Command Palette and type Remote-SSH: Open Configuration File. Add the configuration below to the configuration file that exists in the `~/.ssh` directory.
 ```
 Host BrownCS
   HostName fastx-cluster.cs.brown.edu
@@ -92,14 +91,14 @@ Host BrownCS
 Follow this [guide](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely on department machines via a graphical interface.
 
 ### SSH
-#### Mac
+#### Mac/Linux
 Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/osx/). You can develop locally, but you will have to `ssh` through a terminal window locally to run your code. You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. The `-Y` flag is case sensitive.
 
 #### Windows
 Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/windows/). We highly recommend you also setup pageant. If you are running Weenix, you will need to use the MobaXterm instructions on the guide in order to forward X windows. 
 
 ### Fuse/SSHFS (For Mac)
-Follow this [guide](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs) to mount the department filesystem locally so that you can edit you files. You will however still need to ssh into the department machines to run.
+Follow this [guide](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs) to mount the department filesystem, so that you can edit you files. You will however still need to ssh into the department machines to run.
 
 ## Frequently Asked Questions 
 
