@@ -52,11 +52,11 @@ end
 7. Run the vagrant VM by double clicking on the saved PuTTY vagrant session that was just created.
 8. Once you're SSH'd in, if you are not already in your shared Weenix directory. Use the command `cd /vagrant` to enter the shared directory. You can compile and run your code from here.
 
-When you're done working, remember to `vagrant suspend` or `vagrant halt` from the same place you ran `vagrant up`, otherwise it will continue running the VM in the background. 
+When you're done working, remember to run `vagrant suspend` or `vagrant halt` from the same place you ran `vagrant up`, otherwise your VM will continue running in the background. 
 
 ### Using the VM
 
-The commands that you will mostly frequently use are the following: 
+The commands that you will use most frequently are the following: 
 * `vagrant up` will turn on your VM
 * `vagrant halt` will shut down your VM (you will have to run `vagrant up` in order to use your VM)
 * `vagrant ssh` allows you to connect to your VM 
@@ -78,7 +78,7 @@ As always, if you run into any questions or problems, please don’t hesitate to
 ### VSCode SSH
 One option is to use VSCode to connect to the department machines through `ssh`, more instructions of which can be found  at the bottom of this [page](https://cs.brown.edu/about/system/connecting/). Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the department machines and run Weenix there. (`./weenix -n`)** 
 
-If the guide above does not work you can attempt to edit the configuration file. 
+If the guide above does not work, we would recommend editing your configuration file. 
 Open the command palette by navigating to View > Command Palette and type Remote-SSH: Open Configuration File. Add the configuration below to the configuration file that exists in the `~/.ssh` directory.
 ```
 Host BrownCS
@@ -92,13 +92,13 @@ Follow this [guide](https://cs.brown.edu/about/system/connecting/fastx/) to deve
 
 ### SSH
 #### Mac/Linux
-Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/osx/). You can develop locally, but you will have to `ssh` through a terminal window locally to run your code. You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. The `-Y` flag is case sensitive.
+Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/osx/). You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. The `-Y` flag is case sensitive.
 
 #### Windows
 Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/windows/). We highly recommend you also setup pageant. If you are running Weenix, you will need to use the MobaXterm instructions on the guide in order to forward X windows. 
 
 ### Fuse/SSHFS (For Mac)
-Follow this [guide](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs) to mount the department filesystem, so that you can edit you files. You will however still need to ssh into the department machines to run.
+Follow this [guide](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs) to mount the department filesystem, so that you can edit you files. You will however still need to ssh into the department machines to run your code.
 
 ## Frequently Asked Questions 
 
