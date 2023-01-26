@@ -21,7 +21,7 @@ You can now open the folder in your favorite text editor and start coding!
 You will be handing in using your Github repository through Gradescope. If this is your first time using Gradescope:
 * Please sign up using your Brown email [here](https://www.gradescope.com). 
 * In order to facilitate anonymous grading, we ask that you edit the Full Name field for your account into an anonymous string, feel free to use something like https://www.random.org/strings/ to generate a random string. 
-    * Please make sure the email contains your name so we can keep track of who you are and assign you a grade at the end of the semester! If you already have a Gradescope account with an anonymous name, but with an anonymous email, that is also fine, just make sure to indicate that in the Onboarding Form. 
+    * Please make sure the email contains your name so we can keep track of who you are and assign you a grade at the end of the semester! If you already have a Gradescope account with an anonymous name, but with an anonymous email, that is also fine, just make sure to indicate that in the [Onboarding Form](https://docs.google.com/forms/d/e/1FAIpQLSecW29mWaDWj0Cuq2krowDCndsN8iv6pJq2O3Z2RPBu9ZOfvA/viewform). 
 
 The entry code to the class (1670 and 2670) is **Y78XVV**. There are no Gradescope assignments for the projects in Weenix, as the process for grading Weenix is done separately. 
 
