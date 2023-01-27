@@ -123,7 +123,9 @@ ones listed first, more specialized ones later). Check out this helpful
 list of frequently used commands [here](files/gdb-refcard.pdf).
 
 We have also compiled the most frequently used commands here: 
-- `b [function name / filename:line number]`: Sets a breakpoint to stop execution at a specified line or function name. You can then step through execution using `s` and `n`. 
+- `r`: After running `gdb <executable>`, to run the program you use `r`.
+
+- `b [function name / filename:line number]`: Sets a breakpoint to stop execution at a specified line or function name. You can then step through execution using `s` and `n`. To resume program execution to the next breakpoint or to program termination, you can use `c`. 
 
 - `step` or `s`: Executes one line of code, if the line corresponds to a function call, it *steps* into the function call, as opposed to `n`:
 
