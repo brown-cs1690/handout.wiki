@@ -268,7 +268,7 @@ traces. If that happens, don't worry; it doesn't mean your code is
 broken. Also, since *uthreads* is built as a library, `gdb` won't find
 the symbols in it right away, so tell it to wait for the "future shared
 library to load". Note that gdb will not be able to differentiate between the 
-different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](). 
+different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](https://github.com/brown-cs1690/handout/wiki/Debugging#prerequisites). 
 
 <!--Here's a great little guide on how to use GDB to debug multi-threaded programs: [https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php](https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php)-->
 
