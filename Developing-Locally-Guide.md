@@ -9,7 +9,7 @@ Here are the options for development in this course:
 If you use any other setup, we may not be able to provide support in resolving any issues that you might come across.
 
 ## Virtual Machines (Vagrant)
-If you want to work on Weenix on your own machine and not have to create an ssh connection or depend on the department machines to run your code, we recommend using Vagrant. Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. *Because VirtualBox does not support virtualization for ARM processors, those who are using M1s and M2s will not be able to use this setup, please see see the section on working from department machines*. 
+If you want to work on Weenix on your own machine and not have to create an ssh connection or depend on the department machines to run your code, we recommend using Vagrant. Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. *Because VirtualBox does not support virtualization for ARM processors, those who are using M1s and M2s will not be able to use this setup, please see the section on working from department machines*. 
 
 To get this working:
 1. Install an X server and an SSH client. 
