@@ -155,7 +155,7 @@ After the uthreads have been initialized (via the call to `uthread_start`), all 
 
 The caller of `uthread_switch` sets the state of the current thread to what it should be after it yields its current-thread status. For example, in `uthread_mtx_lock`, if the mutex is already locked, the current thread sets its state to `UT_WAIT` and then calls `uthread_switch`, specifying in its first argument the address of the queue of threads waiting on this mutex. Thus `uthread_switch` will put the thread on the proper queue (and it's already marked as being in the `UT_WAIT` state) and switch to some other thread.
 
-Another example is `uthread_yield`. The caller (again, the current thread -- `ut_curthr`) sets its state to be `UT_RUNNABLE` (it was `UT_ON_CPU`, but it will yield the CPU to some other thread) and calls `uthread_switch`. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the `runq`.
+<!--Another example is `uthread_yield`. The caller (again, the current thread -- `ut_curthr`) sets its state to be `UT_RUNNABLE` (it was `UT_ON_CPU`, but it will yield the CPU to some other thread) and calls `uthread_switch`. This time the first argument is zero, but the second argument is one, since the thread is to be placed in the `runq`.-->
 
 When the current thread wishes to wakeup another, it calls `uthread_wake`. Its argument is the ID of the thread to be woken up. If that thread isn't in the `UT_WAIT` state, it does nothing, but if it is (the usual case), that thread is removed from the wait queue it is in, its state is set to `UT_RUNNABLE`, and it is moved to the `runq`.
 
@@ -165,8 +165,7 @@ In general, the *uthreads* assignment has been designed to behave like a
 system you are familiar with, *pthreads*. As such, it has functions to
 create, detach, and join threads. As with *pthreads*, if an undetached
 thread finishes executing, its cleanup should be deferred until a call
-to `uthread_join()` is made. Happily, since
-you are writing the scheduling mechanism, you know that a call to
+to `uthread_join()` is made. Happily, since you are writing the scheduling mechanism, you know that a call to
 `uthread_cond_wait()` will not return randomly (as it might with
 *pthreads*).
 
@@ -196,7 +195,7 @@ Swapping Contexts
 In *uthreads*, you will use `uthread_makecontext()` to create a machine
 context for a thread. When you want to change which thread is currently
 executing (i.e. in `uthread_switch`), you will need to call
-'getcontext() to save the context of the thread that has just called uthread_switch, and at some later point call `setcontext` to resume the context of the thread that is now to run. You might think of `getcontext` as saving its caller's registers, particularly including the stack pointer, and you might think of `setcontext` as restoring the registers of some thread that has recently saved them.
+`getcontext` to save the context of the thread that has just called `uthread_switch`, and at some later point call `setcontext` to resume the context of the thread that is now to run. You might think of `getcontext` as saving its caller's registers, particularly including the stack pointer, and you might think of `setcontext` as restoring the registers of some thread that has recently saved them.
 
 Note that when a thread is resumed via a call to `setcontext`, it resumes execution returning from its previous call to `getcontext`. We suggest using a local variable, declared `volatile int`, to help keep track of whether a thread has returned from `getcontext` immediately after calling it, or is it returning from it because of the `setcontext`. There is an example of this in the lecture slides.
 
@@ -238,9 +237,8 @@ Dealing with Dead Threads: The Reaper
 
 As discussed in lecture, the reaper thread is responsible for cleaning
 up the resources of unused threads. It is important to note that the
-reaper does not fully clean up non-detached threads which have finished
-but not yet been joined. Rather, it leaves that work for
-`uthread_join()`. We have given you a complete reaper as `reaper` in
+reaper does not clean up non-detached threads which have exited
+but not yet been joined. In other words, either `uthread_join` or `uthread_detach` must be called in order for those threads to be properly cleaned up. We have given you a complete reaper as `reaper` in
 `uthread.c`. You should look at it to understand what this means.
 
 Error Reporting
@@ -269,9 +267,10 @@ confused in multithreaded programs, and may have trouble printing stack
 traces. If that happens, don't worry; it doesn't mean your code is
 broken. Also, since *uthreads* is built as a library, `gdb` won't find
 the symbols in it right away, so tell it to wait for the "future shared
-library to load".
+library to load". Note that gdb will not be able to differentiate between the 
+different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](). 
 
-Here's a great little guide on how to use GDB to debug multi-threaded programs: [https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php](https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php)
+<!--Here's a great little guide on how to use GDB to debug multi-threaded programs: [https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php](https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php)-->
 
 Test Code
 ---------
