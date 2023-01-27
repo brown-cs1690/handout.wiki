@@ -122,6 +122,23 @@ tips, make sure you can use the following `gdb` features (most important
 ones listed first, more specialized ones later). Check out this helpful 
 list of frequently used commands [here](files/gdb-refcard.pdf).
 
+We have also compiled the most frequently used commands here: 
+- `b [function name / filename:line number]`: Sets a breakpoint to stop execution at a specified line or function name. You can then step through execution using `s` and `n`. 
+
+- `step` or `s`: Executes one line of code, if the line corresponds to a function call, it *steps* into the function call, as opposed to `n`:
+
+- `next` or `n`: Also executes a line of code, but will *skip over* any function calls. To see the execution happening, i.e. being able to see the src code, you can use 
+
+- `layout src`
+
+If you don't want to stop execution at a particular point in the program because you want to track down why your program is terminating prematurely (due to seg fault, assertion failure, etc.), a helpful command to use would be `bt`.
+
+- `bt`: Prints out the stack trace at a given execution point. You can switch into a particular stack frame using the frame command. 
+
+- `frame <stack id>` or `f <stack id>`: Switches into a particular stack frame, the `<stack id>` argument will be what is printed on the left side of the stack trace from `bt` in increasing order. 
+
+Once you have stopped execution at a point in time and want to examine the state more closely, you can print variables and addresses using `p <whatever you would like to print>`. 
+
 In order to run Weenix under gdb, you must use the following command: `./weenix -n -d gdb`. 
 
 -   Compiling with symbols.
