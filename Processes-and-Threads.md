@@ -1,6 +1,6 @@
 # Processes and Threads
 
-The soft deadline for Procs is Monday, February 13.
+The soft deadline for Procs is **Monday, February 13**. The deadline for attending a meeting with your mentor is **Monday, February 20th**.
 
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
