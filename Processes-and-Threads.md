@@ -143,15 +143,11 @@ Note that **spinlocks are necessary only for implementing SMP (symmetric multipr
 For example if you are returning an invalid argument error (EINVAL) please return -EINVAL.
 
 ## 3.8 Testing
-It is your responsibility to think of boundary conditions which could potentially cause problems in your kernel. Testing is an important part of software
-development, and if you cannot demonstrate that your kernel works properly, we will assume that it does not.
+It is your responsibility to think of boundary conditions which could potentially cause problems in your kernel. Testing is an important part of software development, and if you cannot demonstrate that your kernel works properly, we will assume that it does not.
 
-We provide a separate file `kernel/test/proctest.c` where tests for Procs can be written. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`).
+We provide a separate file `kernel/test/proctest.c` where one test has already been set up and written for you. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`). For lack of a better location, you should run all your test code from the init process’s main function (`initproc_run()` in `kernel/main/kmain.c`). In this case, this would mean calling `proctest_main()` in `initproc_run()`.
 
-For lack of a better location, you should run all your test code from the init process’s main function (`initproc_run()` in `kernel/main/kmain.c`). I.e. call `procstest_main()` in `initproc_run()`.
-
-To be in the best shape possible before moving on, you should be able to test all of the following situations.
-
+To be in the best shape possible before moving on, you should be able to test all of the following situations:
 * Run several threads and processes concurrently. Devise a way to show
 that multiple threads are running and that they are working properly.
 * Demonstrate that threads and processes exit cleanly.
@@ -160,13 +156,12 @@ that multiple threads are running and that they are working properly.
 all threads to terminate normally. 
     * Note that if `proc_kill_all()` is called by the init process, the init process will terminate and therefore the kernel will exit, and so any testing after the call to `proc_kill_all()` will not run. To test `proc_kill_all()` without causing the kernel to exit, call `proc_kill_all()` from some process other than the init process. In that case, all processes EXCEPT the init process should be terminated, so the init process can go on to run subsequent tests.
 * Demonstrate that the synchronization primitives work (even though you don't implement these, they make use of thread scheduling)
-* Create several child processes and force them to terminate out of order,
-making sure they are cleaned up properly.
+* Create several child processes and force them to terminate out of order, making sure they are cleaned up properly.
 * Cancellation. You can have test threads check their `kt_cancelled` field directly to test if this is working.
 
 Keep in mind that this is not an exhaustive list, but you should certainly be able to demonstrate each of these tests passing by the end of this assignment.
 
-When running your tests in weenix, if you have any outputs from the debugging print statements, they should print out. After all the tests are executed, weenix should return to its sleeping state.
+When running your tests in Weenix, if you have any outputs from the debugging print statements, those should be printed. After all the tests are executed, Weenix should remain sleeping forever—this will change in the next project, Drivers.
 
 ## 3.9 Frequently Asked Questions
 
