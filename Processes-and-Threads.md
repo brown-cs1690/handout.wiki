@@ -143,15 +143,14 @@ Note that **spinlocks are necessary only for implementing SMP (symmetric multipr
 For example if you are returning an invalid argument error (EINVAL) please return -EINVAL.
 
 ## 3.8 Testing
-It is your responsibility to think of boundary conditions which could potentially
-cause problems in your kernel. Testing is an important part of software
-development, and if you cannot demonstrate that your kernel works properly,
-we will assume that it does not.
+It is your responsibility to think of boundary conditions which could potentially cause problems in your kernel. Testing is an important part of software
+development, and if you cannot demonstrate that your kernel works properly, we will assume that it does not.
 
-For lack of a better location, you should run all your test code from the init process’s
-main function (`initproc_run()` in `kernel/main/kmain.c`), although you can add a new file to
-hold your tests (See 3.8.1 below). To be in the best shape possible before moving on, you should
-be able to test all of the following situations.
+We provide a separate file `kernel/test/proctest.c` where tests for Procs can be written. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`).
+
+For lack of a better location, you should run all your test code from the init process’s main function (`initproc_run()` in `kernel/main/kmain.c`). I.e. call `procstest_main()` in `initproc_run()`.
+
+To be in the best shape possible before moving on, you should be able to test all of the following situations.
 
 * Run several threads and processes concurrently. Devise a way to show
 that multiple threads are running and that they are working properly.
@@ -165,34 +164,7 @@ all threads to terminate normally.
 making sure they are cleaned up properly.
 * Cancellation. You can have test threads check their `kt_cancelled` field directly to test if this is working.
 
-Keep in mind that this is not an exhaustive list, but you should certainly
-be able to demonstrate each of these tests passing by the end of this assignment.
-
-### 3.8.1 Setting Up A Test File
-
-If you'd prefer to write tests for Procs in a separate file (and not directly in `initproc_run()`), you can create a new file in `kernel/test/` that mirrors the structure of `s5fstest.c` (which contains tests for Weenix's filesystem):
-```c
-#include "errno.h"
-#include "globals.h"
-
-#include "test/usertest.h"
-
-#include "util/debug.h"
-#include "util/printf.h"
-#include "util/string.h"
-
-long procstest_main(void)
-{
-    dbg(DBG_TEST, "\nStarting Procs tests\n");
-    test_init();
-
-    // ... Your tests here ...
-
-    test_fini();
-    return 0;
-}
-```
-You can then make a `.h` file which declares `procstest_main()`, and `#include` that in `kmain.c` so you can call into your test code from `initproc_run()`. You can use `test_assert()` to make assertions in your tests (see definition in `kernel/include/test/usertest.h`).
+Keep in mind that this is not an exhaustive list, but you should certainly be able to demonstrate each of these tests passing by the end of this assignment.
 
 When running your tests in weenix, if you have any outputs from the debugging print statements, they should print out. After all the tests are executed, weenix should return to its sleeping state.
 
