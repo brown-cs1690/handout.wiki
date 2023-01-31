@@ -87,16 +87,15 @@ Here is a diagram of the lifecycle of a process and thread:
 ![image of lifecyle process and thread diagram ](./files/lifecycleProcs.png)
 
 As a side note, you will be using linked lists extensively throughout Weenix.
-By this point, you may have looked at the code and seen that some data structures contain list objects or link objects. We provide you with a circular doubly linked list implementation where the links are stored inside of the objects that
-are in the list (hence the link fields inside the objects). Most of this list implementation is provided as a set of inline functions which can be found in the `kernel/util/list.c` and a set of macros in `kernel/include/util/list.h`. There is also a `list.py` file, which allows you to print and inspect the lists in gdb, which will be very useful for debugging.
+By this point, you may have looked at the code and seen that some data structures contain list objects or link objects. We provide you with a circular, doubly linked list implementation where the links are stored inside of the objects that
+are in the list (hence the link fields inside the objects). Most of this list implementation is provided as a set of inline functions which can be found in the `kernel/util/list.c` and a set of macros in `kernel/include/util/list.h`. 
 
 The trickiest parts of this segment are `do_waitpid()` and `proc_kill_all()`,
-not because they are conceptually difficult, but because it is very easy to accidentally introduce bugs that you will discover much later. As such, you should
-test the edge cases of these functions early and often throughout the development of your operating system.
+not because they are conceptually difficult, but because it is very easy to accidentally introduce bugs that you will discover much later. As such, you should test the edge cases of these functions early and often throughout the development of your operating system.
 
-* `do_waitpid()`: The purpose of `do_waitpid()` is that it blocks the current process that is calling `do_waitpid()` and waits for one of its child processes or a specified child process to execute. The child process will then be destroyed after it has finished executing and the child status will be returned optionally.
+* `do_waitpid()`: It will block the current process that and the current process will wait for one of its child processes or a specified child process to finish executing. Once a child process has finished executing, its parent process will be notified and eventually the child process will be destroyed and cleaned up, with the child status will be returned optionally.
 
-* `proc_kill_all()`: In `proc_kill_all()`, the goal is to kill all the processes that are not the current process or the initial process. This occurs by iterating through the list of processes `proc_list` and calling `proc_kill` on all the processes that are not the current process or initial process.
+* `proc_kill_all()`: In `proc_kill_all()`, the goal is to "kill" all the processes that are not the current process or the initial process. Each process's thread is marked as cancelled. Eventually, when the thread runs again and realizes that it has been cancelled, it will then exit. 
 
 ## 3.5 Scheduler
 Once you have created processes and threads, you will need a way to run these
@@ -138,9 +137,7 @@ Note that **spinlocks are necessary only for implementing SMP (symmetric multipr
 
 ## 3.7 Handling Errors
 
- All Weenix system calls (and other functions) return NEGATIVE error codes so this means that when you are handling errors please make sure to return a negative value.
-
-For example if you are returning an invalid argument error (EINVAL) please return -EINVAL.
+All Weenix system calls, as well as the underlying routines called within system calls, will return NEGATIVE error codes. For example if you are returning an invalid argument error `EINVAL`, make sure that you return `-EINVAL`. (Even though what will eventually be presented to users will be that the current thread's errno is set to the appropriate errno value and -1 is returned from the system calls.)
 
 ## 3.8 Testing
 It is your responsibility to think of boundary conditions which could potentially cause problems in your kernel. Testing is an important part of software development, and if you cannot demonstrate that your kernel works properly, we will assume that it does not.
