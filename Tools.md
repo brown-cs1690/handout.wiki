@@ -36,6 +36,8 @@ target which will automatically update the `cscope` index every time you
 recompile (or you can also re-run it manually), so you just need to set
 up your editor to use the generated index file.
 
+To learn how to use Cscope, we recommend reading [this (short) guide](http://cscope.sourceforge.net/large_projects.html). There are also (even shorter) guides on how to use Cscope in [Vim](http://cscope.sourceforge.net/cscope_vim_tutorial.html), [Emacs](https://techtooltip.wordpress.com/2012/01/06/how-to-integrate-emacs-cscope-to-browse-linux-kernel-source-code/), and [Sublime Text](http://tobepragmatic.blogspot.com/2013/07/know-your-tools-cscope-plugin-for.html).
+
 Debugging with `gdb`
 --------------------
 If you have never used a debugger before, we highly recommend you learn
