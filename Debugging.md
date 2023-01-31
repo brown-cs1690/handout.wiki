@@ -207,7 +207,7 @@ current thread has made, and the latter checks the the current number of ref cou
 made by the thread is `x + delta`. You can use these at the start and end of functions
 to assert that ref counts are changing in the way that you expect them to.
 
-### Using the Weenix `gdb` Scripts
+<!--### Using the Weenix `gdb` Scripts
 
 Because Weenix has been debugged using `gdb` for some time, there are a
 few Python scripts which run as custom commands inside the debugger
@@ -234,7 +234,7 @@ are a few of the highlights.
 
 Note that these require a certain version of the Python language and
 `gdb` to run; an error will be printed at the beginning of your `gdb`
-sessions if your versions are not compatible.
+sessions if your versions are not compatible.-->
 
 ### Disassembling a Program
 
