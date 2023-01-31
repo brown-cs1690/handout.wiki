@@ -4,7 +4,7 @@ You will need to run and compile code for this class in a Linux-based environmen
 Here are the options for development in this course:
 1. Virtual Machines (Vagrant) -- Note that as of right now, VirtualBox does not support virtualization for ARM processors, thus we recommend that you run your code on department machines. Please see the section on connecting to department machines below.
 2. Connecting to department machines -- Using SSH, FastX, etc. 
-3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. More information can be found in the `README.md` found in the Weenix repository (or by asking the TAs).
+3. Natively -- if you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. Run the following command to do so `sudo apt-get install python2.7 python-minimal cscope nasm make build-essential grub2-common qemu xorriso genisoimage xterm gdb -y`
 
 If you use any other setup, we may not be able to provide support in resolving any issues that you might come across.
 
