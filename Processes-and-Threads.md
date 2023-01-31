@@ -84,7 +84,7 @@ using this method; they are dealt with separately.
 
 Here is a diagram of the life cycle of threads/processes in Weenix: 
 ![Initial process creation](./figures/initproc.jpeg)
-![Life cycle of a thread and process](./figures/life_cyle_thread.jpeg)
+![Life cycle of a thread and process](./figures/life_cycle_process.jpeg)
 
 As a side note, you will be using linked lists extensively throughout Weenix.
 By this point, you may have looked at the code and seen that some data structures contain list objects or link objects. We provide you with a circular, doubly linked list implementation where the links are stored inside of the objects that
