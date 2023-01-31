@@ -80,7 +80,7 @@ Below is what to add to `initproc_run()` (`#include "test/kshell/kshell.h"` at t
     }
 #endif
 
-/* Run kshell commands until user exits */
+/* Run kshell commands until each kshell process exits */
 while (do_waitpid(-1, &status, 0) != -ECHILD)
         ;
 ```
