@@ -23,7 +23,7 @@ Here's a quick introduction to the code structure of this assignment:
 
 ## 4.2 Object-Oriented C
 
-As you look through the struct definitions of the different devices in the header files, you should notice that the structs for more specific types of devices (e.g. ttys and disks, referred to as the sub-struct from here on) contain the structures for the generic devices (e.g. block and character devices, referred to as the superstruct) as fields. These are not pointers; they occupy memory that is part of the sub-struct. This way, we can use memory offsets to cast both from substruct to super-struct, and vice versa. So, given a pointer to the struct of a char device which you know is a terminal device, just subtract the size of the rest of the terminal device struct and you have a pointer to the beginning of the terminal device struct. There is a macro provided for the purpose of doing these pointer conversions called `CONTAINER_OF`. In many cases, a more specific macro is defined using `CONTAINER_OF` which converts from a super-struct to a specific sub-struct (for an example, see `bd_to_tty` in `drivers/tty/tty.c`).
+As you look through the struct definitions of the different devices in the header files, you should notice that the structs for more specific types of devices (e.g. ttys and disks, referred to as the sub-struct from here on) contain the structures for the generic devices (e.g. block and character devices, referred to as the superstruct) as fields. These are not pointers; they occupy memory that is part of the sub-struct. This way, we can use memory offsets to get a pointer from substruct to super-struct, and vice versa. So, given a pointer to the struct of a char device which you know is a terminal device, just subtract the size of the rest of the terminal device struct and you have a pointer to the beginning of the terminal device struct. There is a macro provided for the purpose of doing these pointer conversions called `CONTAINER_OF`. In many cases, a more specific macro is defined using `CONTAINER_OF` which converts from a super-struct to a specific sub-struct (for an example, see `bd_to_tty` in `drivers/tty/tty.c`).
 
 You should also notice that one of the fields in the device structs is a pointer to a struct containing only function pointers. The generic device types (e.g. block and character devices) each specify that they expect certain operations to be available (e.g. `read()` and `write()`). This function pointer struct contains pointers to the functions which implement the expected operations so that we can perform the correct type of operation without actually knowing what type of device struct we are working with. The definitions of these function pointer structs are in the C source files of their respective types. Essentially, we are manually implementing a simple virtual function table (which is how C++ implements polymorphism).
 
@@ -52,13 +52,13 @@ You will also be writing two memory devices, a data sink and source. These will 
 
 ## 4.6 Testing
 
-As always, it is important to stress test your terminal code.
+As always, it is important to stress test your terminal code. We have provided a testing file, `test/driverstest.c`, where we have written one test for you. We recommend that you test the following cases (note that this is not an exhaustive list): 
 
-* Test out different scenarios for your line discipline code: typing a character, deleting a character, filling the buffer 
-* Have two threads read from the same terminal, which will cause each thread to read every other line. If you’re not sure why this is, ask.
+* Test out different scenarios for your line discipline code: typing a character, deleting a character, filling the buffer, typing special characters (`ETX`, `EOT`, etc.)
 * Make sure that, if the internal terminal buffer is full, Weenix cleanly discards any excess data that comes in.
-* Ensure that you can have two threads writing to the same terminal.
-* Make sure that you can have multiple threads reading, writing, and verifying data from multiple disk blocks.
+* Have two threads read from the same terminal, which will cause each thread to read every other line. If you’re not sure why this is, ask. To get the character device that corresponds to the tty (that thread is reading from), using `chardev_lookup`, after which you can use the character device's `cd_ops` for reading. 
+* Ensure that you can have two threads writing to the same terminal. 
+* Make sure that you can have multiple threads reading, writing, and verifying data from multiple disk blocks. To test your disk code, you will need to use `blockdev_lookup`, with the argument `blockdev_lookup(MKDEVID(DISK_MAJOR, 0))`. 
 * Think of ways that you can write to a disk and display the data stored there.
 * Note that Weenix does not currently support Caps Lock.
 
@@ -91,3 +91,4 @@ The code above will spawn three kshell terminals, to toggle between them, you ca
 kshell_add_command("test1", test1, "tests something...");  
 kshell_add_command("test2", test2, "tests something else...");
 ```
+The commands that you write should be added to `commands.c`. 
