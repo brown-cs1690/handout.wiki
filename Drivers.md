@@ -58,8 +58,7 @@ As always, it is important to stress test your terminal code. We have provided a
 * Make sure that, if the internal terminal buffer is full, Weenix cleanly discards any excess data that comes in.
 * Have two threads read from the same terminal, which will cause each thread to read every other line. If you’re not sure why this is, ask. To get the character device that corresponds to the tty (that thread is reading from), using `chardev_lookup`, after which you can use the character device's `cd_ops` for reading. 
 * Ensure that you can have two threads writing to the same terminal. 
-* Make sure that you can have multiple threads reading, writing, and verifying data from multiple disk blocks. To test your disk code, you will need to use `blockdev_lookup`, with the argument `MKDEVID(DISK_MAJOR, 0)`. 
-* Think of ways that you can write to a disk and display the data stored there.
+* Make sure that you can have multiple threads reading, writing, and verifying data from multiple disk blocks. To test your disk code, you will need to use `blockdev_lookup`, with the argument `MKDEVID(DISK_MAJOR, 0)`. Think of ways that you can write to a disk and display the data stored there.
 * Note that Weenix does not currently support Caps Lock.
 
 It is very important that you get this code working flawlessly, since it can be a constant source of headaches later on if you don’t. Note that the disk driver only works with page-aligned data, so you should use `page_alloc()` to allocate the memory used in your test cases, not `kmalloc()`.
