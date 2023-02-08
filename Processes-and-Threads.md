@@ -36,17 +36,9 @@ directly. Refer to `kernel/include/mm/slab.h` for the slab allocation and freein
 ## 3.3 Boot Sequence
 Most of the boot sequence is handled by the support code. The last thing the
 boot loader does is execute the function `kmain()`, which initializes the support
-subsystems and then calls `initproc_start()`.
-At this point, we are running in the idle process (PID 0), which is created with the call to `proc_idleproc_init()` right before `kmain()` is executed. We are still in the boot sequence here, which means that we do not
-have a thread context in which to properly execute anything (note that `curthr` is set to `NULL` in `proc_idleproc_init()`). We cannot block, and we cannot execute user code. The idle process is a special process that is core-specific - this means that it won't be on the list of processes and is only used in `core_switch()` when switching the current (non-idle) thread/process (remember that each Weenix process only ever has 1 thread) to another non-idle thread/process. Feel free to take a look at `core_switch()` in `kernel/proc/sched.c` to understand this better. 
+subsystems (slab allocators, devices, etc.) and a process called the idle process (PID 0). Once the idle process has been initialized, the current process becomes the idle process. We are still in the boot sequence here, which means that we do not have a thread context in which to properly execute anything (note that `curthr` is set to `NULL` in `proc_idleproc_init()`). We cannot block, and we cannot execute user code. The idle process is a special process that is core-specific — this means that it won't be on the list of processes and is only used in `core_switch()` when switching the current (non-idle) thread/process (remember that each Weenix process only ever has 1 thread) to another non-idle thread/process. Feel free to take a look at `core_switch()` in `kernel/proc/sched.c` to understand this better. 
 
-The goal of `initproc_start()` is to set up the first kernel
-thread and process, which together are called the init process, and execute its
-main routine, `initproc_run()`. This should be a piece of cake once you have implemented threads and the scheduler.
-The init process performs further initialization in `initproc_run()`, which is also where you should invoke your test code for this project. When your
-operating system is nearly complete, it will execute a binary program in user
-mode, but for now, be content to put together your own testing system for
-threads and processes in kernel mode.
+At the end of `kmain()`, `initproc_start()` is called, which creates the first kernel thread and  process (PID 0), schedules it on the kernel's run queue, and switches contexts, so that this initial process can run. The main routine that the initial process executes is called `initproc_run` — right now, it performs some initialization (which will become more relevant in later projects) and returns. This is where you will invoke your test code for this project. In the future, when your operating system is nearly complete, it will execute a binary program in user mode, but for now, be content to put together your own testing system for threads and processes in kernel mode.
 
 ## 3.4 Processes and Threads
 
