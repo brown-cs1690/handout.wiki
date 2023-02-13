@@ -23,7 +23,7 @@ It would be a great idea to ensure that you've caught as many bugs as possible i
 
 The soft deadline is **Friday, March 17th**.
 
-#<!--## Additional Documentation
+<!--## Additional Documentation
 For additional wiki information, see the document [here](https://docs.google.com/document/d/124c8zQGgAC_pYuxHuaxO4oeDxb1vVynHZlaUGMKOt7U/edit?usp=sharing). **TODO: permissions?**
 
 See the FAQ on [Edstem]() **TODO: add this when created**.-->
