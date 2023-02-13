@@ -10,14 +10,14 @@ implementing a library with an M-to-N (M uthreads multiplexed on N
 threads. Having completed this assignment, your threading library will
 support user-level threads running *in parallel* on many processors!
 
-Another way of thinking about mthreads is that it's as if one were implementing threads in the kernel, in a system with multiple processors. Since we're doing all this as user code, we represent processors as posix threads (pthreads) and implement spin locks as posix mutexes. We represent interrupts using signals -- masking interrupts then becomes masking signals.
+Another way of thinking about mthreads is that it's as if one were implementing threads in the kernel, in a system with multiple processors. Since we're doing all this as user code, we represent processors as POSIX threads (pthreads) and implement spin locks as POSIX mutexes. We represent interrupts using signals -- masking interrupts then becomes masking signals.
 
 
 Download the stencil here.
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
-Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Vagrant Guide|Vagrant-Guide]] for more details. Note that the Mthreads stencil already has a Vagrantfile. 
+Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Developing Locally Guide]] for more details. Note that the Mthreads stencil already has a Vagrantfile, though you can use the same VM that you did for Uthreads. 
 
 This project is due on **March 3rd at 11:59 PM ET**. 
 
@@ -76,11 +76,10 @@ LWPs contending for access.
 **You only need to worry about modifying functions with TODOs**. Each of
 these also contains a call to our `NOT_YET_IMPLEMENTED` macro. To see a
 list of all the functions you have yet to modify/implement, run
-`make nyi` in the project working directory.
+`make nyi` in the project directory.
 
 The majority the work in the assignment will go into implementing
-`uthread_switch`, which should be significantly different from the one
-you implemented in *uthreads*, and `lwp_switch`, which is where LWPs
+`uthread_switch` and `lwp_switch`, which is the routine where LWPs
 execute independent of any `uthread` context, waiting for a runnable
 `uthread` to become available. Here's a list of functions you'll need to
 touch while working on this assignment:
@@ -134,11 +133,11 @@ the system works as a whole.
 The first thing that any executable that uses your threads package
 should call is `uthread_start`. This should be called exactly once and
 is responsible for setting up global data structures such as the
-`uthreads` array (as it did in *uthreads*). Note that it, in turn,
+`uthreads` array (as it did in *uthreads*). <!--Note that it, in turn,
 calls the function to be executed by the first user thread of the
-program.
+program.-->
 
-The major differences between the setup done by `uthread_start` lie in `create_first_thr`. This
+At the end of `uthread_start`, `create_first_thr` is called. This
 function is not only responsible for setting up the main thread and the reaper
 thread, and placing them both on the run queue. It is also responsible for 
 setting up all the LWPs, by calling `uthread_start_lwp`.
@@ -164,7 +163,7 @@ assignment. This type of storage is known as thread-local storage (TLS). GCC imp
 POSIX threads (which you use as your LWPs; not for your uthreads. Note that TLS is not async-signal safe. This means that if a signal handler can access a TLS item, you must make sure that
 when threads access the item, signals are masked.
 
-The implications of this are really important and somewhat subtle. As in uthreads, time slicing is implemented using the SIGVTALRM signal, whose signal handler calls uthread_yield. Thus, effectively, the thread being yielded to is in the signal handler. In particular, it could happen (somewhat unlikely but possible) that a user thread is interrupted while accessing a TLS variable, whose value is computed while the user thread is running on one LWP, but the value is used when it's running on another. This can cause problems that are very difficult to identify and debug. To avoid this, make sure that VTALRM signals are masked while a TLS variable is being accessed and used.
+The implications of this are really important and somewhat subtle. As in uthreads, time slicing is implemented using the SIGVTALRM signal, whose signal handler calls `uthread_yield`. Thus, effectively, the thread being yielded to is in the signal handler. In particular, it could happen (somewhat unlikely, but possible) that a user thread is interrupted while accessing a TLS variable, whose value is computed while the user thread is running on one LWP, but the value is used when it's running on another. This can cause problems that are very difficult to identify and debug. To avoid this, make sure that `VTALRM` signals are masked while a TLS variable is being accessed and used.
 
 Each LWP can refer to its own context *in
 addition to* the context of the `uthread` that it is currently running.
@@ -226,8 +225,7 @@ thread has switched away from its context and is no longer calling
 functions on that context's stack. For this reason, before the reaper
 calls `uthread_destroy`, it must first attempt to lock the exited
 thread's *ut\_pmut* mutex to be sure that it is no longer using its
-context. It is up to you to implement your `uthread` API so that the
-reaper can safely do its job.
+context. 
 
 Compiling and Testing
 =====================
@@ -246,7 +244,7 @@ confused in multithreaded programs, and may have trouble printing stack
 traces. If that happens, don't worry; it doesn't mean your code is
 broken. Also, since *uthreads* is built as a library, `gdb` won't find
 the symbols in it right away, so tell it to wait for the "future shared
-library to load".
+library to load". See the [[Debugging Guide | Debugging]] for commands to use in gdb when debugging multithreaded programs.
 
 Test Code
 ---------
@@ -270,14 +268,13 @@ state of the system whenever you enter a function. Thinking about what a
 "sane state" means should lead to a greater understanding of what is
 happening at any given time and what could go wrong. 
 
-A final warning: `printf()` is NOT thread-safe. If you are going to write a program 
-to test your *uthreads*, consider using a combination of `sprintf()` and `write()` like 
-is done in the test program the TAs provide for you. 
+<!--A final warning: `printf()` is NOT thread-safe. If you are going to write a program 
+to test your *mthreads*, consider using a combination of `sprintf()` and `write()` like 
+is done in the test program the TAs provide for you.--> 
 
 Handing In
 ==========
 
 To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. 
 Remember to include a README that briefly describes any important design decisions you made and mentions known bugs!
-You can use the `cs1670_reformat` script (`./cs1670_reformat *.c *.h`) to improve the format of your code, but you will not be graded 
-on whether or not you have run the script.
+You can use the `cs1670_reformat` script (`./cs1670_reformat *.c *.h`) to improve the format of your code, but you will not be graded on whether or not you have run the script.
