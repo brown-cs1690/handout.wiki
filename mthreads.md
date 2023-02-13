@@ -82,7 +82,7 @@ The majority the work in the assignment will go into implementing
 `uthread_switch` and `lwp_switch`, which is the routine where LWPs
 execute independent of any `uthread` context, waiting for a runnable
 `uthread` to become available. Here's a list of functions you'll need to
-touch while working on this assignment:
+implement / modify while working on this assignment:
 
 ```c
 // uthread.c
