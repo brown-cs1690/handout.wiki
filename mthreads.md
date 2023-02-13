@@ -244,7 +244,7 @@ confused in multithreaded programs, and may have trouble printing stack
 traces. If that happens, don't worry; it doesn't mean your code is
 broken. Also, since *uthreads* is built as a library, `gdb` won't find
 the symbols in it right away, so tell it to wait for the "future shared
-library to load". See the [[Debugging Guide | Debugging]] for commands to use in gdb when debugging multithreaded programs.
+library to load". See the [Debugging Guide](https://github.com/brown-cs1690/handout/wiki/Debugging#debugging-multiple-threads) for a list of commands to use in gdb when debugging multithreaded programs.
 
 Test Code
 ---------
