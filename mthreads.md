@@ -10,7 +10,7 @@ implementing a library with an M-to-N (M uthreads multiplexed on N
 threads. Having completed this assignment, your threading library will
 support user-level threads running *in parallel* on many processors!
 
-Another way of thinking about mthreads is that it's as if one were implementing threads in the kernel, in a system with multiple processors. Since we're doing all this as user code, we represent processors as POSIX threads (pthreads) and implement spin locks as POSIX mutexes. We represent interrupts using signals -- masking interrupts then becomes masking signals.
+Another way of thinking about mthreads is that it's as if one were implementing threads in the kernel, in a system with multiple processors. Since we're doing all this as user code, we represent processors as POSIX threads (pthreads) and implement spin locks as POSIX mutexes. We represent interrupts using signals — masking interrupts then becomes masking signals.
 
 
 Download the stencil here.
