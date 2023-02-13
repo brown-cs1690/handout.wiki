@@ -174,13 +174,14 @@ debugging multithreaded programs. Debugging in the presence of multiple
 threads is usually the same as debugging single-threaded programs, but
 the place where it differs is in cases like deadlock. If you are
 debugging a program in gdb and it deadlocks, you can hit `Ctrl-C` to
-pause the program. Then, you can inspect the stack trace as usual. If
-you need to check the other threads (perhaps the first one you were
-given wasn’t the one in a deadlock, or maybe you want to see what other
-threads are contributing to the deadlock) you can see a list of threads
-using “`info threads`” and can switch to thread `N` by typing
-`thread N` (substitute the real thread number for `N` in that
-command).
+pause the program. Then, you can inspect the stack trace using `bt` as usual. If you need to check the other threads (perhaps the first one you were given wasn’t the one in a deadlock, or maybe you want to see what other
+threads are contributing to the deadlock) you can see a list of the currently running threads
+using 
+- `info threads`: on the left side, gdb will assign each thread an ID that you can use with
+
+- `thread [thread ID]`: where [thread ID] is the ID specified by gdb. This allows you to switch into the thread's context. And you can print out the stack trace of that particular thread. If you would like to print out a stack trace for all the threads you can use the command 
+
+- `thread apply all bt`: which produces a backtrace for all the threads in the program. 
 
 Another note about multiple threads (particularly if you might be
 canceling them) is that you must be careful what calls you make during
