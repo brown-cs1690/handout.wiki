@@ -4,9 +4,9 @@
 
 ### Logistics for 1670 Students
 
-Accept the assignment here **TODO: update this**! The project is due **Wednesday March 22nd**.
+Accept the assignment here! The project is due **Wednesday March 22nd**.
 
-The stencil for this assignment is a partially completed version of Weenix. This code contains the completed PROCS and DRIVERS projects (in assembly file form). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
+The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects (in assembly file form). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
 
 **Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you also will not see the panic mentioned in the guide as processes and threads have already been implemented for you.
 
@@ -19,14 +19,14 @@ To run Weenix:
 ### Logistics for 1690 Students:
 Turn on the `VFS` project in your `Config.mk` file and make clean your project before you make any changes.
 
-It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your Procs code for stuff you need to do in this project!
+It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your Procs code as part of what you need to do in this project!
 
 The soft deadline is **Friday, March 17th**.
 
-### Additional Documentation
+#<!--## Additional Documentation
 For additional wiki information, see the document [here](https://docs.google.com/document/d/124c8zQGgAC_pYuxHuaxO4oeDxb1vVynHZlaUGMKOt7U/edit?usp=sharing). **TODO: permissions?**
 
-See the FAQ on [Edstem]() **TODO: add this when created**. 
+See the FAQ on [Edstem]() **TODO: add this when created**.-->
 
 ## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
