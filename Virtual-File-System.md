@@ -24,9 +24,9 @@ It would be a great idea to ensure that you've caught as many bugs as possible i
 The soft deadline is **Friday, March 17th**.
 
 <!--## Additional Documentation
-For additional wiki information, see the document [here](https://docs.google.com/document/d/124c8zQGgAC_pYuxHuaxO4oeDxb1vVynHZlaUGMKOt7U/edit?usp=sharing). **TODO: permissions?**
+For additional wiki information, see the document [[Files and Memory]].
 
-See the FAQ on [Edstem](https://edstem.org/us/courses/36329/discussion/2674427) **TODO: add this when created**.-->
+See the FAQ on [Edstem](https://edstem.org/us/courses/36329/discussion/2674427)
 
 ## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
