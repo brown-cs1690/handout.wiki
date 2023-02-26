@@ -21,12 +21,12 @@ Turn on the `VFS` project in your `Config.mk` file and make clean your project b
 
 It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your Procs code as part of what you need to do in this project!
 
-The soft deadline is **Friday, March 17th**.
+The soft deadline is **Friday, March 17th**. The deadline for attending a meeting with your mentor is **Friday, March 24th**.
 
 <!--## Additional Documentation
-For additional wiki information, see the document [[Files and Memory]].
+For additional wiki information, see the document [here](https://docs.google.com/document/d/124c8zQGgAC_pYuxHuaxO4oeDxb1vVynHZlaUGMKOt7U/edit?usp=sharing). **TODO: permissions?**
 
-See the FAQ on [Edstem](https://edstem.org/us/courses/36329/discussion/2674427)
+See the FAQ on [Edstem]() **TODO: add this when created**.-->
 
 ## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
@@ -63,13 +63,13 @@ For every new pointer to a `vnode_t` or a `file_t`, it may be necessary to incre
 >**You may assume that processes properly manage reference counts when exiting.**
 
 #### For 1690 Students:
-> You have have to add to your old **procs** code in order to properly manage reference counts.
+> You have have to add to your **procs** code in order to properly manage reference counts.
 
 Keeping reference counts correct is one of the toughest parts of the virtual file system. In order to make sure it is being done correctly, some sanity checking is done at shutdown time to make sure that all reference counts make sense. If they do not, the kernel will panic, alerting you to bugs in your file system. Below we discuss a few complications with this system.
 
 ### Mounting
 Before a file can be accessed, the file system containing the file must be “mounted” (a scary-sounding term for setting a couple of pointers). In standard UNIX, a superuser can use the system call `mount()` to do this. In your Weenix there is only one file system, and it will be mounted internally at bootstrap time.
-The virtual file system is initialized by a call to `vfs_init()` by the idle process. This in turn calls `mountproc()` to mount the file system of type `VFS_ROOTFS_TYPE`. In this project, you will be using `ramfs`, which is an in-memory file system that provides all of the operations of a S5FS except those that deal with pages (also, `ramfs` files are limited to a single page in size).
+The virtual file system is initialized by a call to `vfs_init()` by the idle process. This in turn calls `mountproc()` to mount the file system of type `VFS_ROOTFS_TYPE`. In this project, you will be using `ramfs`, which is an in-memory file system that provides all of the operations of a S5FS except those that deal with pages (also, `ramfs` files are limited to a single page in size, i.e. 4096 bytes).
 The mounted file system is represented by a `fs_t` structure that is dynamically allocated at mount time.
 Note that you do not have to handle mounting a file system on top of an existing file system, or deal with mount point issues, but you may implement it for fun if you so desire, see the additional features page in the Wiki.
 
@@ -82,12 +82,12 @@ It is important to note that the `vn_mtpt` pointer in `fs_t` does increment the 
 ### Processes Overview
 As the name suggests, the Procs part of Weenix adds the capability for processes, threads, and synchronization primitives. Weenix is run on only one processor and each process has a single kernel thread. 
 
-During boot, the last thing that happens is the execution of `kmain()` which eventually calls `initproc_start()`. The goal of this function is to set up the first kernel thread and process (which are together called the init process) and execute it's main routine: `initproc_run`.
+During boot, the last thing that happens is the execution of `kmain()` which eventually calls `initproc_start()`. The goal of this function is to set up the first kernel thread and process (which are together called the init process) and execute its main routine: `initproc_run`.
 
-This is where more initialization of the system happens: VFS and Drivers related initialization code is related here. This is where you would run any of your own tests if so desired.
+This is where more initialization of the system happens, specifically relating to VFS and Drivers. This is where you would run any of your own tests if so desired.
 
 ### Drivers Overview
-The driver project is where the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero` are located. This is the code that enables the tty devices that allow us to write to the terminal. The memory devices are something you might be familiar with if you've used a Linux/UNIX machine. Writing to `/dev/null` will always succeed (data is discarded), while reading will return `0` immediately. Writing to `/dev/zero` is the same as to `/dev/null` but reading will return as many `\0` bytes as you tried to read.
+The driver project is where the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero` are located. This is the code that enables the tty devices that allow us to read from/write to the terminal. The memory devices are something you might be familiar with if you've used a Linux/UNIX machine. Writing to `/dev/null` will always succeed (data is discarded), while reading will return `0` immediately. Writing to `/dev/zero` is the same as to `/dev/null` but reading will return as many `\0` bytes as you tried to read.
 
 You should already find some drivers code in `initproc_run` which inits 3 kernel shells on the ttys. Further, the `make_devices()` function called below `vfs_init` is used to create files for the devices that are mentioned above. 
 
@@ -105,11 +105,8 @@ Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs
 #### For 1670 Students
 - It may also be helpful to take a look at `include/proc/proc.h` for more information about a process and its open files and current working directory. The current running process can be referenced by a global variable called `curproc`.
 
-#### For 1690 Students
-- You can wait until the VM project to implement the special file functions which operate on pages
-
 ## 5.2 The ramfs File System
-The `ramfs` file system is an extremely simple file system that provides a basic implementation of all the file system operations except those that operate on a page level. Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
+The `ramfs` file system is an extremely simple file system that provides a basic implementation of all the file system operations (and all pages reside in memory, rather than on disk). Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
 
 ## 5.3 Pathname to vnode Conversion
 At this point you will have a file system mounted, but still no way to convert a pathname into the vnode associated with the file at that path. This is where the `fs/namev.c` functions come into play. System calls will use these functions to search for a vnode given a pathname. These routines may use certain vnode operations to find the right vnode. 
