@@ -24,7 +24,7 @@ It would be a great idea to ensure that you've caught as many bugs as possible i
 The soft deadline is **Friday, March 17th**. The deadline for attending a meeting with your mentor is **Friday, March 24th**.
 
 ## Additional Documentation
-For additional wiki information, see the document [[Files and Memory]].
+For additional wiki information, see the document [[Files and Memory Wiki]].
 
 See the FAQ on [Edstem](https://edstem.org/us/courses/36329/discussion/2674427)
 
