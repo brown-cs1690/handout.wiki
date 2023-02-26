@@ -106,7 +106,7 @@ Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs
 - It may also be helpful to take a look at `include/proc/proc.h` for more information about a process and its open files and current working directory. The current running process can be referenced by a global variable called `curproc`.
 
 ## 5.2 The ramfs File System
-The `ramfs` file system is an extremely simple file system that provides a basic implementation of all the file system operations (and all pages reside in memory, rather than on disk). Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
+The `ramfs` file system is an extremely simple file system that resides in memory and provides a basic implementation of all the file system operations. Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
 
 ## 5.3 Pathname to vnode Conversion
 At this point you will have a file system mounted, but still no way to convert a pathname into the vnode associated with the file at that path. This is where the `fs/namev.c` functions come into play. System calls will use these functions to search for a vnode given a pathname. These routines may use certain vnode operations to find the right vnode. 
