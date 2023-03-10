@@ -101,6 +101,7 @@ The following is a brief check-list of all the features which you will be adding
 - Opening files: `fs/open.c`
 - VFS system call implementations: `fs/vfs_syscall.c`
 - Device vnode read/write operations: `fs/vnode_specials.c` 
+
 Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`, as well as `include/fs/stat.h` and `include/fs/fctnl.h`. 
 
 #### For 1670 Students
