@@ -4,7 +4,7 @@
 
 ### Logistics for 1670 Students
 
-Accept the assignment here! The project is due **Wednesday March 22nd**.
+Accept the assignment here! The project is due **Wednesday March 22nd, 11:59 PM ET**.
 
 The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects (in assembly file form). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
 
@@ -84,29 +84,29 @@ As the name suggests, the Procs part of Weenix adds the capability for processes
 
 During boot, the last thing that happens is the execution of `kmain()` which eventually calls `initproc_start()`. The goal of this function is to set up the first kernel thread and process (which are together called the init process) and execute its main routine: `initproc_run`.
 
-This is where more initialization of the system happens, specifically relating to VFS and Drivers. This is where you would run any of your own tests if so desired.
+This is where more initialization of the system happens, specifically relating to VFS and Drivers. This is where you would run the test we provide for VFS, if you so desired.
 
 ### Drivers Overview
-The driver project is where the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero` are located. This is the code that enables the tty devices that allow us to read from/write to the terminal. The memory devices are something you might be familiar with if you've used a Linux/UNIX machine. Writing to `/dev/null` will always succeed (data is discarded), while reading will return `0` immediately. Writing to `/dev/zero` is the same as to `/dev/null` but reading will return as many `\0` bytes as you tried to read.
+The drivers project manages the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero`. This is the code that enables the tty to read from/write to the terminal. The memory devices are something you might be familiar with if you've used a Linux/UNIX machine: writing to `/dev/null` will always succeed (data is discarded), while reading will return `0` immediately. Writing to `/dev/zero` is the same as to `/dev/null` but reading will return as many `\0` bytes as you tried to read.
 
-You should already find some drivers code in `initproc_run` which inits 3 kernel shells on the ttys. Further, the `make_devices()` function called below `vfs_init` is used to create files for the devices that are mentioned above. 
+You should already find some drivers code in `initproc_run` which inits 3 kernel shells on the ttys. Further, the `make_devices()` function called below `vfs_init` is used to create files for the devices that are mentioned above. Please do not modify the 
 
 ## 5.1.5 Getting Started
 In this assignment, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree (found under the directory `kernel/`). You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
 As always, you can run `make nyi` to see which functions must be implemented.
 The following is a brief check-list of all the features which you will be adding to Weenix in this assignment.
-- Setting up the file system: `fs/vfs.c - fs/vnode.c - fs/file.c`
+- Setting up the file system: `fs/vfs.c`, `fs/vnode.c`, `fs/file.c` (this is already implemented for you)
 - The ramfs file system: `fs/ramfs/ramfs.c` (this is already implemented for you) 
 - Path name to vnode conversion: `fs/namev.c`
 - Opening files: `fs/open.c`
-- VFS syscall implementation: `fs/vfs_syscall.c`
+- VFS system call implementations: `fs/vfs_syscall.c`
 Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`, as well as `include/fs/stat.h` and `include/fs/fctnl.h`. 
 
 #### For 1670 Students
 - It may also be helpful to take a look at `include/proc/proc.h` for more information about a process and its open files and current working directory. The current running process can be referenced by a global variable called `curproc`.
 
 ## 5.2 The ramfs File System
-The `ramfs` file system is an extremely simple file system that resides in memory and provides a basic implementation of all the file system operations. Note that `ramfs` files also cannot exceed one page in size. All of the code for `ramfs` is provided for you.
+The `ramfs` file system is an extremely simple file system that resides in memory and provides a basic implementation of all the file system operations. Note that `ramfs` files also cannot exceed one page (4096 bytes) in size. All of the code for `ramfs` is provided for you.
 
 ## 5.3 Pathname to vnode Conversion
 At this point you will have a file system mounted, but still no way to convert a pathname into the vnode associated with the file at that path. This is where the `fs/namev.c` functions come into play. System calls will use these functions to search for a vnode given a pathname. These routines may use certain vnode operations to find the right vnode. 
@@ -132,7 +132,6 @@ int main(int argc, char** argv) {
     printf("test string is now: %s\n", test_str);
 }
 ```
-
 
 ## 5.4 Opening Files
 The functions found in `open.c` along with `namev_open` in `namev.c` will allow you to actually open files in a process. <!--When you have open files you should have some sort of protection mechanism so that one process cannot delete a file that another process is using. You can do that either here or in the S5 layer. Although the choice is up to you, it is somewhat easier to do it in the S5 layer and not worry about it here.--> To additionally manipulate files in your system calls you can use the functions found in `file.c` which deal with getting and putting files.
