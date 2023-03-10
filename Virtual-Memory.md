@@ -459,7 +459,8 @@ Note that in a default configuration, some tests in `/usr/bin/s5fstest` are
 expected to fail if `DYNAMIC` is disabled. This is because the statically linked
 binaries take up too much space on the disk.
 To be able to run this test, set `DISK_BLOCKS=3072` in `Config.mk`.
-<>(
+
+<!--
 ### A Relatively Difficult Test Suite
 
 In addition to just having commands which work individually, you should
@@ -523,7 +524,7 @@ commands below.
 
 - `vfstest` (this should fail to run most of the tests due to no disk
   data blocks being available)
-)
+>
 ### Dynamic Linking
 
 Once you feel everything is in good shape, enable the `DYNAMIC` variable in `Config.mk`
