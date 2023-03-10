@@ -524,7 +524,7 @@ commands below.
 
 - `vfstest` (this should fail to run most of the tests due to no disk
   data blocks being available)
->
+-->
 ### Dynamic Linking
 
 Once you feel everything is in good shape, enable the `DYNAMIC` variable in `Config.mk`
