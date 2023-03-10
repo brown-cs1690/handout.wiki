@@ -23,7 +23,7 @@ Welcome to the handout wiki!
 2.  [[Drivers]]
 3.  [[Virtual File System]]
 4.  [[System V File System]]
-5.  [[Virtual Memory]]
+5.  [[VM]](Virtual Memory)
 
 ### Appendices
 
