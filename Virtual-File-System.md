@@ -4,11 +4,16 @@
 
 ### Logistics for 1670 Students
 
-Accept the assignment here! The project is due **Wednesday March 22nd, 11:59 PM ET**.
+Accept the assignment [here](https://classroom.github.com/a/vaNt6Z2T)! The project is due **Wednesday March 22nd, 11:59 PM ET**.
 
-The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects (in assembly file form). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
+The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects in assembly file form. You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
 
-**Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you also will not see the panic mentioned in the guide as processes and threads have already been implemented for you.
+**Please make sure that you have read the [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix) guide.** When you first run Weenix, you will not see the panic mentioned in the guide as processes and threads have already been implemented for you. Instead, you should see:
+```
+C0 P1 fs/vfs_syscall.c:146 do_mkdir(): Not yet implemented: VFS: do_mkdir, file fs/vfs_syscall.c, line 146
+C0 P1 panic in main/kmain.c:109 make_devices(): assertion failed: !status || status == -EEXIST
+C0 Halting.
+```
 
 To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file).
 
