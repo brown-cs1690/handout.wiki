@@ -110,7 +110,7 @@ Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs
 ## 5.2 The ramfs File System
 The `ramfs` file system is an extremely simple file system that resides in memory and provides a basic implementation of all the file system operations. Note that `ramfs` files also cannot exceed one page (4096 bytes) in size. All of the code for `ramfs` is provided for you.
 
-## 5.3 Pathname to vnode Conversion
+## 5.3 Pathname to Vnode Conversion
 At this point you will have a file system mounted, but still no way to convert a pathname into the vnode associated with the file at that path. This is where the `fs/namev.c` functions come into play. System calls will use these functions to search for a vnode given a pathname. These routines may use certain vnode operations to find the right vnode. 
 
 There are multiple functions which work together to implement all of our name-to-vnode conversion needs. There is a summary in the source code comments. Keeping track of vnode reference counts can be tricky here, make sure you understand exactly when reference counts are being changed. Copious commenting and [[debug|Debugging]] statements will serve you well.
