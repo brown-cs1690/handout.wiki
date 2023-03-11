@@ -152,7 +152,7 @@ Note that for each of these functions, we provide to you a list of error conditi
 
 ### 5.6.1 Overview
 We have written some tests, which can be found in `kernel/test/vfstest/vfstest.c`, for you which you can either:
-1. Run from the main process (in `initproc_run`, found in `kmain.c`) by calling `vfstest_main`. Be sure to add a function prototype for `vfstest_main` at the top of `kmain.c`, though you will not need to include the header file for vfstest. Make sure that you call it after the `#ifdef __VFS__` block that calls `vfs_init` and `make_devices`. 
+1. Run from the main process (in `initproc_run`, found in `kernel/main/kmain.c`) by calling `vfstest_main`. Be sure to add a function prototype for `vfstest_main` at the top of `kmain.c`, though you will not need to include the header file for vfstest. Make sure that you call it after the `#ifdef __VFS__` block that calls `vfs_init` and `make_devices`. 
 
 2. Run the `vfstest` command in the kshell (the kernel shell). To shutdown Weenix, you can run the command `halt` from the kshell. 
 
