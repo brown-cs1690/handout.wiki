@@ -180,3 +180,30 @@ If your Weenix is not able to halt cleanly due to reference counts, we recommend
 2. Comment out tests in `vfstest`. Systematically comment out the test functions in `vfstest_main`, run `vfstest`, then try to halt Weenix (you might start by commenting out all of the test functions in `vfstest_main`). Gradually comment tests back in until you find the test that is causing the bug. In that specific test, you can repeat this process by commenting out portions of the test. Just be careful, because often times the tests are dependent on each other! 
 
 3. Set a conditional breakpoint on `vref` for the vnode of interest. [This](https://undo.io/resources/gdb-watchpoint/conditional-breakpoints/) is a guide for conditional breakpoints that may help. Essentially, you can break on the function `vref` if `vnode->vn_vno` equals some number. This method can be tedious as sometimes vnodes are referenced many times. However, it can provide a great starting point, or narrow down your potentially buggy functions.
+
+### Debugging a Page Fault
+
+The most obvious thing to do when debugging a page fault is to look at
+the address the fault is happening on. However, this doesn’t tell you
+the context under which the page fault was generated, such as the stack
+or the section of code that was running. To find these, the easiest way
+is to inspect the stored context of the process that generated the
+pagefault.
+
+To do this, use the following in **gdb**:
+> `break dump_registers` - when you start GDB
+>
+> `continue`             - run until you hit a crash
+>
+> `next`                 - sometimes you may need to step into `dump_registers`
+>
+> `restore_regs regs`    - restore the registers from the saved context on the stack
+
+This will allow you to see the address of the instruction
+which was running (and perhaps more importantly, the name of its
+containing function), the stack pointer, and any other registers which
+might be needed to figure out what the processor was doing, as if you froze
+program execution right before the page fault. Running `backtrace` in **gdb** will also
+provide the full function call stack, as you would expect. This trick
+is especially useful when you also load in the symbol file for the
+user-level process, as the next section will show.
