@@ -171,9 +171,15 @@ Three kshells are created on init (accessed by F1, F2, and F3 respectively) so y
 
 ## 5.7 Debugging
 
-As always, we recommend using gdb to help debug. You may also find that using print statements useful (we suggest enabling the VFS mode, found in `kernel/util/debug.c`)—see the [[Appendix on Debugging|Debugging]] for more information. One tricky part of implementing a virtual file system is managing the reference counts of vnodes. 
+As always, we recommend using gdb to help debug. You may also find that using print statements useful (we suggest enabling the VFS mode, found in `kernel/util/debug.c`)—see the [[Appendix on Debugging|Debugging]] for more information. 
 
-If your Weenix is not able to halt cleanly due to reference counts, we recommend trying to follow this debugging strategy:
+### 5.7.1 Debugging a page fault
+
+You may encounter kernel page faults (i.e. accessing invalid memory) when debugging Weenix, and when backtracing you may not see a helpful stack trace. To debug this, we recommend following the steps listed [here](https://github.com/brown-cs1690/handout/wiki/Debugging#debugging-a-page-fault).
+
+### 5.7.2 Debugging Reference counts
+
+One tricky part of implementing a virtual file system is managing the reference counts of vnodes. If your Weenix is not able to halt cleanly due to reference counts, we recommend trying to follow this debugging strategy:
 
 1. First make sure Weenix can halt cleanly without running `vfstest`. On kshell creation, there are some reference counts that are created as well, so making sure Weenix can halt cleanly before `vfstest` is a good starting point. This is one of the hardest parts: we recommend setting a breakpoint on `make_devices` and/or `vfs_init` which is what initializes the filesystem using your vfs code.
 
