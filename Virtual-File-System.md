@@ -187,4 +187,3 @@ One tricky part of implementing a virtual file system is managing the reference 
 
 3. Set a conditional breakpoint on `vref` for the vnode of interest. [This](https://undo.io/resources/gdb-watchpoint/conditional-breakpoints/) is a guide for conditional breakpoints that may help. Essentially, you can break on the function `vref` if `vnode->vn_vno` equals some number. This method can be tedious as sometimes vnodes are referenced many times. However, it can provide a great starting point, or narrow down your potentially buggy functions.
 
-4. [Debugging a Page Fault](https://github.com/brown-cs1690/handout/wiki/Debugging#debugging-a-page-fault)
