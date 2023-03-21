@@ -177,7 +177,7 @@ As always, we recommend using gdb to help debug. You may also find that using pr
 
 You may encounter kernel page faults (i.e. accessing invalid memory) when debugging Weenix, and when backtracing you may not see a helpful stack trace. To debug this, we recommend following the steps listed [here](https://github.com/brown-cs1690/handout/wiki/Debugging#debugging-a-page-fault).
 
-### 5.7.2 Debugging Reference counts
+### 5.7.2 Debugging reference counts
 
 One tricky part of implementing a virtual file system is managing the reference counts of vnodes. If your Weenix is not able to halt cleanly due to reference counts, we recommend trying to follow this debugging strategy:
 
