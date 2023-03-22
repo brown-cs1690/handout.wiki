@@ -118,9 +118,14 @@ Make sure that you have both:
 
 If none of the above suggestions help, please feel free to make a post on EdStem! 
 
-* If you are using SSH and see the following issue:
+* If you are using SSH and see the following issue when trying to gdb:
 ```
 preinit.gdb:1: Error in sourced command file:
+localhost:1234: Cannot assign requested address.
+Breakpoint 1 at 0xffff80000011278b: file util/debug.c, line 216.
+Breakpoint 2 at 0xffff8000001000e6: file entry/entry.c, line 10.
+init.gdb:40: Error in sourced command file:
+The program is not being run.
 ```
 Make sure you are connected to Brown wifi. If you are unable to connect to Brown wifi, please use FastX instead.
 
