@@ -26,7 +26,7 @@ there are several Weenix- and OS-specific debugging tools and techniques
 in Appendix [[Debugging]] which will be _extremely_ useful if you have not
 been using them so far.
 
-For additional wiki information, also see this document [[Files and Memory Wiki]]
+For additional wiki information, also see the [[Files and Memory Wiki]]. 
 
 Finally, use the FAQ on [Edstem](https://edstem.org/us/courses/36329)
 
