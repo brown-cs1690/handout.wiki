@@ -63,8 +63,11 @@ There are a couple different types of memory objects (see `mobj_type_t` in `mobj
 - In S5FS, you will be working with the memory objects for vnodes and block devices. And in VM, in addition to what is being used in S5FS, you will also be using shadow objects and anonymous objects. 
 The operations of `mobj`s include: 
     -`get_pframe` → this is used to retrieve a page frame associated with a page number. 
+    
     -`fill_pframe` → a routine that initializes the contents of the page frame. This is called within get_pframe in the case that the page frame doesn’t currently exist in memory. 
+    
     -`flush_pframe` → flushes the page frame to disk (or does nothing). 
+    
     - `destructor` → cleans up the memory object and flushes each page frame. 
 - These operations are initialized in `mobj_init`. In the case of vnodes, the `mo_ops` fields is initialized with `vnode_mobj_ops`, which are actually just wrappers for the associated `vn_ops` for vnodes. These `vn_ops` are initialized in the file system’s `read_vnode` routine.  
 
