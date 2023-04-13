@@ -118,6 +118,20 @@ Make sure that you have both:
 
 If none of the above suggestions help, please feel free to make a post on EdStem! 
 
+* If you see the following error after running `./weenix -n`: 
+
+```
+-bash: ./weenix: Permission denied
+```
+Run `chmod +x weenix` to fix it.
+
+* If you see the following error after running `./weenix -n`: 
+
+```
+-bash: ./weenix: /bin/bash^M: bad interpreter: No such file or directory
+```
+Run `dos2unix weenix` to fix it.
+
 * If you are using SSH and see the following issue when trying to gdb:
 ```
 preinit.gdb:1: Error in sourced command file:
