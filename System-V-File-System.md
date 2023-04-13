@@ -93,7 +93,11 @@ In general, to get a particular page frame from a memory object, you should call
 
 ### File Block Request
 
-The function to request a file block is `s5_get_file_block()`. It's a file-system level wrapper. It will actually call the `get_pframe()` operation of the vnode memory object, which is implemented by `s5fs_get_pframe()`. This function is implemented by stencil, but we still suggest to look through it as well as the function `s5_file_block_to_disk_block()`. These two functions illustrate how an s5fs inode can tell which block on the disk should be read or written to. <!-- In addition, it shows the way to deal with some special situations like a sparse block, which is an empty block from the perspective of s5fs, but could be dirty on the disk. These two functions might give you some ideas of how `s5_alloc_block()` should be implemented.-->
+The function to request a partircular file block is `s5_get_file_block()` (which is used in `s5_read_file` and `s5_write_file`). It's a file-system level wrapper. It will actually call the `get_pframe()` operation of the vnode memory object, which is implemented by `s5fs_get_pframe()`. This function is implemented by stencil, but we still suggest to look through it as well as the function `s5_file_block_to_disk_block()`. These two functions illustrate how an s5fs inode can tell which block on the disk should be read or written to. 
+
+In order to determine the `blocknum` to pass in, you will need to determine the location of the block relative to the beginning of the file, using the `S5_DATA_BLOCK` macro. This takes in a position or location, in terms of bytes, in the file and returns the corresponding block number. For instance, if you were requesting the block that corresponds to position 5192 bytes, then the resulting block number would be 1. Note that this is not the same as the disk block number, this resulting number from the macro will be converted to a disk block number (or 0 for a sparse block) in the routine `s5_file_block_to_disk_block` (which you do not have to call in your implementation). 
+
+<!-- In addition, it shows the way to deal with some special situations like a sparse block, which is an empty block from the perspective of s5fs, but could be dirty on the disk. These two functions might give you some ideas of how `s5_alloc_block()` should be implemented.-->
 
 ### Disk Block Request
 
