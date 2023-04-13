@@ -1,10 +1,9 @@
 # System V File System
 
 ### For 167 students:
-> Accept the assignment here!
+> Accept the assignment [here](https://classroom.github.com/a/dAbiE6No)!
 >
-> The stencil for this assignment is a partially completed version of Weenix.
-> This code contains the completed Procs, Drivers, and VFS projects (in assembly). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. Similar to VFS, you will have to build and run the Weenix project in its entirety when running your S5FS.
+> The stencil for this assignment is a partially completed version of Weenix. It contains the completed Procs, Drivers, and VFS projects (in assembly). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. Similar to VFS, you will have to build and run the Weenix project in its entirety when running your S5FS.
 >
 > To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file)
 > 
@@ -18,7 +17,9 @@
 >
 > This project is due on **Friday, May 12th at 11:59 PM EDT**.
 >
-> Note that for this assignment, you're provided a complete VFS implementation, so you do **NOT** need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed.  If you get an assertion failure from running the stencil without having implemented anything, that is to be expected.  
+> Note that for this assignment, you're provided a complete VFS implementation, so you do **NOT** need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed.  If you get an assertion failure from running the stencil without having implemented anything, that is to be expected. 
+>
+> The only functions that you are required to implemented are the ones that appear when you run `make nyi`. 
 
 ### For 169/267 students:
 > Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
