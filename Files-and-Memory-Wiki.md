@@ -123,9 +123,13 @@ What is the point of using vmareas? How do they relate to pagetables?
 - This allows memory allocation to happen only when memory is accessed instead of having to do so in advance. In other words, using vmareas allows the OS to only allocate memory only on demand. Thus, a process can be allowed to `malloc` some huge amount of space (perhaps more than the physical amount available), but behind the scenes, the actual physical memory will only be allocated once an address within this region is being used. 
 
 What does it mean for a file to be mapped in the address space? 
-- This happens when a user uses the mmap the system call. This will eventually propagate to call to `vmmap_map()`.
-- When a process accesses an address in this region, they will be accessing the file that is mapped to this region.
-- The visibility of the changes made to the file and whether they will be flushed / discarded depends on the flags passed in to `mmap`
+- In order to do this, the user process will make a call to `mmap`, which is a system call. This will eventually propagate to call to `vmmap_map()`.
+- `mmap` will return a pointer to the start of this region, thus when a process accesses an address in this region, they will be accessing (i.e. reading and writing to) the file directly that is mapped to this region. In other words, we do not have to make read/write system calls in order to read or write to the file. Here is an example of this: 
+```C
+char* mapped_region = mmap(....some file....); // mapped some file starting from page 2 (zero indexing)
+*mapped_region = 'a'; // this would modify the first byte of page 2 of the file 
+```
+- The visibility of the changes made to the file and whether they will be flushed / discarded depends on the flags passed in to `mmap`. If a file is mapped privately, then the changes will not be visible to other processes, which means that if two processes map the same file, their changes would be specific and private to the process, and will not be flushed to the underlying file stored on disk. 
 
 Why exactly do you need an offset into a memory object? In other words, why is `vma_off` necessary? 
 - When you map in a file into the address space, it isn't necessarily the case that the mapping needs to start from location 0. When accessing this file through using a (virtual) address in this region you need to figure out how much to offset into the file relative to the starting address of the vmarea. 
