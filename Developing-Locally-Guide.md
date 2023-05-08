@@ -145,5 +145,7 @@ Make sure you are connected to Brown wifi. If you are unable to connect to Brown
 
 * Make sure to close all QEMU windows before re-running Weenix as previous sessions can interfere.
 
+* To avoid symlink issues that occur in VM for students who use Windows, it is recommended that files are pushed and pulled through GitHub rather than using WinSCP to transfer files from home computers to department machines.
+
 <!-- ## Cygwin -->
 <!-- Cygwin may be used for editing the Weenix source files. However, we strongly recommend you **DO NOT** use it to transfer the Weenix source to your Windows computer. Doing so may cause issues with symbolic links. WinSCP and macOS users do not need to worry about this. If this happens, we recommend copying it from the department machines again using WinSCP. If this is impossible, you must manually copy all the files listed [here](/courses/cs167/content/cygwin_files_list.txt) from the location on the left to the one on the right. Similar symlink issues may arise if using SFTP on Linux. -->
