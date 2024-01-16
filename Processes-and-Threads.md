@@ -1,6 +1,6 @@
 # Processes and Threads
 
-The soft deadline for Procs is **Monday, February 13**. The deadline for attending a meeting with your mentor is **Monday, February 20th**.
+The deadline for attending your Procs + Drivers milestone meeting with your mentor is **Tuesday, March 3**.  We **highly recommend** that you complete Procs well in advance since this is only half of the milestone.
 
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
