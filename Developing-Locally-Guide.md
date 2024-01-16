@@ -17,9 +17,12 @@ If you use any other setup, we may not be able to provide support in resolving a
 
 **✅ This is the recommended method for this course!**
 
+### FastX
+Follow this [guide](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely on department machines via a graphical interface. The advantages of this method is that you can edit your code using VSCode, run it, and debug it all on a department machine. The downside is that the GUI can be slow at times.
+
 ### VSCode SSH
 
-One option is to use VSCode to connect to the department machines through `ssh`, more instructions of which can be found  at the bottom of this [page](https://cs.brown.edu/about/system/connecting/). Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the department machines and run Weenix there. (`./weenix -n`)** 
+Another option is to use VSCode to connect to the department machines through `ssh`, more instructions of which can be found  at the bottom of this [page](https://cs.brown.edu/about/system/connecting/). Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the department machines and run Weenix there. (`./weenix -n`)** 
 
 If the guide above does not work, we would recommend editing your configuration file. 
 Open the command palette by navigating to View > Command Palette and type Remote-SSH: Open Configuration File. Add the configuration below to the configuration file that exists in the `~/.ssh` directory.
@@ -30,8 +33,8 @@ Host BrownCS
   ConnectTimeout 60
 ```
 
-### FastX
-Follow this [guide](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely on department machines via a graphical interface.
+### Github Codespaces (experimental 🧪)
+A method that we've been testing is using [Github Codespaces](https://docs.github.com/en/codespaces/overview) to edit your code through a browser-based VSCode window linked to your repo. We've found that this method provides the best IDE experience, including autocomplete and IntelliSense. However, you still **must connect to a department machine (via SSH or FastX) to run and debug your code.**
 
 ### SSH
 #### Mac/Linux
