@@ -172,9 +172,12 @@ to `uthread_join()` is made. Happily, since you are writing the scheduling mecha
 If you need a refresher on
 these subjects, feel free to consult the [CS033 slides on pthreads](https://cs0330-fall2022.github.io/lecture/31Threads1.pdf).
 
-<p align="center">
+| ![Life cycle of a uthread](https://github.com/brown-cs1690/handout/assets/40314253/2143f1e8-007f-436a-ae33-bf4af1e6fffc.png) | 
+|:--:| 
+| Figure 1: Life cycle of a *uthread* |
+<!-- <p align="center">
   <img src="https://user-images.githubusercontent.com/44309688/105413931-cc2c1e00-5c04-11eb-98ed-1841fa8fa777.png" alt="Life cycle of a uthread" height="400" />
-</p>
+</p> -->
 
 Assumptions
 -----------
@@ -284,7 +287,13 @@ just to get you started (run `./test` from the directory your *uthreads*
 library is in). The expected output is to first get "hello" from each 
 thread 10 times. Next, each thread will exit and be joined.
 **If it runs and exits cleanly, most of your basic**
-**functionality is working, but be sure to test other cases. You might find it helpful to write your own tests as you are writing code for this assignment.**
+**functionality is working, but be sure to test other cases. You might find it helpful to write your own tests as you are writing code for this assignment. Feel free to add those tests to the test.c file!**
+
+| ![image](https://github.com/brown-cs1690/handout/assets/40314253/c9391fba-41a4-4e98-a2b9-5765cf39677e) |
+|:--:| 
+| Figure 2: Expected output from `./test` (1) |
+![image](https://github.com/brown-cs1690/handout/assets/40314253/1949cb1d-3b2c-470e-bfaf-1c70d1edbdb7)
+| Figure 3: Expected output from `./test` (2) |
 
 Judicious use of `assert()` will help you both understand your threads
 package and debug it. This is your first real systems-level coding
