@@ -148,7 +148,7 @@ all threads to terminate normally.
 
 Keep in mind that this is not an exhaustive list, but you should certainly be able to demonstrate each of these tests passing by the end of this assignment.
 
-When running your tests in Weenix, if you have any outputs from the debugging print statements, those should be printed. If they are not, make sure you are providing either `DBG_TEST` or `DBG_PRINT` as the debug mode for `dbg` (the two debug modes enabled by default in the stencil - check out `kernel/util/debug.c` for more information). 
+When running your tests in Weenix, if you have any outputs from the debugging print statements, those should be printed. If they are not, make sure you are providing either `DBG_TEST` or `DBG_PRINT` as the debug mode for `dbg` (the two debug modes enabled by default in the stencil - check out `kernel/util/debug.c` and [[Debugging]] for more information). 
 
 After all the tests are executed, Weenix should remain sleeping forever—this will change in the next project, Drivers. This is what your output should look like, before adding any additional tests:
 <img width="1217" alt="weenix-procs-tests-expected" src="https://github.com/brown-cs1690/handout/assets/87140171/0f51cb17-7f59-4b58-aebb-d7344684dbf8">
