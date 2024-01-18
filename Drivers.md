@@ -91,3 +91,8 @@ kshell_add_command("test1", test1, "tests something...");
 kshell_add_command("test2", test2, "tests something else...");
 ```
 The commands that you write should be added to `commands.c`. 
+
+## 4.7 Frequently Asked Questions
+
+- **What are the spinlocks for?**
+    - You'll notice many references to spinlocks throughout the Procs code (as well as code for other projects). These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.
