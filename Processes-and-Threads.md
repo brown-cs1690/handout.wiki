@@ -25,8 +25,8 @@ will be several additional ways to add tests in a cleaner, more modular way.
 As mentioned above, this has been fully implemented for you, but, because you need to use this code often, take a moment
 to look around `kernel/include/mm/kmalloc.h`, `kernel/include/mm/slab.h`
 and `kernel/mm/slab.c` to familiarize yourself with the memory management
-interface. The functions `kmalloc()` and `kfree()` exist as kernel-space work-alikes
-for the standard library `malloc()` and `free()` functions. However, these
+interface. The functions `kmalloc()` and `kfree()` exist as kernel-space analogs
+of the standard C library `malloc()` and `free()` functions. However, these
 should be used sparingly (for example, for memory allocation during testing). Most of the kernel memory management you will be doing will make use of the
 `slab_allocators`. A `slab_allocator`, as used in Solaris and Linux, works like
 a cache for memory chunks of a particular size. This reduces both the loss of
@@ -114,18 +114,15 @@ sets the global variables for current thread and current process to
 point at the new thread and its process, then switches into the new context, all
 with interrupts blocked. If the run queue is empty, it calls `load_balance()` to 
 attempt to "steal" a thread from another core. However, this isn't relevant for 
-you, because Weenix will not be making use of multiple cores (`load_balance()` does nothing at all unless the `SMP` feature is enabled). 
+you, because Weenix will not be making use of multiple cores. 
 
 ## 3.6 Synchronization Primitives
 
 Since the kernel is multi-threaded, we need some way to ensure that certain
-critical paths are not executed simultaneously by multiple threads. We make use of both mutexes and spinlocks in Weenix, 
-whose implementations you can find in `kernel/proc/kmutex.S` and 
-`kernel/proc/spinlock.c`. For this assignment, you won't need to use mutexes. They will be used later, however, in the Drivers, VFS, and S5FS projects, so familiarity with the interface is helpful.
+critical paths are not executed simultaneously by multiple threads. We make use of mutexes in Weenix, 
+which you can find implemented in `kernel/proc/kmutex.S`.  While they are unnecessary for Procs, they will be very useful in the Drivers, VFS, and S5FS projects, so familiarity with the interface is helpful.
 
-> Note: The implementation of kmutex has been provided in assembly form. We will release the full C source code after the `uthreads` project has completed.
-
-Note that **spinlocks are necessary only for implementing SMP (symmetric multiprocessing) support, which is an extension of Weenix and not required.** Indeed, you can look at `kernel/proc/spinlock.c` and verify that without the `SMP` feature enabled, spinlock operations effectively do nothing. They can be ignored for your purposes.
+> **Note**: The implementation of kmutex has been provided in assembly form. We will release the full C source code after the `uthreads` project has completed.
 
 ## 3.7 Handling Errors
 
@@ -156,9 +153,6 @@ After all the tests are executed, Weenix should remain sleeping forever—this w
 <img width="1217" alt="weenix-procs-tests-expected" src="https://github.com/brown-cs1690/handout/assets/87140171/0f51cb17-7f59-4b58-aebb-d7344684dbf8">
 
 ## 3.9 Frequently Asked Questions
-
-- **What are the spinlocks for?**
-    - You'll notice many references to spinlocks throughout the Procs code (as well as code for other projects). These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.
 
 - **If Weenix is a non-preemptive kernel, what are functions like `preemption_enable()` and `preemption_disable()` for?**
     - The codebase for Weenix actually does provide for a preemptive kernel, but we're not requiring you to implement the kernel in this way.
