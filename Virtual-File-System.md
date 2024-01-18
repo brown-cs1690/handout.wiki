@@ -4,7 +4,7 @@
 
 ### Logistics for 1670 Students
 
-Accept the assignment [here](https://classroom.github.com/a/vaNt6Z2T)! The project is due **Wednesday March 22nd, 11:59 PM ET**.
+Accept the assignment [here](https://classroom.github.com/a/vaNt6Z2T)! The project is due **Wednesday March 20th, 11:59 PM ET**.
 
 The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects in assembly file form. You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
 
@@ -26,7 +26,7 @@ Turn on the `VFS` project in your `Config.mk` file and make clean your project b
 
 It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your Procs code as part of what you need to do in this project!
 
-The soft deadline is **Friday, March 17th**. The deadline for attending a meeting with your mentor is **Friday, March 24th**.
+The soft deadline is **Monday, March 18th**. The deadline for attending a meeting with your mentor is **Friday, March 24th**.
 
 ## Additional Documentation
 For additional wiki information, see the document [[Files and Memory Wiki]].
