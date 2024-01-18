@@ -148,7 +148,7 @@ all threads to terminate normally.
 
 Keep in mind that this is not an exhaustive list, but you should certainly be able to demonstrate each of these tests passing by the end of this assignment.
 
-When running your tests in Weenix, if you have any outputs from the debugging print statements, those should be printed. If they are not, make sure you are providing either `DBG_TEST` or `DBG_PRINT` as the debug mode for `dbg` (the two debug modes enabled by default in the stencil, check out `kernel/util/debug.c` for more information). 
+When running your tests in Weenix, if you have any outputs from the debugging print statements, those should be printed. If they are not, make sure you are providing either `DBG_TEST` or `DBG_PRINT` as the debug mode for `dbg` (the two debug modes enabled by default in the stencil - check out `kernel/util/debug.c` for more information). 
 
 After all the tests are executed, Weenix should remain sleeping forever—this will change in the next project, Drivers. This is what your output should look like, before adding any additional tests:
 <img width="1217" alt="weenix-procs-tests-expected" src="https://github.com/brown-cs1690/handout/assets/87140171/0f51cb17-7f59-4b58-aebb-d7344684dbf8">
@@ -173,7 +173,7 @@ After all the tests are executed, Weenix should remain sleeping forever—this w
 - **I’m feeling overwhelmed by the codebase—where should I start?**
     - We recommend the following:
         - Read this entire handout!(!!)
-        - Read the gear up slides - [find them here](https://brown-cs1690.github.io/brown-cs167-s24/#/resources)
+        - Read the gear up slides - [find them here](https://brown-cs1690.github.io/brown-cs167-s24/#/schedule)
         - Check out all of the provided support code referenced by the handout - you don’t need to understand it deeply yet, but you’ll be using it a lot, and it will be hard to write any code of your own without a basic idea of what’s already done for you. Especially important are 
             - `kernel/include/mm/slab.h` 
             - `kernel/include/util/list.h`
