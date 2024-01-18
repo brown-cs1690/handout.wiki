@@ -94,5 +94,9 @@ The commands that you write should be added to `commands.c`.
 
 ## 4.7 Frequently Asked Questions
 
-- **What are the spinlocks for?**
-    - You'll notice many references to spinlocks throughout the Procs code (as well as code for other projects). These are for synchronizing access to kernel resources (queues, for instance) when SMP (multiple cores) is enabled. Since we are not implementing SMP support, you can effectively ignore any mention of spinlocks.
+- **Special character handling**
+    - Enter on blank line: The kshell prompt should print again
+    - Backspace: delete the character and emit (or no-op if there's no character to delete)
+    - ETX: remove the uncooked part and have a '\n' written on the terminal
+- **How do the `chardev_ops` relate to the functions we write?**
+    - You are technically writing the functions for `chardev_ops`! As an example, for a tty, they correspond to `tty_read` and `tty_write`. To use them, if you have a pointer to `chardev_t`, let's say `cd`, to invoke its operations, you can do `cd->cd_ops->read()`, see `driverstest.c` for an example. 
