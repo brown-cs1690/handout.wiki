@@ -1,6 +1,6 @@
 # Processes and Threads
 
-The deadline for attending your Procs + Drivers milestone meeting with your mentor is **Tuesday, March 3**.  We **highly recommend** that you complete Procs well in advance of this since this is only half of the milestone.
+The deadline for attending your Procs + Drivers milestone meeting with your mentor is **Tuesday, March 3**, though we **highly recommend** that you complete Procs well in advance of this since this is only one portion of the milestone.  We believe **Tuesday, February 19** to be a good soft deadline for this project.
 
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
@@ -52,7 +52,7 @@ to do.
 don’t require atomic compare-and-swap instructions or memory barriers.
 * Each process only has one thread associated with it, however the threading code is actually structured so that it would be easy to have multiple
 threads per process. For example, each process keeps a list of its threads,
-even though that list currently never has more than one entry. If a function
+even though that list should never have more than one entry. If a function
 seems unnecessary to you, think of it in the context of multiple threads per
 process. For instance, when exiting a thread, you must alert the process that one of its threads exited, even though each process should only ever
 have one thread.
@@ -112,9 +112,10 @@ Switching between threads is the most tricky code in this area, but again, this 
 is implemented in `core_switch()`. It takes the first thread off of the run queue, 
 sets the global variables for current thread and current process to
 point at the new thread and its process, then switches into the new context, all
-with interrupts blocked. If the run queue is empty, it calls `load_balance()` to 
-attempt to "steal" a thread from another core. However, this isn't relevant for 
-you, because Weenix will not be making use of multiple cores. 
+with interrupts blocked. 
+
+**Note**: If the run queue is empty, it calls `load_balance()` to 
+attempt to "steal" a thread from another core. This, however, is an archaic feature since Weenix no longer makes use of multiple cores.
 
 ## 3.6 Synchronization Primitives
 
