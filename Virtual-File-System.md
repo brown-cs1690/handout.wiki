@@ -15,7 +15,7 @@ C0 P1 panic in main/kmain.c:109 make_devices(): assertion failed: !status || sta
 C0 Halting.
 ```
 
-To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file).
+To build Weenix: `make clean all` or `make all` (remember to use `make clean all` **if you've changed a header file**).
 
 To run Weenix:
 * Normally: `./weenix -n`
@@ -24,9 +24,9 @@ To run Weenix:
 ### Logistics for 1690 Students:
 Turn on the `VFS` project in your `Config.mk` file and make clean your project before you make any changes.
 
-It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your Procs code as part of what you need to do in this project!
+It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your **Procs** code as part of what you need to do in this project!
 
-The soft deadline is **Monday, March 18th**. The deadline for attending a meeting with your mentor is **Tuesday, April 9**.
+The soft deadline is **Monday, March 18th**. The deadline for attending a meeting with your mentor is **Tuesday, April 16**.
 
 ## Additional Documentation
 For additional wiki information, see the document [[Files and Memory Wiki]].
