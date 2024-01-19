@@ -404,6 +404,10 @@ These shells will allow you to execute any of the provided binaries
 
 Note: You can test `/usr/bin/segfault` and `/usr/bin/hello` before getting `/sbin/init` to work.
 
+For segfault: set a breakpoint on do_exit, if segfault is working correctly, then the address that caused the pagefault should be 0x0. And the previous frame if you backtrace should be handle_pagefault. 
+
+For hello: set a breakpoint on do_exit, you should be able to see "Hello, World!" being printed. 
+
 - `/usr/bin/args` - Prints command arguments.
 
 - `/usr/bin/forktest` - Simple program which forks, and prints out
