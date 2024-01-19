@@ -361,8 +361,8 @@ The second method would be to collapse shadow chains during `fork()`.
 This requires a relatively easy traversal of the forking process’ object
 chains, where you shift the pages from any objects with a single reference
 back to their parent process’s memory object, and then deallocate the
-now-useless intermediate objects. You should implement this for your final
-product inside your fork logic.
+now-useless intermediate objects. Consider where this should be implemented 
+inside your final fork logic.
 
 ## Odds and Ends
 
@@ -546,7 +546,7 @@ Turning dynamic linking on will make the above tests even more thorough.
 For instance, the test using `forkbomb` and `eatmem` simultaneously is
 notoriously hard to get right in the presence of dynamic linking.
 
-Please note that if `DYNAMIC` is off, any tests validating that weenix runs out of disk blocks will fail!
+Please note that if `DYNAMIC` is off, any tests validating that Weenix runs out of disk blocks will fail!
 
 ## Conclusion
 
