@@ -28,7 +28,7 @@ been using them so far.
 
 For additional wiki information, also see the [[Files and Memory Wiki]]. 
 
-Finally, use the FAQ on [Edstem](https://edstem.org/us/courses/36329)
+Finally, use the FAQ on Edstem (to be released).
 
 ## Virtual Memory Maps
 
