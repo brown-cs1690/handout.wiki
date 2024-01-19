@@ -55,8 +55,8 @@ to. These numbers are all stored at page resolution instead of byte
 Therefore, defining sub-page level permissions wouldn't make sense since
 they would not be enforced by the memory management unit (MMU).
 
-For example a memory region could span from page 2000 to 2005, be backed by
-a memory object corresponding to a file and have offset 3. In this
+For example, a memory region could span from page 2000 to 2005, be backed by
+a memory object corresponding to a file, and have offset 3. In this
 example, the virtual page 2000 (which is at address 2000\*PAGE_SIZE)
 should contain the content of the 3rd page of the file
 (bytes 3\*PAGE_SIZE to 4\*PAGE_SIZE - 1).
@@ -68,14 +68,14 @@ no two ranges overlap with each other. There will be several edge cases
 section of a virtual memory area, which could require splitting an area
 or truncating the beginning or end of an area.
 
-While there is very little conceptually difficult code to write in this
+Note: While there is very little conceptually difficult code to write in this
 section of the assignment, off-by-one bugs are extremely common and
 become very difficult to track down later on, so unit-testing this code
 is a good idea (see `kernel/test/vmtest.c`).
 
 ## Page Fault Handler
 
-After your memory maps are working, you will need a way to actually load
+After your memory maps are working, you will need a way to load
 the data into memory when a process attempts to access it. This is done
 by the page fault handler. The page fault handler is triggered by a
 processor interrupt when a process attempts to access an address for
@@ -102,7 +102,7 @@ When the program begins, it should cause a page fault to be generated.
 This is your first step towards having a functional userland.
 
 A simple implementation of the page fault handler will be enough to
-start with, but eventually this will be a relatively logic-heavy
+start with, but eventually, this will be a relatively logic-heavy
 function. Make sure to check the stencil comments to fully familiarise yourself with all functionality. Note that in your implementation, given the right conditions, the page fault handler may kill the current process with an exit status of `EFAULT`,
 but if Weenix supported UNIX signals it would send a `SIGSEGV`
 signal instead.
@@ -190,10 +190,10 @@ kernel_execve("/usr/bin/hello", argv, envp);
 ```
 
 To run correctly, this will require a
-mostly-functional page fault handler to fill in pages as the process
+mostly functional page fault handler to fill in pages as the process
 attempts to access them; otherwise, the operating system will probably
 go into an infinite loop, trying to access the same address over and
-over using the page fault handler, but never adding the correct entry to
+overusing the page fault handler, but never adding the correct entry to
 the page table. Some other simple programs that you should be able to
 run are `args` and `uname`.
 
@@ -260,7 +260,7 @@ unnecessary sanity checks.
 
 Above all, be sure you really understand the algorithm before you start
 coding. If you try to implement it before you understand what you are
-trying to do, you will write buggy code. In all likelihood you will then
+trying to do, you will write buggy code. In all likelihood, you will then
 forget that you have written buggy code, and waste time debugging code
 that you should have thrown away. We know this because it has happened
 to us.
@@ -299,7 +299,7 @@ Follow the steps in the stencil comments very carefully. In addition, you will n
   releasing all resources it should.
 
 At this stage, your implementation of `fork()` is (unfortunately) still slightly less correct.
-This is because memory objects will be shared by the child and parent processes, when we want the child to be performing completely independent execution.
+This is because memory objects will be shared by the child and parent processes when we want the child to be performing completely independent execution.
 Still, this is ok as long as we don’t
 care what happens to whichever process (parent or child) wakes up last
 from the syscall.
@@ -307,7 +307,7 @@ To fix the issue with memory objects, we'll have to deal with a bit more memory 
 
 ## Shadow Objects
 
-Anonymous objects are easy to implement, however you will also need a
+Anonymous objects are easy to implement, however, you will also need a
 much more sophisticated form of memory object called a shadow object to
 implement `fork()`. These will be used to implement copy-on-write for
 privately-mapped blocks that are accessed after forking. Because of how
@@ -330,7 +330,7 @@ long chains of memory objects. Therefore, many calls to shadow objects
 will be rerouted to the object that is being shadowed, or occasionally
 to the root object in a tree of memory objects, which cannot be a shadow
 object. At a high level, this is similar to how file memory objects
-forward requests to the disk memory object, but in practice it ends up
+forward requests to the disk memory object, but in practice, it ends up
 seeming a lot more recursive when implementing shadow objects since
 there is no translation layer as there was between file block numbers
 and disk block numbers. However, shadow objects are still responsible
@@ -377,7 +377,7 @@ file you find on the Weenix file system.
 ## Testing
 
 Testing your code at this point becomes rather difficult, since you must
-be able to create data and text in user land and execute it. This is an
+be able to create data and text in userland and execute it. This is an
 order of magnitude more difficult than creating kernel-mode threads as
 you have in past assignments. Thankfully most of the gory details have
 been taken care of for you (take a look at `kernel/api/elf32.c` and
@@ -404,9 +404,9 @@ These shells will allow you to execute any of the provided binaries
 
 Note: You can test `/usr/bin/segfault` and `/usr/bin/hello` before getting `/sbin/init` to work.
 
-For `/usr/bin/segfault`: set a breakpoint on do_exit, if segfault is working correctly, then the address that caused the pagefault should be 0x0. And the previous frame if you backtrace should be handle_pagefault. 
+For `/usr/bin/segfault`: set a breakpoint on `do_exit`, if segfault is working correctly, then the address that caused the pagefault should be 0x0. And the previous frame if you backtrace should be `handle_pagefault`. 
 
-For `/usr/bin/hello`: set a breakpoint on do_exit, you should be able to see "Hello, World!" being printed. 
+For `/usr/bin/hello`: set a breakpoint on `do_exit`, you should be able to see "Hello, World!" being printed. 
 
 - `/usr/bin/args` - Prints command arguments.
 
