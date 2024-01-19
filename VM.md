@@ -71,7 +71,7 @@ or truncating the beginning or end of an area.
 While there is very little conceptually difficult code to write in this
 section of the assignment, off-by-one bugs are extremely common and
 become very difficult to track down later on, so unit-testing this code
-is a good idea.
+is a good idea (see `kernel/test/vmtest.c`).
 
 ## Page Fault Handler
 
