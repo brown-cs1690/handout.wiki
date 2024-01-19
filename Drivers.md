@@ -102,5 +102,5 @@ The commands that you write should be added to `commands.c`.
     - You are technically writing the functions for `chardev_ops`! As an example, for a tty, they correspond to `tty_read` and `tty_write`. To use them, if you have a pointer to `chardev_t`, let's say `cd`, to invoke its operations, you can do `cd->cd_ops->read()`, see `driverstest.c` for an example. 
 - **What do the `null_read` and `null_write` do?**
     - `tty_read` and `tty_write` correspond to the `cd_ops` for a tty, `null_read` and `null_write` correspond to the `cd_ops` for the device `/dev/null`. You are responsible for implementing the function `null_write` directly—if you were to invoke the `cd_ops->write()` on the character device corresponding to `/dev/null`, it would eventually invoke the `null_write` function.
-- **`vterminal_key_pressed` vs `vterminal_write`
+- **`vterminal_key_pressed` vs `vterminal_write`**
     - `vterminal_key_pressed` will get the raw part of the buffer and display that to the vterminal — you should call this function only for non-special characters. `vterminal_write` is used for displaying the special characters, namely, `\n` and `\b`. While `\n` should be placed in the line discipline buffer, `\b` should not.
