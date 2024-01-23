@@ -287,7 +287,8 @@ just to get you started (run `./test` from the directory your *uthreads*
 library is in). The expected output is to first get "hello" from each 
 thread 10 times. Next, each thread will exit and be joined.
 **If it runs and exits cleanly, most of your basic**
-**functionality is working, but be sure to test other cases. You might find it helpful to write your own tests as you are writing code for this assignment. Feel free to add those tests to the test.c file!**
+**functionality is working, but be sure to test other cases.** 
+We also provide 2 other test files, premptive_test.c and non_preemptive_test.c (run `./preemptive_test.c <test number>` and `./non_preemptive_test.c <test number>` from the directory your *uthreads* library is in). In addition, You might find it helpful to write your own tests as you are writing code for this assignment. Feel free to add those tests to the test.c file!
 
 | ![image](https://github.com/brown-cs1690/handout/assets/40314253/c9391fba-41a4-4e98-a2b9-5765cf39677e) |
 |:--:| 
