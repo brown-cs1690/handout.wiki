@@ -4,7 +4,7 @@
 
 ### Logistics for 1670 Students
 
-Accept the assignment [here](https://classroom.github.com/a/vaNt6Z2T)! The project is due **Wednesday March 20th, 11:59 PM ET**.
+Accept the assignment here (to be released)! The project is due **Wednesday March 20th, 11:59 PM ET**.
 
 The stencil for this assignment is a partially completed version of Weenix. This code contains the completed Procs and Drivers projects in assembly file form. You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. 
 
