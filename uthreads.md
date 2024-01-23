@@ -291,11 +291,8 @@ thread 10 times. Next, each thread will exit and be joined.
 
 We also provide two other test files, `premptive_test.c` and `non_preemptive_test.c` (run `./preemptive_test.c <test number>` and `./non_preemptive_test.c <test number>` from the directory your *uthreads* library is in). In addition, You might find it helpful to write your own tests as you are writing code for this assignment. Feel free to add those tests to the `test.c` file!
 
-| ![image](https://github.com/brown-cs1690/handout/assets/40314253/c9391fba-41a4-4e98-a2b9-5765cf39677e) |
-|:--:| 
-| Figure 2: Expected output from `./test` (1) |
-![image](https://github.com/brown-cs1690/handout/assets/40314253/1949cb1d-3b2c-470e-bfaf-1c70d1edbdb7)
-| Figure 3: Expected output from `./test` (2) |
+![](https://github.com/brown-cs1690/handout/assets/40314253/c9391fba-41a4-4e98-a2b9-5765cf39677e)
+![](https://github.com/brown-cs1690/handout/assets/40314253/1949cb1d-3b2c-470e-bfaf-1c70d1edbdb7)
 
 Judicious use of `assert()` will help you both understand your threads
 package and debug it. This is your first real systems-level coding
