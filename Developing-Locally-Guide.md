@@ -18,7 +18,7 @@ If you use any other setup, we may not be able to provide support in resolving a
 **✅ This is the recommended method for this course, especially for those with M1 Macs!**
 
 ### FastX
-Follow this [guide](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely on department machines via a graphical interface. The advantages of this method is that you can edit your code using VSCode, run it, and debug it all on a department machine. The downside is that the GUI can be slow at times.
+Follow this [guide](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely on department machines via a graphical interface. The advantages of this method is that you can edit your code using VSCode, run it, and debug it all on a department machine. We find that this method is the most straightforward to work with. However, the GUI can be slow at times, especially if you're working off-campus over VPN. 
 
 ### VSCode SSH
 
