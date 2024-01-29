@@ -1,7 +1,5 @@
 # Processes and Threads
 
-The deadline for attending your Procs + Drivers milestone meeting with your mentor is **Tuesday, March 3**, though we **highly recommend** that you complete Procs well in advance of this since this is only one portion of the milestone.  We believe **Tuesday, February 19** to be a good soft deadline for this project.
-
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
 building blocks for the Weenix operating system: threads, processes, and synchronization primitives. These objects are implemented fully in kernel code, and interactions with user-level processes and threads will not be possible until you implement virtual memory at the end of the semester.
