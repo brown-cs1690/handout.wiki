@@ -181,7 +181,7 @@ Thanks also to the many course TAs since the creation of Weenix.
 
 -   Floria Tsui, Sahil Bansal, Vanessa Chang, Divyam Dang, Siddharth Diwan, Harisen Luby, Eshaan Mangat, Austin Miles, Virak Pond-Tor, Neil Ramaswamy
 
--   Nathan Benavides-Luu, Ayman Benjelloun Touimi, Colin Savage, Hannah Jeon, Hongyi Li, Mithi Jethwa, Patrick Peng, Sahil Bansal, Seth Sabar, Tomas Dougan, Vivian Luu, Yi Hao Tan
+-   Nathan Benavides-Luu, Ayman Benjelloun Touimi, Colin Savage, Hannah Jeon, Hongyi Li, Mithi Jethwa, Patrick Peng, Sahil Bansal, Seth Sabar, Tomas Dougan, Vivian Lu, Yi Hao Tan
 
 In particular, many thanks Keith Adams, Adam Fenn, Dave Pacheco,
 Dimitar Bounov, Alvin Kerber, Chris Siden, and David Armanious for their major
