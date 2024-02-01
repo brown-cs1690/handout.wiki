@@ -289,7 +289,7 @@ thread 10 times. Next, each thread will exit and be joined.
 **If it runs and exits cleanly, most of your basic**
 **functionality is working, but be sure to test other cases.** 
 
-We also provide two other test files, `premptive_test.c` and `non_preemptive_test.c` (run `./preemptive_test.c <test number>` and `./non_preemptive_test.c <test number>` from the directory your *uthreads* library is in). These tests are more comprehensive, so we'd suggest using these to test your implementation beyond `./test`. Note that these tests might exit cleanly even if your implementation fails. Therefore, you should carefully check the output for errors after running the test.
+We also provide two other test files, `premptive_test.c` and `non_preemptive_test.c` (run `./preemptive_test <test number>` and `./non_preemptive_test <test number>` from the directory your *uthreads* library is in). These tests are more comprehensive, so we'd suggest using these to test your implementation beyond `./test`. Note that these tests might exit cleanly even if your implementation fails. Therefore, you should carefully check the output for errors after running the test.
 
 In addition, You might find it helpful to write your own tests as you are writing code for this assignment. Feel free to add those tests to the `test.c` file!
 
