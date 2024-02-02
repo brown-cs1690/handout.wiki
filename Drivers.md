@@ -44,6 +44,8 @@ If a handler was registered with the driver via the `intr_handler` function, the
 
 The tty driver is already implemented for you. For anyone feeling adventurous, feel free to take a look at `drivers/keyboard.c`, `drivers/screen.c`, and `drivers/tty/vterminal.c`.
 
+![](https://i.redd.it/k6er87zp25za1.png)
+
 ## 4.4 Disk Device Driver
 A block device struct is associated with each disk device. This structure contains information the device ID and the block device operations<!--and any other information required by the SATA protocol-->. In Weenix, you can assume that all disk blocks are page-sized (4096 bytes). We have defined the `BLOCK_SIZE` macro in `blockdev.h` for you to be the same size as the size of a page of memory; use it instead of a hard-coded value. The functions that you will be writing are `sata_read_block` and `sata_write_block` (which are the block device operations), these are the routines that will send a command to the host bus adapter (HBA), to initiate a disk operation. These routines will be used when getting a particular block of a file that is stored on disk, for instance (this will become more relevant for S5FS). 
 
