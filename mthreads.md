@@ -12,7 +12,7 @@ support user-level threads running *in parallel* on many processors!
 
 Another way of thinking about mthreads is that it's as if one were implementing threads in the kernel, in a system with multiple processors. Since we're doing all this as user code, we represent processors as POSIX threads (pthreads) and implement spin locks as POSIX mutexes. We represent interrupts using signals — masking interrupts then becomes masking signals.
 
-Download the stencil [here](https://classroom.github.com/a/WnSEPTp3).
+Download the stencil [here](https://classroom.github.com/a/jBJvKcKz).
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
