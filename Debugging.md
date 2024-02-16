@@ -284,6 +284,8 @@ To do this, use the following in **gdb**:
 > `next`                 - sometimes you may need to step into `dump_registers`
 >
 > `restore_regs regs`    - restore the registers from the saved context on the stack
+>
+> `bt`                   - to see the backtrace of what led to the pagefault
 
 This will allow you to see the address of the instruction
 which was running (and perhaps more importantly, the name of its
