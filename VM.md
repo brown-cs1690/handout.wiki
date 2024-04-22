@@ -359,8 +359,7 @@ final product.
 
 The second method would be to collapse shadow chains during `fork()`.
 This requires a relatively easy traversal of the forking process’ object
-chains, where you shift the pages from any objects with a single reference
-back to their parent process’s memory object, and then deallocate the
+chains, where you shift the pages from any objects with a single reference up to their child process’s memory object, and then deallocate the
 now-useless intermediate objects. Consider where this should be implemented 
 inside your final fork logic.
 
