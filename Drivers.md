@@ -107,7 +107,7 @@ The commands that you write should be added to `commands.c`.
 Complete before mentor meeting for extra credit on Weenix
 
 - [ ] The kshell starts up
-**Line Discipline**
+- [ ] **Line Discipline**
   - [ ] You are able to type normal characters and see them displayed on the screen.
   - [ ] Backspace deletes the last character; ctrl-d cooks and executes command; ctrl-c discards and moves to next line; newline goes to new line, cooks and executes command.
   - [ ] Repeat and try different combinations to make sure it works as intended.
