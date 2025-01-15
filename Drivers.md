@@ -94,11 +94,7 @@ kshell_add_command("test2", test2, "tests something else...");
 ```
 The commands that you write should be added to `commands.c`. 
 
-## 4.7 More Information
-
-The [Help Guide](https://github.com/brown-cs1690/handout/wiki/Drivers-Help-Guide) provides a lot of useful information on things you may be confused on now and throughout the project. Be sure to check this link first if you are stuck on anything!
-
-## 4.8 Expected Output
+## 4.7 Expected Output
 
 - **Drivers tests**
     - It is expected behavior for your kshell to boot up with random outputs before your shell prompt (this is because of the tests). To see if the tests pass, you can check the output in the terminal that you used to boot up weenix
@@ -107,7 +103,9 @@ The [Help Guide](https://github.com/brown-cs1690/handout/wiki/Drivers-Help-Guide
 <img src="https://github.com/user-attachments/assets/1e5cfd14-6511-4f50-961f-ef5178bed0bd" width="50%" />
 <img src="https://github.com/user-attachments/assets/a583b4a1-47de-4f8c-bfb5-10735bcd0b5a" width="50%" />
 
+## 4.8 More Information
 
+The [Help Guide](https://github.com/brown-cs1690/handout/wiki/Drivers-Help-Guide) provides a lot of useful information on things you may be confused on now and throughout the project. Be sure to check this link first if you are stuck on anything!
 
 ## 4.9 Frequently Asked Questions
 
