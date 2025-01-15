@@ -66,7 +66,7 @@
 	- If you find that a file's access is read-only then the mode will be `FMODE_READ`
 	- To combine multiple mode flags, use `|`(`FMODE_READ | FMODE_WRITE` if the file is read and write accessible)
 	- If a file is accessible to reading and writing and the `O_APPEND` oflag is set, then you should use `FMODE_MAX_VALUE`
-# To-Dos and To-Donts
+# To-Dos and To-Do'nts
 ## What is completed for you?
 - Filesystem setup (mounting)
 - Fliesystem (ramfs)
