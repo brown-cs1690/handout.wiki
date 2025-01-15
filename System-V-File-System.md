@@ -15,7 +15,7 @@
 >
 > For more info see: [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix).
 >
-> This project is due on **Wednesday, May 15th at 11:59 PM EDT**.
+> This project is due on **Wednesday, May 14th at 11:59 PM EDT**.
 >
 > Note that for this assignment, you're provided a complete VFS implementation, so you do **NOT** need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed.  If you get an assertion failure from running the stencil without having implemented anything, that is to be expected. 
 >
