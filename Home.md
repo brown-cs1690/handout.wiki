@@ -20,7 +20,7 @@ Welcome to the handout wiki!
 
 ### Assignments
 1.  [[Processes and Threads]] ([[Processes and Threads Help Guide]])
-2.  [[Drivers]]
+2.  [[Drivers]] ([[Drivers Help Guide]])
 3.  [[Virtual File System]]
 4.  [[System V File System]]
 5.  [[VM]]
