@@ -94,7 +94,18 @@ kshell_add_command("test2", test2, "tests something else...");
 ```
 The commands that you write should be added to `commands.c`. 
 
-## 4.7 Frequently Asked Questions
+## 4.7 Expected Output
+
+- **Drivers tests**
+    - It is expected behavior for your kshell to boot up with random outputs before your shell prompt (this is because of the tests). To see if the tests pass, you can check the output in the terminal that you used to boot up weenix
+    - When you `halt` weenix should halt cleanly
+
+<img src="https://github.com/user-attachments/assets/1e5cfd14-6511-4f50-961f-ef5178bed0bd" width="50%" />
+<img src="https://github.com/user-attachments/assets/a583b4a1-47de-4f8c-bfb5-10735bcd0b5a" width="50%" />
+
+
+
+## 4.8 Frequently Asked Questions
 
 - **Special character handling**
     - Enter on blank line: The kshell prompt should print again
