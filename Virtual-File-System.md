@@ -29,7 +29,7 @@ It would be a great idea to ensure that you've caught as many bugs as possible i
 The soft deadline is **Monday, March 17th**. The deadline for attending a meeting with your mentor is **Tuesday, April 15th**.
 
 ## Additional Documentation
-**Please see the [Virtual Filesystem Help Guide](https://github.com/brown-cs1690/handout/wiki/Virtual-File-System-Help-Guide) for helpful tips and clarifications!**
+**Please see the [Virtual File System Help Guide](https://github.com/brown-cs1690/handout/wiki/Virtual-File-System-Help-Guide) for helpful tips and clarifications!**
 
 For additional wiki information, see the document [[Files and Memory Wiki]].
 
