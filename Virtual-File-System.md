@@ -31,7 +31,7 @@ The soft deadline is **Monday, March 17th**. The deadline for attending a meetin
 Lookout for an email from your mentor for milestone details!
 
 ## Additional Documentation
-**Please see the [Virtual File System Help Guide](https://github.com/brown-cs1690/handout/wiki/Virtual-File-System-Help-Guide) for helpful tips and clarifications!**
+**Please see the [Virtual File System Help Guide](https://github.com/brown-cs1690/handout/wiki/System-V-File-System-Help-Guide) for helpful tips and clarifications!**
 
 For additional wiki information, see the document [[Files and Memory Wiki]].
 
