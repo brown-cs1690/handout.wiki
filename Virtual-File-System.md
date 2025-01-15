@@ -68,7 +68,7 @@ For every new pointer to a `vnode_t` or a `file_t`, it may be necessary to incre
 >**You may assume that processes properly manage reference counts when exiting.**
 
 #### For 1690 Students:
-> You have have to add to your **procs** code in order to properly manage reference counts.
+> You HAVE to add to your **procs** code in order to properly manage reference counts.
 
 Keeping reference counts correct is one of the toughest parts of the virtual file system. In order to make sure it is being done correctly, some sanity checking is done at shutdown time to make sure that all reference counts make sense. If they do not, the kernel will panic, alerting you to bugs in your file system. Below we discuss a few complications with this system.
 
