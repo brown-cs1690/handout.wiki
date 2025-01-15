@@ -28,6 +28,13 @@
 >
 > The soft deadline for S5FS is **Monday, April 7th**. The only functions that you are required to implement are the ones that appear when you run `make nyi`.
 
+## Additional Documentation
+**Please see the [System V File System Help Guide](https://github.com/brown-cs1690/handout/wiki/System-V-File-System-Help-Guide) for helpful tips and clarifications!**
+
+For additional wiki information, see the document [[Files and Memory Wiki]].
+
+See the FAQ on Edstem (to be released).
+
 ## Introduction
 The System V File System, or “S5FS", is a file system based on the original Unix file system. Although it lacks some of the complex features of a modern file system, Weenix uses it because it provides an excellent introduction to the issues involved in writing an on-disk file system.
 
