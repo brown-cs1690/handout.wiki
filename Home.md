@@ -19,7 +19,7 @@ Welcome to the handout wiki!
 * [[Getting Started with Weenix]]
 
 ### Assignments
-1.  [[Processes and Threads]]
+1.  [[Processes and Threads]] ([[Processes and Threads Help Guide]])
 2.  [[Drivers]]
 3.  [[Virtual File System]]
 4.  [[System V File System]]
