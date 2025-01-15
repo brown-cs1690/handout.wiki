@@ -103,9 +103,11 @@ The commands that you write should be added to `commands.c`.
 <img src="https://github.com/user-attachments/assets/1e5cfd14-6511-4f50-961f-ef5178bed0bd" width="50%" />
 <img src="https://github.com/user-attachments/assets/a583b4a1-47de-4f8c-bfb5-10735bcd0b5a" width="50%" />
 
-## 4.8 Milestone Checklist (To complete before mentor meeting for extra credit on Weenix)
+## 4.8 Milestone Checklist
+Complete before mentor meeting for extra credit on Weenix
+
 - [ ] The kshell starts up
-- [ ] **Line Discipline**
+- **Line Discipline**
   - [ ] You are able to type normal characters and see them displayed on the screen.
   - [ ] Backspace deletes the last character; ctrl-d cooks and executes command; ctrl-c discards and moves to next line; newline goes to new line, cooks and executes command.
   - [ ] Repeat and try different combinations to make sure it works as intended.
