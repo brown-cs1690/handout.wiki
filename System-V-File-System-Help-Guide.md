@@ -44,7 +44,7 @@ There are a number of macros that you will become acquainted with throughout thi
 	- `S5_NDIRECT_BLOCKS` - the number of direct blocks that can be allocated for a file
 	- `S5_BLOCK_SIZE` - the size of a block on the disk (same size as a page!)
 	- `S5_NBLKS_PER_FNODE` - the number of block numbers per node in free block "link list" (see data blocks section on S5FS handout for more information)
-	- `S5_MAX_FILE_BLOCKS` - the maximum number blocks that can be allocated for a file (# of direct blocks + the extra block numbers given by the indirect block)
+	- `S5_MAX_FILE_BLOCKS` - the maximum number of blocks that can be allocated for a file (# of direct blocks + the extra block numbers given by the indirect block)
 	- `S5_TYPE_[DATA, DIR, CHR, BLK]` - S5 equivalents of `S_IFREG`, `S_IFDIR`, `S_IFCHR`, and `S_IFBLK` from VFS
 	- `S5_NAME_LEN`- S5 equivalent of `NAME_LEN` from VFS
 	- `S5_DIRENTS_PER_BLOCK` - the number of directory entries that can fit in a block
