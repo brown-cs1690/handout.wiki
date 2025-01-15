@@ -103,11 +103,26 @@ The commands that you write should be added to `commands.c`.
 <img src="https://github.com/user-attachments/assets/1e5cfd14-6511-4f50-961f-ef5178bed0bd" width="50%" />
 <img src="https://github.com/user-attachments/assets/a583b4a1-47de-4f8c-bfb5-10735bcd0b5a" width="50%" />
 
-## 4.8 More Information
+## 4.8 Milestone Checklist (To complete before mentor meeting for extra credit on Weenix)
+- [ ] The kshell starts up
+- [ ] **Line Discipline**
+  - [ ] You are able to type normal characters and see them displayed on the screen.
+  - [ ] Backspace deletes the last character; ctrl-d cooks and executes command; ctrl-c discards and moves to next line; newline goes to new line, cooks and executes command.
+  - [ ] Repeat and try different combinations to make sure it works as intended.
+  - [ ] Type in 127 characters, and make sure you can only type in backspace, ctrl-d, ctrl-c and newline as the 128th character.
+- [ ] Runs the built-in commands (e.g. “help”, “echo”, …).
+- [ ] Pressing fn + F1/F2/F3 navigates between different shells.
+- [ ] ctrl-d without any command exits the current shell (“bye!” shows up).
+- [ ] Typing the command “exit” exits the current shell (“bye!” shows up).
+- [ ] Exit all 3 shells and “Weenix has halted cleanly!” shows up.
+- [ ] Command “halt” exits all shells and “Weenix has halted cleanly!” shows up.
+- [ ] All given drivers tests pass.
+
+## 4.9 More Information
 
 The [Help Guide](https://github.com/brown-cs1690/handout/wiki/Drivers-Help-Guide) provides a lot of useful information on things you may be confused on now and throughout the project. Be sure to check this link first if you are stuck on anything!
 
-## 4.9 Frequently Asked Questions
+## 4.10 Frequently Asked Questions
 
 - **Special character handling**
     - Enter on blank line: The kshell prompt should print again
