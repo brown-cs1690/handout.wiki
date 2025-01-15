@@ -53,7 +53,7 @@ If an inode is free, it need only be marked as empty and contain the inode numbe
 
 <p align=center>
 [[figures/s5fs/inode_with_indirect_block.svg]]
-<p align=center><sup>An node with an indirect block (data blocks not pictured).</sup></p>
+<p align=center><sup>A node with an indirect block (data blocks not pictured).</sup></p>
 </p>
 
 As mentioned above, the location of the data blocks for a file are also stored in the inode for the file. Direct blocks are stored in the inode's `s5_direct_blocks` array, which contains disk block numbers where the information for a particular data block is stored on disk (thus, disk block numbers are pointers, not memory addresses). The inode itself holds `S5_NDIRECT_BLOCKS` data block numbers, but this is not usually enough for a large-ish file. Luckily, S5FS inodes for “large” files also contain a pointer to a singular indirect block, `s5_indirect_block`, which is a disk block filled with a mapping from more data block numbers to other disk blocks. It is able to store up to `S5_BLOCK_SIZE / sizeof(uint32_t)` more block numbers. In a production file system, you should be able to support arbitrarily long files, which would require arbitrarily long indirect block chains (or, more likely, B-trees), but in Weenix we choose to only implement a single indirect block for simplicity. This means that there is a maximum file size; make sure you handle this error case correctly.
