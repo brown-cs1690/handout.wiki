@@ -26,7 +26,7 @@
 >
 > Also, it's important that your VFS code checks for as many errors as possible so that the file systems it runs (like S5FS) don't have to check for the same error cases. Assert statements are still your best friends.
 >
-> The soft deadline for S5FS is **Monday, April 8th**. The only functions that you are required to implement are the ones that appear when you run `make nyi`.
+> The soft deadline for S5FS is **Monday, April 7th**. The only functions that you are required to implement are the ones that appear when you run `make nyi`.
 
 ## Introduction
 The System V File System, or “S5FS", is a file system based on the original Unix file system. Although it lacks some of the complex features of a modern file system, Weenix uses it because it provides an excellent introduction to the issues involved in writing an on-disk file system.
