@@ -31,7 +31,7 @@ The soft deadline is **Monday, March 17th**. The deadline for attending a meetin
 ## Additional Documentation
 For additional wiki information, see the document [[Files and Memory Wiki]].
 
-Please also read the starter guide for this project: [Virtual Filesystem Help Guide](https://github.com/brown-cs1690/handout/wiki/Virtual-File-System-Help-Guide)
+*Please see the [Virtual Filesystem Help Guide](https://github.com/brown-cs1690/handout/wiki/Virtual-File-System-Help-Guide) for helpful tips and clarifications!*
 
 See the FAQ on Edstem (to be released).
 
