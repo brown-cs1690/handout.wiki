@@ -1,5 +1,5 @@
 # Drivers
-The soft deadline for Drivers is **Monday, February 26th**. The deadline for attending a meeting with your mentor is **Tuesday, March 5th**.
+The soft deadline for Drivers is **Monday, February 24th**. The deadline for attending a meeting with your mentor is **Tuesday, March 4th**.
 
 ## 4.1 Introduction
 Now that you have processes and threads working properly, you can begin writing the device drivers for terminals, disks, and the memory devices `/dev/zero` and `/dev/null`. The code you will write for this part is in the `drivers/` directory. There are two different types of devices: block devices and character devices. Character devices are designed to transmit or receive data one character at a time, while block devices operate by handling fixed-size blocks of data. The disk devices you will be working with are block devices, while the terminals and memory devices are character devices. These are similar because they share the same interface, but there are significant differences in their implementation. In order to make the relationships between devices easier to manage we use some magic.
