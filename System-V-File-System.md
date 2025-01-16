@@ -148,3 +148,10 @@ As in the previous project, you can use `vfstest_main` to debug your implementat
 Be sure that your link counts are correct (`calculate_refcounts()` will calculate these counts for you). Note that you must make sure you are actually shutting down cleanly (i.e. see the “Weenix halted” message). Reference count issues will prevent Weenix from shutting down cleanly.
 
 To ease the difficulty of debugging your file system code, we have provided a couple of utilities to help you develop. The `fsmaker` utility will come in handy for inspecting blocks, inodes, and other data structures on your virtual machine’s disk. A useful command is `./fsmaker -i disk0.img`, which allows you to inspect information stored in a particular inode. To read more about how to use fsmaker, run `./fsmaker –h` from the root of your development directory. Your disks are stored in files on the host operating system (the `user/disk*.img` files), and must be passed to `fsmaker` as an argument. Also, running the `./weenix` script with the `-n` option will create a brand new disk for you and fill it with a bunch of sample files and directories. Running `./weenix` without `-n` flag would update a pre-existing disk. To begin this assignment, you must run the script with the '-n' option at least once, otherwise you will not have a disk to work with.
+
+## Milestone Checklist
+Complete before mentor meeting for extra credit on Weenix. Please note that you **can choose** to complete the interactive grading for S5FS at this meeting (the soft deadline) or at the end of Weenix (hard deadline).
+
+- [ ] vfstest runs and passes
+- [ ] s5fstest runs and passes
+- [ ] Command “halt” exits all shells and “Weenix has halted cleanly!” shows up.
