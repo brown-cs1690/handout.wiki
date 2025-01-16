@@ -1,5 +1,7 @@
 # Processes and Threads
 
+The soft deadline for Procs is **Monday, February 10th**.
+
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
 building blocks for the Weenix operating system: threads, processes, and synchronization primitives. These objects are implemented fully in kernel code, and interactions with user-level processes and threads will not be possible until you implement virtual memory at the end of the semester.
