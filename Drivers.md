@@ -104,7 +104,7 @@ The commands that you write should be added to `commands.c`.
 <img src="https://github.com/user-attachments/assets/a583b4a1-47de-4f8c-bfb5-10735bcd0b5a" width="50%" />
 
 ## 4.8 Milestone Checklist
-Complete before mentor meeting for extra credit on Weenix
+Complete before mentor meeting for extra credit on Weenix. Please note that you **can choose** to complete the interactive grading for Drivers at this meeting (the soft deadline) or at the end of Weenix (hard deadline).
 
 - [ ] The kshell starts up
 - [ ] **Line Discipline**
