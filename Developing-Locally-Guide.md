@@ -1,3 +1,5 @@
+# WARNING! This guide wasn't updated for the Spring 2025 Semester yet. Please refrain from setting up the dev environment for now.
+
 # Developing Locally
 You will need to run and compile code for this class in an x86 Linux-based environment.
 
