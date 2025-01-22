@@ -1,4 +1,4 @@
-# WARNING! This guide wasn't updated for the Spring 2025 Semester yet. Please refrain from setting up the development environment for now.
+# WARNING! This guide is currently being updated to include instructions for the Spring 2025 development environment. Stay tuned!
 
 <!---
 # Developing Locally
