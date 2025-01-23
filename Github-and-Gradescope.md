@@ -18,7 +18,7 @@ You can now open the folder in your favorite text editor and start coding!
 
 # Handing In
 
-You will be handing in using your Github repository through Gradescope. Please make sure you have signed in to Gradescope with your Brown account, or we may not be able to match your grades up with you at the end of semester. Gradescope now has anonymous grading built in, so there is no need to use a separate anonymous Gradescope account. You should be automatically added to Gradescope if you are registered or have the course in your cart. Please post on Ed or email the HTA (cs1670headtas@lists.brown.edu) if you can't find the course. 
+You will be handing in using your Github repository through Gradescope. Please make sure you have signed in to Gradescope with your Brown account, or we may not be able to match your grades up with you at the end of semester. Gradescope now has anonymous grading built in, so there is no need to use a separate anonymous Gradescope account. You should be automatically added to Gradescope if you are registered or have the course in your cart. Please post on Ed or email the HTAs (cs1670headtas@lists.brown.edu) if you can't find the course. 
 
 To submit an assignment, click on the assignment that you are submitting for.
 * Under “Submission Method”, please select Github. 
