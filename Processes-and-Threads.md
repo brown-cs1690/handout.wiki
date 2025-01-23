@@ -153,7 +153,33 @@ When running your tests in Weenix, if you have any outputs from the debugging pr
 After all the tests are executed, Weenix should remain sleeping forever—this will change in the next project, Drivers. This is what your output should look like, before adding any additional tests:
 <img width="1217" alt="weenix-procs-tests-expected" src="https://github.com/brown-cs1690/handout/assets/87140171/0f51cb17-7f59-4b58-aebb-d7344684dbf8">
 
-## 3.9 Frequently Asked Questions
+## 3.9 Milestone Requirements
+
+* **Boot Sequence Initialization**
+
+    * Weenix should be able to boot, i.e., the `initproc` should start up and run `initproc_run`. There should be five lines of logs about `kshell_add_command` adding a few commands, and no panic.
+    * For this, you need to implement: `initproc_start`, `proc_create`, `sched_make_runnable`, and `kthread_create`.
+
+* **Scheduling with Multiple Processes and Threads**
+
+    * You should be able to run several threads and processes concurrently. For this, Weenix should be able to switch from one thread to another.
+       * Take a look at `test_termination` in `kernel/test/proctest.c` for an example test where a process and its thread are created, made runnable, and waited for using `do_waitpid`. 
+       * As there is no kernel-mode preemption, you could test this using `sched_yield`, which explicitly yields control to another thread.
+       * You should be able to demonstrate that synchronization primitives (i.e., mutexes, condition variables…) work. Although they are implemented for you, they make use of the scheduling functions you write. 
+    * Processes and threads (that aren’t the initproc or the idleproc) should properly exit and get cleaned up when they are done executing or if they call `do_exit`.
+        * Ensure `do_waitpid` handles all edge cases listed in the header comment.
+        * Make sure the thread’s exit status is properly set when `do_waitpid` returns. 
+    * For this, you need to implement: `do_waitpid`, `proc_cleanup`, `sched_broadcast_on`, `sched_switch`, `sched_sleep_on`, and `sched_wakeup_on`, `proc_thread_exiting`, `kthread_exit`, `do_exit`.
+
+* **Weenix Shutdown**
+
+    * Threads can be marked as canceled, which causes them to exit as soon as they are made runnable again. This is what happens when `proc_kill` is called on a process – make sure your implementation is consistent with this behavior.
+    * After adding a call to `proctest_main` in `initproc_run` (and not adding any additional tests), all 5 tests should pass, and Weenix should be able to halt cleanly. 
+        * Before implementing Drivers, halting cleanly will just result in a black screen. Make sure you do not have any panic in your Weenix console.
+    * Calling `proc_kill_all` should make Weenix halt cleanly, despite having sleeping threads. 
+    * For this, you need to implement: `proc_kill`, `proc_kill_all`, `kthread_cancel`, `sched_cancel`, `sched_cancellable_sleep_on`.
+
+## 3.10 Frequently Asked Questions
 
 - **If Weenix is a non-preemptive kernel, what are functions like `preemption_enable()` and `preemption_disable()` for?**
     - The codebase for Weenix actually does provide for a preemptive kernel, but we're not requiring you to implement the kernel in this way.
