@@ -92,8 +92,8 @@ A neat feature of the Dev Container extension in VS Code is that you can connect
 
 3. Click the blue arrows button at the bottom left, then select "Attach to Running Container…", and choose the `os-devenv` container. <br>
 <div style="display: flex; justify-content: space-between;">
-    <img src="https://github.com/user-attachments/assets/81606b47-3f58-4df5-aee9-8e2e285af263" alt="vscode attach container step 1" style="width: 49%;">
-    <img src="https://github.com/user-attachments/assets/4824f17e-2b8d-48ca-9e99-7fdd9c52ebf9" alt="vscode attach container step 1" style="width: 49%;">
+    <img src="https://github.com/user-attachments/assets/81606b47-3f58-4df5-aee9-8e2e285af263" alt="vscode attach container step 1" width="49%">
+    <img src="https://github.com/user-attachments/assets/4824f17e-2b8d-48ca-9e99-7fdd9c52ebf9" alt="vscode attach container step 2" width="49%">
 </div>
 
 4. Once it loads, hit File->Open Folder… and navigate to the assignment directory (e.g. `/home/cs1670-user/uthreads-mgyee`)
