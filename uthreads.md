@@ -143,7 +143,7 @@ The first thing that any executable that uses your threads package
 should call is `uthread_start`. This should be called exactly once and
 is responsible for setting up global data structures such as the
 `uthreads` array. It creates the first thread (and allocates its stack),
-which then calls the function that was passed to uthread_start.
+which then calls the function that was passed to `uthread_start`.
 
 Threads may be in one of a number of states: 
 * `UT_ON_CPU`, at most one thread is in this state and it is running
