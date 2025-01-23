@@ -11,7 +11,7 @@ Download the stencil [here](https://classroom.github.com/a/zGwpVPkx).
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
-Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Developing Locally Guide|Developing Locally Guide]] for more details. 
+Once the assignment is installed, ensure you are working in a Linux environment with the proper libraries installed.  Please see the [[Developing Locally Guide|Developing Locally Guide]] for more details. 
 
 Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 5th at 11:59 PM ET**. 
 
