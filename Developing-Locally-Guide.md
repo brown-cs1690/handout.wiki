@@ -62,7 +62,7 @@ Whether you install Docker or Podman depends on your computer's architecture. On
 Install [Visual Studio Code](https://code.visualstudio.com/), then install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers). 
 
 ### Step 4: Setting Up the Container
-1. Find the directory where you want to store your coursework, and clone the `os-devcontainer` repository: <br> `git clone https://github.com/brown-cs1690/os-devcontainer`.
+1. Find the directory where you want to store your coursework, and [clone the `os-devcontainer` repository](https://github.com/brown-cs1690/os-devcontainer): <br> `git clone https://github.com/brown-cs1690/os-devcontainer`.
 2. Navigate to the directory you just cloned `cd os-devcontainer`. If on Windows, launch WSL with the `wsl` command.
 3. Run `cd container`, then `./build-container`. This command will build your Docker/Podman image, which may take a few minutes.
 4. `cd ..`, then `./run-container` should run the container.
