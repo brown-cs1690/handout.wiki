@@ -36,7 +36,7 @@ Whether you install Docker or Podman depends on your computer's architecture. On
 
 #### Installing Podman (M1-M4 Macs ONLY)
 1. Head to the [Podman website](https://podman.io), click the Download button and click "Podman Desktop for macOS". <br> 
-<img width="300" alt="podman-dl" src="https://github.com/user-attachments/assets/ea802325-7611-420d-b0ed-556922eca225" />
+<img width="300" alt="podman-dl" src="https://github.com/user-attachments/assets/ea802325-7611-420d-b0ed-556922eca225" /> <br>
 2. Open the `.dmg` file you downloaded and drag and drop the app in the Applications folder.
 3. From the Applications folder, run Podman Desktop. If the app prompts you to install "Podman", accept to do so. You can skip any other extension that the app suggests you to get.
 4. When the extension finishes downloading, click the bottom left "Settings" icon, and head to the "Preferences" section (last section in the settings menu). There, search for "Rosetta". Switch the toggle off. 
