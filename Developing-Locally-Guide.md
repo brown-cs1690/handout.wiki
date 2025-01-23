@@ -1,5 +1,3 @@
-# Developing Locally (Spring 2025)
-
 This year, we are introducing a new development environment for the class using a Podman/Docker container. This will allow you to develop fully locally, without having to connect to department machines. However, since this is the first time we are rolling out this setup, we are also including instructions to develop on department machines, in case anything goes wrong with the container. This guide will show you how to set up both of these environments.
 
 **Disclaimer: This guide looks daunting, but rest assured that you will only need to set this up once. If you encounter any issue, please post on Ed, talk to us in office hours, or reach out to your mentor! (more on this soon)**
@@ -37,11 +35,12 @@ If the result is `xhost not found`, you will need to install this on your system
 Whether you install Docker or Podman depends on your computer's architecture. On M1-M4 Macs, we've had better results at emulating x86_64 programs (such as Weenix) using Podman's virtual machines, as opposed to simply running a Docker container. 
 
 #### Installing Podman (M1-M4 Macs ONLY)
-1. Head to the [Podman website](https://podman.io), click the Download button and click "Podman Desktop for macOS". <br> <img src="podman-dl.png" alt="podman download" width="300">
+1. Head to the [Podman website](https://podman.io), click the Download button and click "Podman Desktop for macOS". <br> 
+<img width="300" alt="podman-dl" src="https://github.com/user-attachments/assets/ea802325-7611-420d-b0ed-556922eca225" />
 2. Open the `.dmg` file you downloaded and drag and drop the app in the Applications folder.
 3. From the Applications folder, run Podman Desktop. If the app prompts you to install "Podman", accept to do so. You can skip any other extension that the app suggests you to get.
 4. When the extension finishes downloading, click the bottom left "Settings" icon, and head to the "Preferences" section (last section in the settings menu). There, search for "Rosetta". Switch the toggle off. 
-<img src="rosetta-toggle.png" alt="podman download">
+<img width="929" alt="rosetta-toggle" src="https://github.com/user-attachments/assets/34b312b0-b89a-423e-9109-8f4ec07d4ac5" />
 
 #### Installing Docker (all other x86_64 computers)
 
@@ -93,7 +92,9 @@ A neat feature of the Dev Container extension in VS Code is that you can connect
 
 3. Click the blue arrows button at the bottom left, then select "Attach to Running Container…", and choose the `os-devenv` container. <br>
 <div style="display: flex; justify-content: space-between;">
-    <img src="vscode-attach-container-step-1.png" alt="vscode attach container step 1" style="width: 49%;">
+    <img src="[vscode-attach-container-step-1.png](https://github.com/user-attachments/assets/81606b47-3f58-4df5-aee9-8e2e285af263)" alt="vscode attach container step 1" style="width: 49%;">
+![vscode-attach-container-step-2](https://github.com/user-attachments/assets/4824f17e-2b8d-48ca-9e99-7fdd9c52ebf9)
+
     <img src="vscode-attach-container-step-2.png" alt="vscode attach container step 2" style="width: 49%;">
 </div>
 
