@@ -86,8 +86,8 @@ A neat feature of the Dev Container extension in VS Code is that you can connect
 
 1. Launch VS Code
 2. **If you are NOT using an M1-M4 Mac, ignore this step**. Otherwise, you need to make sure the Dev Containers extension looks for Podman containers, instead of Docker containers (which is the default option): <br>
-  2.1. In the bottom left of the page, click the cogwheel, then head to "Settings". <br> ![vscode cogwheel](/vscode-cogwheel.png) <br> 
-  2.2. A window opens up. Look for "podman". In the "Dev › Containers: Docker Path" setting, change `docker` to `podman`. **Note that you might need to revert this when developing for another class which uses regular Docker containers.** ![docker path setting](/dockerpath-setting.png) <br> 
+  2.1. In the bottom left of the page, click the cogwheel, then head to "Settings". <br> ![vscode-cogwheel](https://github.com/user-attachments/assets/9e4c5838-17a3-426c-bbc2-d33ed788add9) <br> 
+  2.2. A window opens up. Look for "podman". In the "Dev › Containers: Docker Path" setting, change `docker` to `podman`. **Note that you might need to revert this when developing for another class which uses regular Docker containers.** ![dockerpath-setting](https://github.com/user-attachments/assets/1fd2e8ed-93f9-4fe5-8dda-121a04f65d8e) <br> 
   2.3. Exit the settings
 
 3. Click the blue arrows button at the bottom left, then select "Attach to Running Container…", and choose the `os-devenv` container. <br>
