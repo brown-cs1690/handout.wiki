@@ -179,7 +179,12 @@ After all the tests are executed, Weenix should remain sleeping forever—this w
     * Calling `proc_kill_all` should make Weenix halt cleanly, despite having sleeping threads. 
     * For this, you need to implement: `proc_kill`, `proc_kill_all`, `kthread_cancel`, `sched_cancel`, `sched_cancellable_sleep_on`.
 
-## 3.10 Frequently Asked Questions
+## 3.10 Help Guide
+
+See the [[Processes and Threads Help Guide]] for additional info and explanations!
+
+
+## 3.11 Frequently Asked Questions
 
 - **If Weenix is a non-preemptive kernel, what are functions like `preemption_enable()` and `preemption_disable()` for?**
     - The codebase for Weenix actually does provide for a preemptive kernel, but we're not requiring you to implement the kernel in this way.
