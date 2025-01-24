@@ -273,6 +273,8 @@ the symbols in it right away, so tell it to wait for the "future shared
 library to load". Note that gdb will not be able to differentiate between the 
 different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](https://github.com/brown-cs1690/handout/wiki/Debugging#prerequisites). 
 
+Also, there's an additional tool you can utilize that was created by a former CS1670 student, Alex Mazansky, which you can find [here](https://github.com/amazansky/cs1690_gdbinit). For this assignment, the tool allows you to visualize the states of the different threads and other functionality that you may find helpful. Instructions for using the tool are on the repository in the README.
+
 <!--Here's a great little guide on how to use GDB to debug multi-threaded programs: [https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php](https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php)-->
 
 Test Code
