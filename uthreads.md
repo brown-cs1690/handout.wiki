@@ -263,7 +263,6 @@ project, modify it to use the *uthreads* API functions and recompile it.
 
 Debugging
 ---------
-
 As always, use of `gdb` will make your life much easier when trying to
 get this assignment up and running. However, `gdb` can sometimes get
 confused in multithreaded programs, and may have trouble printing stack
@@ -272,6 +271,11 @@ broken. Also, since *uthreads* is built as a library, `gdb` won't find
 the symbols in it right away, so tell it to wait for the "future shared
 library to load". Note that gdb will not be able to differentiate between the 
 different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](https://github.com/brown-cs1690/handout/wiki/Debugging#prerequisites). 
+
+**If you are using an M1-M4 Mac**, you'll need to run `gdb` a bit differently:
+- To run `gdb` on the `test` program, use `gdb-multiarch -ix test.gdb`.
+- Once you are in `gdb`, use `rt` instead of `run` to run the program.
+- You can use `gdb` normally otherwise.
 
 Also, there's an additional tool you can utilize that was created by a former CS1670 student, Alex Mazansky, which you can find [here](https://github.com/amazansky/cs1690_gdbinit). For this assignment, the tool allows you to visualize the states of the different threads and other functionality that you may find helpful. Instructions for using the tool are on the repository in the README.
 
