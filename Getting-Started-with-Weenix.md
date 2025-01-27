@@ -26,7 +26,9 @@ The solution depends on the OS you are running:
 ```
 -e DISPLAY=:1 \
 ```
-- On **Windows**, make sure VcXsrV is open
+- On **Windows**, make sure VcXsrV is open.
+
+If none of these work, please post on Ed or reach out in hours.
 
 Note that although we're providing some functions, you'll still have to implement everything listed by the output of `make nyi`. To run Weenix with gdb, you should run the following:
 ```bash
