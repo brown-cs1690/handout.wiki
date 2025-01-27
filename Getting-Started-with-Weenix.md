@@ -1,6 +1,6 @@
 ## Getting Started
 
-To get started, accept the [Weenix Assignment]() from GitHub Classroom (to be released 01/27/25). 
+To get started, accept the [Weenix Assignment](https://classroom.github.com/a/KYsvHVl0) from GitHub Classroom. 
 **Make sure to read the page ["Developing Locally"](https://github.com/brown-cs1690/handout/wiki/Developing-Locally-Guide) before running Weenix.** 
 
 To run Weenix, use the following commands from the project root:
