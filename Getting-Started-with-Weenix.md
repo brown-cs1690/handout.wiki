@@ -24,7 +24,7 @@ The solution depends on the OS you are running:
 - On **macOS**, go to another terminal (outside your container/SSH) and type `xhost +localhost`. If it still doesn't work, make sure you ticked the "Allow connections from network clients" option in XQuartz (see ["Developing Locally"](https://github.com/brown-cs1690/handout/wiki/Developing-Locally-Guide))
 - On **Linux**, if you are using the container, exit it and open `docker-run-container.sh` in your favorite text editor. Change the third to last line from `-e DISPLAY=host.docker.internal:0 \` to:
 ```
--e :1 \
+-e DISPLAY=:1 \
 ```
 - On **Windows**, make sure VcXsrV is open
 
