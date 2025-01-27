@@ -16,6 +16,18 @@ initproc_start(): Not yet implemented: PROCS: initproc_start, file main/kmain.c,
 ```
 If this happens, you are all set to start working on [[Procs|Processes-and-Threads]]! (Note that all future assignment handouts are already on the [[Wiki|Home]]).
 
+If you get an error saying:
+```
+gtk initialization failed
+```
+The solution depends on the OS you are running:
+- On **macOS**, go to another terminal (outside your container/SSH) and type `xhost +localhost`. If it still doesn't work, make sure you ticked the "Allow connections from network clients" option in XQuartz (see ["Developing Locally"](https://github.com/brown-cs1690/handout/wiki/Developing-Locally-Guide))
+- On **Linux**, if you are using the container, exit it and open `docker-run-container.sh` in your favorite text editor. Change the third to last line from `-e DISPLAY=host.docker.internal:0 \` to:
+```
+-e :1 \
+```
+- On **Windows**, make sure VcXsrV is open
+
 Note that although we're providing some functions, you'll still have to implement everything listed by the output of `make nyi`. To run Weenix with gdb, you should run the following:
 ```bash
 ./weenix -n -d gdb
