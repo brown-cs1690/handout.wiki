@@ -28,7 +28,7 @@ In `kthread.h`, you'll notice that there are six `kthread_state_t`s: `KT_NO_STAT
 - `KT_NO_STATE` - an illegal state; if your thread is in state `KT_NO_STATE`, then something's gone wrong. 
 - `KT_ON_CPU` - If your thread is in this state, then the thread is currently running. 
 - `KT_RUNNABLE` - the thread is not currently running but is in line to get a turn on the CPU. 
-- `KT_SLEEP` - the thread is blocked indefinitely. Threads could be in the state `KT_SLEEP` if they're, say, waiting for a mutex. Any event that is in `KT_SLEEP` will not be asleep until the event that it's waiting on is finished. 
+- `KT_SLEEP` - the thread is blocked indefinitely (it can't be interrupted by cancellation). Threads could be in the state `KT_SLEEP` if they're, say, waiting for a mutex. Any event that is in `KT_SLEEP` will be asleep until the event that it's waiting on is finished. Similar to `UT_WAIT` from uthreads
 - `KT_SLEEP_CANCELLABLE` - the thread is blocked indefinitely but can be interrupted. For example, a thread might be in the state `KT_SLEEP_CANCELLABLE` if there are no new characters to be read from the line discipline's buffer (don't worry if this doesn't make sense, we'll cover this in Drivers). 
 - `KT_EXITED` - when a thread finishes execution. Note that in Weenix, if a thread finishes execution, its parent process will also have finished execution since Weenix processes only have one thread. So, when a kthread exits, it will notify its parent process, who will then clean up the process.
 ### Scheduling
