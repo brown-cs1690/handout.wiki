@@ -10,7 +10,7 @@
 - This project is important because processes and threads allow us to do things like create terminals, manage files, and essentially any other work that the operating system would need to do
 # Data Structures
 ## Processes (`proc_t`)
-- Contains metadata like the process ID, the process name, the associated thread, exit status, process state, etc. We highly recommend familiarizing yourself with `procs.h` before the assignment. Don't worry if some of the fields don't make sense; you'll be constantly updating your procs code as your Weenix becomes more sophisticated
+- Contains metadata like the process ID, the process name, the associated thread, exit status, process state, etc. We highly recommend familiarizing yourself with `proc.h` before the assignment. Don't worry if some of the fields don't make sense; you'll be constantly updating your procs code as your Weenix becomes more sophisticated
 - You will set up the struct for processes in `proc_create()`. You can follow a *similar* (but not same) structure as `proc_idleproc_init()`. Also, don't forget to add the process to `proc_list`!
 	- If you're not sure what a field is for, such as `p_vmmap`, you shouldn't need to worry about it. For now, you should at least be able to set `p_pid`, `p_name`, `p_pproc`, `p_status`, `p_state`, and initialize `p_threads`, `p_children`, `p_list_link`,`p_child_link`, and `p_wait` using the appropriate init functions
 	- If the process has a parent, don't forget to update that parent's `p_children` field
