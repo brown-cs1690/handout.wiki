@@ -340,7 +340,7 @@ Grading
 
 Your grade for this project will be composed of two main components: **Functionality (via autograder)** and **Interactive Grading**.
 
-1. **Functionality (70%):** This portion of your grade is graded manually, with the help of the results from the autograder. There are no hidden tests: we only run `test.c`, `premptive_test.c`, and `non_preemptive_test.c` in the autograder. Note that you will not see point values assigned to the tests in Gradescope. We have not yet decided the point values for each test, but our suggestion is to focus on basic functionality (`test.c`) before moving on to the more comprehensive tests.
+1. **Functionality (70%):** This portion of your grade is graded manually, with the help of results from the autograder. There are no hidden tests: we only run `test.c`, `premptive_test.c`, and `non_preemptive_test.c` in the autograder. Note that you will not see point values assigned to the tests in Gradescope. We have not yet decided the point values for each test, but our suggestion is to focus on basic functionality (`test.c`) before moving on to the more comprehensive tests.
 1. **Interactive Grading (30%):** This component of your score focuses on your code and your understanding of the project conceptually. You will meet one-on-one with your mentor to discuss your project in detail. During this session, your mentor will ask you to navigate to certain parts of the codebase, explain your implementation, and articulate your rationale behind certain design choices. This is an opportunity for you to demonstrate your understanding of the project beyond the autograder component and receive feedback on your implementation.
 
 
