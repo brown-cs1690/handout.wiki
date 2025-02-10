@@ -24,7 +24,7 @@ Important Note for M1-4 Mac Users
 =================================
 We know that debugging `uthreads` has been a bit hectic for M1 Mac Users, due to issues with emulation (especially when using `gdb`). For this assignment, you will be running the program **natively** (i.e., compile it to ARM assembly and run it as a native program), albeit still in the container. 
 
-To do so, we've implemented a new flag in the `run-container` script. Before proceeding, please pull changes from the `os-devcontainer` repository (using `git pull`). Once you do so, you can run:
+To do so, we've implemented a new flag in the `run-container` script. Before proceeding, please pull changes from the `os-devcontainer` repository (using `git pull`). Please also rebuild the container, using `./build-container`. Once you do so, you can run:
 ```
 ./run-container --no-cc
 ```
