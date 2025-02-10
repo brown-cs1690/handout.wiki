@@ -16,6 +16,11 @@ Download the stencil here.
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
+Important Note for M1-4 Mac Users
+=================================
+
+
+
 Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Developing Locally Guide]] for more details. Note that the Mthreads stencil already has a Vagrantfile, though you can use the same VM that you used for Uthreads. 
 
 This project is due on **March 1st at 11:59 PM ET**. 
