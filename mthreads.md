@@ -18,6 +18,8 @@ If this is your first time installing a Github Classroom assignment, or you need
 
 Please be sure to run and compile your code in a Linux environment. Some options are working on the department machines (over SSH) or setting up a virtual environment using Vagrant/VirtualBox. Please see our [[Developing Locally Guide]] for more details.
 
+This project is due on **February 28th at 11:59 PM ET**. 
+
 Important Note for M1-4 Mac Users
 =================================
 We know that debugging `uthreads` has been a bit hectic for M1 Mac Users, due to issues with emulation (especially when using `gdb`). For this assignment, you will be running the program **natively** (i.e., compile it to ARM assembly and run it as a native program), albeit still in the container. 
@@ -29,8 +31,6 @@ To do so, we've implemented a new flag in the `run-container` script. Before pro
 to disable **c**ross-**c**ompliation tools (i.e., tools allowing you to compile x86-64 code on an ARM computer). 
 
 Once you do so, you can run `mthreads` normally. To use `gdb`, you do not need to pass-in any special parameter anymore. You can proceed by running `gdb test` (or any other binary you'd like to run).
-
-This project is due on **February 28th at 11:59 PM ET**. 
 
 Background
 ==========
