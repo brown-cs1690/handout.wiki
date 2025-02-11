@@ -137,6 +137,14 @@ Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/windows/). 
 ### Fuse/SSHFS (For Mac)
 Follow this [guide](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs) to mount the department filesystem, so that you can edit you files. You will however still need to ssh into the department machines to run your code.
 
+Note: Add the following to your ssh config file to improve the speed of X11 Forwarding
+
+Host ssh.cs.brown.edu
+  HostName ssh.cs.brown.edu
+  User <cslogin>
+  ObscureKeystrokeTiming no
+  ForwardX11Trusted yes
+
 ## Other Methods
 ⚠️ We have not tested these methods in a while, so we cannot guarantee they still work. We **strongly recommend** using the container instead, or developing remotely on the department machines if you encounter issues with the former setup.
 
