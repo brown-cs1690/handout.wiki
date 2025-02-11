@@ -183,6 +183,8 @@ Thanks also to the many course TAs since the creation of Weenix.
 
 -   Nathan Benavides-Luu, Ayman Benjelloun Touimi, Colin Savage, Hannah Jeon, Hongyi Li, Mithi Jethwa, Patrick Peng, Sahil Bansal, Seth Sabar, Tomas Dougan, Vivian Lu, Yi Hao Tan
 
+-   Ayman Benjelloun Touimi, Matthias Yee, Alexander Cueva, Angel Arrazola, Brandon Gong, Daniel Liu, Jason Ni, Kyle Yeh, Mason Lee, Mithi Jethwa, Nicky Yarnall, Tomas Dougan
+
 In particular, many thanks Keith Adams, Adam Fenn, Dave Pacheco,
 Dimitar Bounov, Alvin Kerber, Chris Siden, and David Armanious for their major
 contributions to the project.
