@@ -32,7 +32,7 @@ to disable **c**ross-**c**ompliation tools (i.e., tools allowing you to compile 
 
 Once you do so, you can run `mthreads` normally. To use `gdb`, you do not need to pass-in any special parameter anymore. You can proceed by running `gdb test` (or any other binary you'd like to run).
 
-**NB**: If you want to run Weenix in the future, you must exit the container and run the run-container script without the --no-cc flag.
+**NB**: If you want to run Weenix in the future, you *must* exit the container and run the `run-container` script without the `--no-cc` flag.
 
 Background
 ==========
