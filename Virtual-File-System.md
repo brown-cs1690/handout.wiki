@@ -191,3 +191,9 @@ One tricky part of implementing a virtual file system is managing the reference 
 
 3. Set a conditional breakpoint on `vref` for the vnode of interest. [This](https://undo.io/resources/gdb-watchpoint/conditional-breakpoints/) is a guide for conditional breakpoints that may help. Essentially, you can break on the function `vref` if `vnode->vn_vno` equals some number. This method can be tedious as sometimes vnodes are referenced many times. However, it can provide a great starting point, or narrow down your potentially buggy functions.
 
+### 5.8 Weenix - Milestone Requirements
+For this milestone, you must demonstrate that your VFS implementation:
+- Passes all tests in `vfstest`
+- Halts cleanly after running the test when typing `halt`
+You must schedule a check-in with your mentor between **Tuesday, March 18th and Tuesday, April 1st**.
+
