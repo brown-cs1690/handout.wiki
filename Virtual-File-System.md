@@ -26,7 +26,7 @@ Turn on the `VFS` project in your `Config.mk` file and make clean your project b
 
 It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your **Procs** code as part of what you need to do in this project!
 
-The soft deadline is **Monday, March 17th**. The deadline for attending a meeting with your mentor is **Tuesday, April 15th**.
+The soft deadline is **Monday, March 17th**. The deadline for attending a meeting with your mentor is **Tuesday, April 1st**.
 
 Lookout for an email from your mentor for milestone details!
 
