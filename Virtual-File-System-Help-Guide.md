@@ -59,7 +59,7 @@
 	- `O_WRONLY` - file is write-only
 	- `O_RDWR` - file is accessible to reading and writing
 -  To take advantage of flags, we use bit masking!
-	- For example, to check if a file is open only for writing, you can check if `oflags & O_WRONLY` returns 1
+	- For example, to check if a file is open only for writing, you can check if `oflags & O_WRONLY == O_WRONLY` 
 - There are flags that specify the mode in which a file was opened to restrict operations that can be performed on the underlying vnode. These flags are defined in `file.h`
 	- `FMODE_READ`, `FMODE_WRITE`, `FMODE_APPEND`, `FMODE_MAX_VALUE` (all three)
 - In `do_open()` you will be converting oflags into file modes
