@@ -10,6 +10,8 @@
 		- In `ramfs.c`, look at the `ramfs_dir_vops` and `ramfs_file_vops`. You're not required to know how these work, but it would be helpful to look through `ramfs.c` because you will be writing similar functionality for S5FS and the ramfs functions are called when you use a vnode's operation ("vnops")
 - It partially defines operations like `open()`, `close()`, `read()`, `write()`, `mkdir()`, `mknod()`, etc., which call upon the underlying functions such as `do_open()`, and `do_read()`
 	- You will be writing these syscalls in VM, which in the process ultimately calls upon the `do` methods that you write in VFS
+## Note for 1670 Students
+These help guides are oriented for students completing the lab, so some steps may not be applicable to you (such as modifying `proc.c`)
 # Data Structures
 ## Vnodes (`vnode_t`)
 - Can represent files, directories, links, block devices, and character devices. Depending on what it represents, the vnode operations and the associated routines may vary (`vn_ops`). These operations manipuate the data the vnode represents (reading, writing, etc.)
