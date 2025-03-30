@@ -347,17 +347,8 @@ However, this would require the shadow object to know what its remaining
 child is and, at the moment, shadow objects do not maintain a list of
 their children.
 
-This apparent design flaw leaves two other avenues for shadow chain
-cleanup. First, there is a shadow daemon known as `shadowd` which was
-built for this purpose. It should be invoked when the kernel is out of
-memory (this code is already written) or when a shadow object which can
-be cleaned up is created (you can tell this by checking for it when you
-remove either of its child shadow objects). To enable the shadow daemon,
-just set `SHADOWD=1` in the project environment settings. The shadowd
-code exists as a testing tool, but you should _not_ use it for your
-final product.
-
-The second method would be to collapse shadow chains during `fork()`.
+This apparent design flaw leaves another avenue for shadow chain
+cleanup. The method you will implement is to collapse shadow chains during `fork()`.
 This requires a relatively easy traversal of the forking process’ object
 chains, where you shift the pages from any objects with a single reference up to their child process’s memory object, and then deallocate the
 now-useless intermediate objects. Consider where this should be implemented 
