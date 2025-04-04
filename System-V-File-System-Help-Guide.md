@@ -1,6 +1,6 @@
 # Resources
 - [S5FS Handout](https://github.com/brown-cs1690/handout/wiki/System-V-File-System)
-- [S5FS Help Slides](https://docs.google.com/presentation/d/1nQlEbnszeCOKM-E1e6pWFi-nv_JTq93l8wCWWUumSB4/edit#slide=id.p1)
+- [S5FS Help Slides](https://docs.google.com/presentation/d/1Ngq6rb5jBgpHx-S1t6ak0g1ujL-oNbaQsg5Zrh3rRI8/edit?usp=sharing)
 - [Debugging Handout](https://github.com/brown-cs1690/handout/wiki/Debugging)
 - [Files and Memory Wiki](https://github.com/brown-cs1690/handout/wiki/Files-and-Memory-Wiki)
 # What is System V File System (S5FS)?
