@@ -1,7 +1,7 @@
 # System V File System
 
 ### For 167 students:
-> Accept the assignment here (to be released 04/09/25)! 
+> Accept the assignment [here](https://github.com/brown-cs1690/handout/wiki/System-V-File-System)! 
 >
 > The stencil for this assignment is a partially completed version of Weenix. It contains the completed Procs, Drivers, and VFS projects (in assembly). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. Similar to VFS, you will have to build and run the Weenix project in its entirety when running your S5FS.
 >
