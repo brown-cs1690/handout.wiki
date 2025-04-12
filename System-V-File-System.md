@@ -150,8 +150,8 @@ Be sure that your link counts are correct (`calculate_refcounts()` will calculat
 To ease the difficulty of debugging your file system code, we have provided a couple of utilities to help you develop. The `fsmaker` utility will come in handy for inspecting blocks, inodes, and other data structures on your virtual machine’s disk. A useful command is `./fsmaker -i disk0.img`, which allows you to inspect information stored in a particular inode. To read more about how to use fsmaker, run `./fsmaker –h` from the root of your development directory. Your disks are stored in files on the host operating system (the `user/disk*.img` files), and must be passed to `fsmaker` as an argument. Also, running the `./weenix` script with the `-n` option will create a brand new disk for you and fill it with a bunch of sample files and directories. Running `./weenix` without `-n` flag would update a pre-existing disk. To begin this assignment, you must run the script with the '-n' option at least once, otherwise you will not have a disk to work with.
 
 ## Milestone Checklist
-Complete before mentor meeting for extra credit on Weenix. Please note that you **can choose** to complete the interactive grading for S5FS at this meeting (the soft deadline) or at the end of Weenix (hard deadline).
-
-- [ ] vfstest runs and passes
-- [ ] s5fstest runs and passes
-- [ ] Command “halt” exits all shells and “Weenix has halted cleanly!” shows up.
+As always, you will have the opportunity to meet with your mentor and earn some extra credit on your Weenix grade if you are able to complete the following requirements by **Thursday, 04/17**:
+- [ ] You should demonstrate that files persist on disk, even after shutting down Weenix. To do so, you can run `echo hello > file.txt` (which creates a `file.txt` file with "hello" in it), `halt`, and then rerun Weenix with the same disk using `./weenix`. Running `ls` should list `file.txt`, and using `cat file.txt` should output "hello".
+- [ ] `s5fstest` and `vfstest` must pass multiple times and in any combination.
+- [ ] Before or after running the tests, command `halt` exits all shells and “Weenix has halted cleanly!” shows up.
+- [ ] After halting and running ./weenix on the same disk, running `vfstest` or `s5fstest` again should succeed.
