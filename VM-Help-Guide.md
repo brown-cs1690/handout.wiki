@@ -240,9 +240,9 @@ There will be several stages of testing throughout this project. You can think o
 - Running the userland shell
 1. Getting vmmaps/vmareas working correctly
 	- A first good goal is to get your vmmap/vmarea code correct
-	- Use `vmtest.c` and the provided autograder tests to ensure this
-		- You can run the autograder tests locally in your `vmtest.c` file. You'd use it the same way you've done in previous projects with `kmain.c` modifications
-	- The autograder tests require that you have implemented the other parts of the project too -- not just your vmmap code, but this is a good place to start testing
+	- Use `vmtest.c` and the [vmmap tests](https://drive.google.com/file/d/1XkADWjtjHAdBsBnpVsQgFOd3Yqfkmp9m/view?usp=sharing)
+		- You can run the vmmap tests locally in your `vmtest.c` file. You'd use it the same way you've done in previous projects with `kmain.c` modifications
+	- The vmmap tests require that you have implemented the other parts of the project too -- not just your vmmap code, but this is a good place to start testing
 2. Trying to enter userland
 	- Now that your autograder tests are passing, you're probably trying to enter userland
 	- The next step here is to test `segfault` and `hello`
