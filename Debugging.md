@@ -302,7 +302,7 @@ It is a little bit like black magic, but you can actually debug user
 processes from inside the kernel debugger if you load in the symbol file
 for the user process into the correct location in memory. 
 A gdb script is provided to do this for you. 
-Running `debug-userland hello` in gdb will load the symbols for
+Running `new-userland hello` in gdb will load the symbols for
 `/usr/bin/hello` and set a breakpoint at the `main` function.
 
 To do this manually, you can use `objdump` (in your ordinary shell) to get
