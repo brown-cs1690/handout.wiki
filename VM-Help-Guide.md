@@ -151,7 +151,7 @@ A general recommendation for these functions is to draw it out. Visualizing it s
 	- For rip, remember that the instruction pointer points to the address of the current instruction we wish to execute. Check out the `userland_entry()` function in `exec.c`
 	- For rsp, take a look at `fork_setup_stack()` in `fork.c`
 	- Double check that you've set the rip, rsp, and pml4 for the kthread's `kt_ctx`
-- Make sure to unmap the pagetable of the child process and flush its TLB. 
+- Make sure to unmap the pagetable of the parent process and flush its TLB. 
 - Finally, make the child process and corresponding thread runnable using `sched_make_runnable()`, and return the pid of the child process.
 - Remember to error check all functions that can fail, and to cleanup in the case of failure.
 # Shadow Objects
